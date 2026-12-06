@@ -1,0 +1,18 @@
+order: 4
+company: iGATE Global Solutions
+clientsNote: 'Clients: medical device and healthcare technology companies.'
+roles:
+  - title: Senior Engineer, Verification and Validation
+    start: 2012-03
+    end: 2013-12
+    bullets:
+      - text: Verification and validation of robotic medical devices and patient information systems.
+        factIds: [F-014]
+  - title: Software Engineer
+    start: 2010-06
+    end: 2012-02
+    bullets:
+      - text: Verification and validation of ECG devices and hospital information systems; functional, integration, system and installation testing; release notes for every release.
+        factIds: [F-014]
+      - text: On-site work in hospitals with clinicians to study usability and gather feedback.
+        factIds: [F-014]

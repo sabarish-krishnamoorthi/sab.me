@@ -1,0 +1,141 @@
+# Approved public career facts. Every public claim on the site cites one of these by id.
+# approvalStatus: approved = owner stated it and cleared it for public use (2026-12-06).
+# visibility: only `public` facts may be referenced by pages; the unit tests enforce this.
+- id: F-001
+  text: 16+ years in software quality engineering; career began June 2010.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+  metric:
+    value: '16+'
+    label: years in quality engineering
+    explanation: Counted from June 2010, the start of the first engineering role. Recomputed at build time.
+
+- id: F-002
+  text: Staff Quality Engineer at symplr since 24 July 2023.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-003
+  text: Continuous employment since 22 May 2018, joining GE Healthcare as Senior Quality Engineer and continuing through Virence Health and symplr.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-004
+  text: Replaced a manual API regression cycle of four working days for three engineers with a 90-minute automated run.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+  metric:
+    value: '4 days → 90 min'
+    label: API regression, manual to automated
+    explanation: Manual regression took three engineers four working days. The automated suite completes in about 90 minutes. Hours are not computed because working-day length is not stated.
+
+- id: F-005
+  text: About 200 self-contained automated workflows, each creating its own data, running the test, and deleting its test data and audit records.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+  metric:
+    value: '~200'
+    label: self-contained workflows
+    explanation: Each workflow sets up its own data, validates, and cleans up authorized test data and audit records, so runs are repeatable and leave no residue.
+
+- id: F-006
+  text: Regression runs after every feature merge to main, instead of only before a release.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-007
+  text: Gives technical direction to four engineering teams as a senior individual contributor, not as a people manager.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-008
+  text: Current hands-on stack is ReadyAPI, Groovy, an internally developed API automation tool, GitHub and GitHub Actions; validates the behavior of pipeline stages running on AWS Lambda and S3, including failure and retry paths.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-009
+  text: Practical use of Claude at work, including prompt engineering, reusable team prompt templates, task-based model selection and reasoning-effort selection, with a qualitative reduction in unnecessary token use.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-010
+  text: Quality lead for an enterprise healthcare data integration initiative that connects data across three products, validating ingestion, metadata processing, cloud storage, ontology-driven transformation, authenticated API orchestration, tenant and identity resolution, and downstream create/update synchronization end to end.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-011
+  text: Quality engineering for passwordless and mobile authentication services.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-012
+  text: Hexaware Technologies, July 2015 to May 2018; Senior Software Engineer (India entity), then Scrum Developer (US entity) from May 2017; Selenium, JBehave, JUnit, Gradle and Jenkins automation for a healthcare information software client.
+  sourceType: resume-2017
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-013
+  text: Capgemini, January 2014 to June 2015, Associate Consultant; test strategy, credit-score algorithm verification, led a four-member testing team, Selenium proof of concept, audit artifacts, for a credit bureau and a global investment bank.
+  sourceType: resume-2017
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-014
+  text: iGATE Global Solutions, June 2010 to December 2013, Software Engineer then Senior Engineer V&V; verification and validation of medical devices, ECG systems, robotic devices and healthcare information systems.
+  sourceType: resume-2017
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-015
+  text: MS Software Engineering, BITS Pilani, February 2013; BE Electronics and Communication Engineering, Anna University, May 2009.
+  sourceType: resume-2017
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-016
+  text: Contact is email and LinkedIn only; no phone or postal address is published.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-017
+  text: Generative AI, retrieval-augmented generation and agentic AI are in progress as learning; no AI product, certification or production AI architecture has been delivered.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+# Example of a record the build must never surface. Used by tests to prove the filter works.
+- id: F-999
+  text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.
+  sourceType: owner
+  approvalStatus: draft
+  visibility: private
+  updatedAt: '2026-12-06'

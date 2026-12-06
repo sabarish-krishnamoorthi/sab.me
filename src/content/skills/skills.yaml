@@ -1,0 +1,170 @@
+# status: current = used hands-on now; historical = earlier in career; learning = in progress, not delivered work.
+# order: authored display order within each status group.
+- order: 1
+  id: readyapi
+  name: 'ReadyAPI'
+  category: 'API automation'
+  status: current
+  evidenceFactId: F-008
+- order: 2
+  id: groovy
+  name: 'Groovy'
+  category: 'API automation'
+  status: current
+  evidenceFactId: F-008
+- order: 3
+  id: internal-api-tool
+  name: 'Internally developed API automation tool'
+  category: 'API automation'
+  status: current
+  evidenceFactId: F-008
+- order: 4
+  id: workflow-automation
+  name: 'REST API and workflow automation'
+  category: 'API automation'
+  status: current
+  evidenceFactId: F-005
+- order: 5
+  id: github-actions
+  name: 'GitHub and GitHub Actions'
+  category: 'CI'
+  status: current
+  evidenceFactId: F-008
+- order: 6
+  id: ci-gates
+  name: 'Regression as a merge gate'
+  category: 'CI'
+  status: current
+  evidenceFactId: F-006
+- order: 7
+  id: test-data-lifecycle
+  name: 'Test-data lifecycle and cleanup'
+  category: 'Test design'
+  status: current
+  evidenceFactId: F-005
+- order: 8
+  id: data-driven
+  name: 'Data-driven and pairwise testing'
+  category: 'Test design'
+  status: current
+  evidenceFactId: F-003
+- order: 9
+  id: mocking
+  name: 'Mocking and test hooks'
+  category: 'Test design'
+  status: current
+  evidenceFactId: F-003
+- order: 10
+  id: aws-validation
+  name: 'Behavioral validation of AWS Lambda and S3 pipeline stages'
+  category: 'Cloud'
+  status: current
+  evidenceFactId: F-008
+- order: 11
+  id: integration-validation
+  name: 'Multi-service integration validation (tenant and identity resolution)'
+  category: 'Integration'
+  status: current
+  evidenceFactId: F-010
+- order: 12
+  id: auth-validation
+  name: 'Passwordless and mobile authentication testing'
+  category: 'Integration'
+  status: current
+  evidenceFactId: F-011
+- order: 13
+  id: claude
+  name: 'Claude (prompt templates, model and effort selection)'
+  category: 'AI-assisted engineering'
+  status: current
+  evidenceFactId: F-009
+- order: 14
+  id: java
+  name: 'Java'
+  category: 'Languages'
+  status: historical
+  evidenceFactId: F-012
+- order: 15
+  id: javascript
+  name: 'JavaScript'
+  category: 'Languages'
+  status: historical
+  evidenceFactId: F-012
+- order: 16
+  id: c
+  name: 'C'
+  category: 'Languages'
+  status: historical
+  evidenceFactId: F-014
+- order: 17
+  id: mysql
+  name: 'MySQL'
+  category: 'Data'
+  status: historical
+  evidenceFactId: F-012
+- order: 18
+  id: selenium
+  name: 'Selenium'
+  category: 'UI automation'
+  status: historical
+  evidenceFactId: F-012
+- order: 19
+  id: junit
+  name: 'JUnit'
+  category: 'UI automation'
+  status: historical
+  evidenceFactId: F-012
+- order: 20
+  id: jbehave
+  name: 'JBehave'
+  category: 'UI automation'
+  status: historical
+  evidenceFactId: F-012
+- order: 21
+  id: cucumber
+  name: 'Cucumber'
+  category: 'UI automation'
+  status: historical
+  evidenceFactId: F-012
+- order: 22
+  id: protractor
+  name: 'Protractor'
+  category: 'UI automation'
+  status: historical
+  evidenceFactId: F-012
+- order: 23
+  id: gradle
+  name: 'Gradle'
+  category: 'Build and CI'
+  status: historical
+  evidenceFactId: F-012
+- order: 24
+  id: jenkins
+  name: 'Jenkins'
+  category: 'Build and CI'
+  status: historical
+  evidenceFactId: F-012
+- order: 25
+  id: git
+  name: 'Git'
+  category: 'Build and CI'
+  status: historical
+  evidenceFactId: F-012
+- order: 26
+  id: genai
+  name: 'Generative AI'
+  category: 'AI'
+  status: learning
+  evidenceFactId: F-017
+- order: 27
+  id: rag
+  name: 'Retrieval-augmented generation'
+  category: 'AI'
+  status: learning
+  evidenceFactId: F-017
+- order: 28
+  id: agentic
+  name: 'Agentic AI'
+  category: 'AI'
+  status: learning
+  evidenceFactId: F-017

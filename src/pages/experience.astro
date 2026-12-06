@@ -1,0 +1,76 @@
+---
+import Base from '../layouts/Base.astro';
+import SkillLists from '../components/SkillLists.astro';
+import { site } from '../lib/site';
+import { getExperience, formatRange } from '../lib/content';
+
+const experience = await getExperience();
+---
+
+<Base
+  title="Experience"
+  description={`Role progression of ${site.name}: Staff Quality Engineer at symplr, with earlier roles at Hexaware, Capgemini and iGATE since 2010.`}
+  path="/experience"
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Experience</p>
+      <h1>Sixteen years of quality engineering, from medical devices to enterprise integration</h1>
+      <p class="lede">
+        Every claim below is backed by a recorded, owner-approved fact. Client names are withheld by
+        choice; industries are described instead.
+      </p>
+    </div>
+  </section>
+
+  {experience.map((e) => (
+    <section class="section" aria-labelledby={`company-${e.order}`}>
+      <div class="container">
+        <h2 id={`company-${e.order}`}>{e.company}</h2>
+        {e.note && <p class="muted">{e.note}</p>}
+        {e.clientsNote && <p class="muted">{e.clientsNote}</p>}
+        {e.roles.map((r) => (
+          <article class="role">
+            <h3>
+              {r.title}
+              {r.entity && <span class="entity"> · {r.entity}</span>}
+            </h3>
+            <p class="range tabular muted">{formatRange(r.start, r.end)}</p>
+            <ul>
+              {r.bullets.map((b) => (
+                <li>{b.text}</li>
+              ))}
+            </ul>
+          </article>
+        ))}
+      </div>
+    </section>
+  ))}
+
+  <section class="section" aria-labelledby="skills-heading">
+    <div class="container">
+      <h2 id="skills-heading">Skills, by how current they are</h2>
+      <SkillLists />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .role {
+    margin-bottom: var(--space-8);
+  }
+  .role h3 {
+    margin-bottom: var(--space-1);
+  }
+  .entity {
+    font-weight: 400;
+    color: var(--color-muted);
+    font-size: 0.9em;
+  }
+  .range {
+    margin-bottom: var(--space-3);
+  }
+  .role ul {
+    max-width: var(--measure);
+  }
+</style>

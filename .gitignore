@@ -1,0 +1,17 @@
+# Never commit private material
+.private/
+
+# Node / build (scaffold will extend)
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+!.env.example
+
+# OS
+.DS_Store
+
+# Test output
+playwright-report/
+test-results/

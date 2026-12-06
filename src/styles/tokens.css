@@ -1,0 +1,50 @@
+/*
+  Design tokens. Decision D11, 2026-12-06: chosen for reading comfort over several minutes by
+  recruiters and hiring managers. Warm paper canvas (no pure-white glare), desaturated near-navy
+  ink (no pure-black halation), one deep blue accent that matches the learned link convention,
+  no red, orange or saturated hues anywhere. Light theme only in P0.
+  Every text/background pair is asserted at AAA (7:1) in tests/unit/tokens.test.ts.
+*/
+:root {
+  --color-canvas: #faf8f5;
+  --color-surface: #ffffff;
+  --color-ink: #1f2430;
+  --color-muted: #4b5465;
+  --color-border: #e4dfd7;
+  --color-brand: #0b4f7a;
+  --color-brand-strong: #083a5c;
+  --color-success: #176a4e;
+  --color-focus: #0b4f7a;
+
+  --font-display:
+    'Manrope Variable', 'Manrope', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-body:
+    'Inter Variable', 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+
+  --text-display: clamp(2rem, 1.2rem + 3.2vw, 3.5rem);
+  --text-h2: clamp(1.875rem, 1.5rem + 1.2vw, 2.25rem);
+  --text-h3: clamp(1.375rem, 1.25rem + 0.4vw, 1.5rem);
+  --text-body: clamp(1rem, 0.95rem + 0.25vw, 1.125rem);
+  --text-small: 0.875rem;
+  --text-nav: 0.9375rem;
+
+  --leading-tight: 1.15;
+  --leading-body: 1.6;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-24: 6rem;
+
+  --measure: 68ch;
+  --content-max: 72rem;
+  --radius: 0.75rem;
+  --radius-lg: 1rem;
+  --shadow-sm: 0 1px 2px rgb(31 36 48 / 0.06);
+}

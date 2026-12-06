@@ -1,0 +1,171 @@
+---
+import { Picture } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import EvidenceStrip from '../components/EvidenceStrip.astro';
+import Timeline from '../components/Timeline.astro';
+import SkillLists from '../components/SkillLists.astro';
+import { site } from '../lib/site';
+import { personJsonLd } from '../lib/seo';
+import { getResume, requireFact, formatDate } from '../lib/content';
+import portrait from '../assets/portrait/portrait-master-1300x1625.jpg';
+
+const resume = await getResume();
+const regression = await requireFact('F-004');
+const workflows = await requireFact('F-005');
+const gate = await requireFact('F-006');
+const education = await requireFact('F-015');
+---
+
+<Base
+  title={site.name}
+  description={site.description}
+  path="/"
+  jsonLd={personJsonLd(`${site.url}/og/portrait.jpg`)}
+>
+  <section class="section hero">
+    <div class="container hero-grid">
+      <div>
+        <p class="eyebrow">
+          {site.name} · {site.title}
+        </p>
+        <h1>
+          I turn multi-day manual regression into automated quality gates that run on every merge.
+        </h1>
+        <p class="lede">
+          Staff Quality Engineer with 16+ years in enterprise healthcare software and medical
+          devices. I validate multi-service data integrations end to end, build the automation that
+          keeps them honest, and set the testing standards other teams follow.
+        </p>
+        <div class="cta">
+          <a class="button button-primary" href={resume.pdfPath} download>
+            Download résumé
+          </a>
+          <a class="button button-secondary" href="/experience">
+            Explore my experience
+          </a>
+          <a class="inline-link" href={site.linkedin} rel="me noopener">
+            LinkedIn
+          </a>
+        </div>
+        <p class="muted cta-note">
+          PDF, two pages, selectable text, updated {formatDate(resume.updatedAt)}.
+        </p>
+      </div>
+      <figure class="portrait">
+        <Picture
+          src={portrait}
+          formats={['avif', 'webp']}
+          widths={[320, 480, 640]}
+          sizes="(max-width: 48rem) 14rem, 18rem"
+          alt={`Portrait of ${site.name}`}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </figure>
+    </div>
+  </section>
+
+  <EvidenceStrip factIds={['F-004', 'F-005', 'F-001']} />
+
+  <section class="section" aria-labelledby="work-heading">
+    <div class="container">
+      <h2 id="work-heading">Where I've worked</h2>
+      <Timeline />
+      <p class="muted education">{education.text}</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="featured-heading">
+    <div class="container featured">
+      <p class="eyebrow">Featured work</p>
+      <h2 id="featured-heading">Four working days of regression, now 90 minutes on every merge</h2>
+      <p>{regression.text}</p>
+      <p>{workflows.text}</p>
+      <p>{gate.text}</p>
+      <p class="muted small">
+        A full case study with the workflow design follows in the next release of this site.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="skills-heading">
+    <div class="container">
+      <h2 id="skills-heading">What I work with</h2>
+      <SkillLists />
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="contact-heading">
+    <div class="container">
+      <h2 id="contact-heading">Get in touch</h2>
+      <p>
+        Email <a href={`mailto:${site.email}`}>{site.email}</a> or connect on
+        <a href={site.linkedin} rel="me noopener">
+          LinkedIn
+        </a>
+        . The résumé is a two-page PDF with selectable text.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .hero {
+    padding-top: clamp(var(--space-8), 6vw, var(--space-16));
+  }
+  .hero-grid {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+    align-items: start;
+  }
+  @media (min-width: 48rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 18rem;
+      gap: var(--space-12);
+    }
+  }
+  .cta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3) var(--space-4);
+    margin-top: var(--space-6);
+  }
+  .cta-note {
+    font-size: var(--text-small);
+    margin-top: var(--space-3);
+  }
+  .inline-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+  .portrait {
+    margin: 0;
+    width: 14rem;
+    justify-self: start;
+  }
+  @media (min-width: 48rem) {
+    .portrait {
+      width: 18rem;
+      justify-self: end;
+    }
+  }
+  .portrait :global(img) {
+    display: block;
+    width: 100%;
+    height: auto;
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--color-border);
+  }
+  .education {
+    margin-top: var(--space-6);
+  }
+  .featured p {
+    max-width: var(--measure);
+  }
+  .small {
+    font-size: var(--text-small);
+  }
+</style>

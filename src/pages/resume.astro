@@ -1,0 +1,153 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import {
+  getResume,
+  getExperience,
+  getSkillsByStatus,
+  requireFact,
+  formatRange,
+  formatDate,
+} from '../lib/content';
+
+const resume = await getResume();
+const experience = await getExperience();
+const highlights = await Promise.all(resume.highlightFactIds.map(requireFact));
+const { current, historical, learning } = await getSkillsByStatus();
+const updated = formatDate(resume.updatedAt);
+---
+
+<Base
+  title="Résumé"
+  description={`Résumé of ${site.name}, ${resume.roleFocus}. Two-page PDF, last updated ${updated}.`}
+  path="/resume"
+>
+  <article class="section resume">
+    <div class="container">
+      <header class="resume-header">
+        <p class="no-print">
+          <a class="button button-primary" href={resume.pdfPath} download>
+            Download as PDF (two pages, updated {updated})
+          </a>
+        </p>
+        <h1>{site.name}</h1>
+        <p class="headline">{resume.headline}</p>
+        <p class="contact">
+          <a href={site.url}>sab.me</a>
+          {' · '}
+          <a href={site.linkedin} rel="me noopener">
+            linkedin.com/in/symplr
+          </a>
+          {' · '}
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </p>
+      </header>
+
+      <section class="resume-section" aria-labelledby="r-summary">
+        <h2 id="r-summary">Summary</h2>
+        <p>{resume.summary}</p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-highlights">
+        <h2 id="r-highlights">Career highlights</h2>
+        <ul>
+          {highlights.map((f) => (
+            <li>{f.text}</li>
+          ))}
+        </ul>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-experience">
+        <h2 id="r-experience">Experience</h2>
+        {experience.map((e) => (
+          <div class="resume-company">
+            <h3>{e.company}</h3>
+            {e.note && <p class="muted small">{e.note}</p>}
+            {e.clientsNote && <p class="muted small">{e.clientsNote}</p>}
+            {e.roles.map((r) => (
+              <div class="resume-role">
+                <p class="role-line">
+                  <strong>{r.title}</strong>
+                  {r.entity && <span class="muted"> · {r.entity}</span>}
+                  <span class="range tabular muted"> · {formatRange(r.start, r.end)}</span>
+                </p>
+                <ul>
+                  {r.bullets.map((b) => (
+                    <li>{b.text}</li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+        ))}
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-skills">
+        <h2 id="r-skills">Skills</h2>
+        <p>
+          <strong>Current, hands-on:</strong> {current.map((s) => s.name).join('; ')}.
+        </p>
+        <p>
+          <strong>Earlier in career:</strong> {historical.map((s) => s.name).join(', ')}.
+        </p>
+        <p>
+          <strong>Learning, not delivered work:</strong> {learning.map((s) => s.name).join(', ')}.
+        </p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-education">
+        <h2 id="r-education">Education</h2>
+        <ul>
+          {resume.education.map((ed) => (
+            <li>
+              {ed.degree}, {ed.institution}, {ed.date}
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <p class="muted small">
+        Last updated {updated}. Source of truth: the structured content records in this site's
+        repository.
+      </p>
+    </div>
+  </article>
+</Base>
+
+<style>
+  .resume-header {
+    margin-bottom: var(--space-8);
+  }
+  .resume-header h1 {
+    margin-bottom: var(--space-1);
+  }
+  .headline {
+    font-weight: 600;
+    margin-bottom: var(--space-2);
+  }
+  .contact {
+    font-size: var(--text-small);
+  }
+  .resume-section {
+    margin-bottom: var(--space-8);
+  }
+  .resume-company {
+    margin-bottom: var(--space-6);
+  }
+  .resume-company h3 {
+    margin-bottom: var(--space-2);
+  }
+  .resume-role {
+    margin-bottom: var(--space-4);
+  }
+  .role-line {
+    margin-bottom: var(--space-2);
+  }
+  .small {
+    font-size: var(--text-small);
+  }
+  .resume p,
+  .resume ul {
+    max-width: var(--measure);
+  }
+</style>

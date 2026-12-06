@@ -1,0 +1,62 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../lib/site';
+import { getResume, formatDate } from '../lib/content';
+const resume = await getResume();
+---
+
+<Base
+  title="Contact"
+  description={`Contact ${site.name} by email or LinkedIn, or download the résumé.`}
+  path="/contact"
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Contact</p>
+      <h1>Email or LinkedIn. No forms, no phone.</h1>
+      <p class="lede">
+        I reply to recruiters and engineering leaders directly. If you are hiring for a senior
+        individual-contributor quality role, email is the fastest route.
+      </p>
+      <ul class="contact-list">
+        <li>
+          <a href={`mailto:${site.email}`}>{site.email}</a>
+        </li>
+        <li>
+          <a href={site.linkedin} rel="me noopener">
+            linkedin.com/in/symplr
+          </a>
+        </li>
+        <li>
+          <a href={resume.pdfPath} download>
+            Résumé (PDF, updated {formatDate(resume.updatedAt)})
+          </a>
+        </li>
+      </ul>
+      <p class="muted small">
+        This site sets no cookies and runs no analytics. Nothing you type anywhere on it is
+        collected, because there is nowhere to type.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .contact-list {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0;
+  }
+  .contact-list li {
+    margin-bottom: var(--space-3);
+  }
+  .contact-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    font-size: 1.125rem;
+  }
+  .small {
+    font-size: var(--text-small);
+  }
+</style>

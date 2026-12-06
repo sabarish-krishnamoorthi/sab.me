@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm run check
+      - run: npm run test:unit
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps
+      - name: Build site, render résumé PDF, scan output
+        run: npm run build
+        env:
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+      - run: npm run test:e2e
+        env:
+          CI: true
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: reports
+          path: |
+            playwright-report
+            test-results
+            dist/resume/*.pdf
+          retention-days: 14

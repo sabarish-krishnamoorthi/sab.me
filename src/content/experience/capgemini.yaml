@@ -1,0 +1,14 @@
+order: 3
+company: Capgemini
+clientsNote: 'Clients: a credit bureau and a global investment bank.'
+roles:
+  - title: Associate Consultant
+    start: 2014-01
+    end: 2015-06
+    bullets:
+      - text: Authored test plans and test strategy; verified credit-score algorithms.
+        factIds: [F-013]
+      - text: Led a four-member testing team; maintained artifacts for quality audits.
+        factIds: [F-013]
+      - text: Independently built a Selenium automation proof of concept.
+        factIds: [F-013]

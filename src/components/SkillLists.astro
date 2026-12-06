@@ -1,0 +1,42 @@
+---
+import { getSkillsByStatus } from '../lib/content';
+const { current, historical, learning } = await getSkillsByStatus();
+const groups = [
+  { id: 'current', heading: 'Current, hands-on', items: current },
+  { id: 'historical', heading: 'Earlier in career', items: historical },
+  { id: 'learning', heading: 'Learning, not delivered work', items: learning },
+];
+---
+
+<div class="skills">
+  {groups.map((g) => (
+    <section aria-labelledby={`skills-${g.id}`}>
+      <h3 id={`skills-${g.id}`}>{g.heading}</h3>
+      <ul>
+        {g.items.map((s) => (
+          <li>{s.name}</li>
+        ))}
+      </ul>
+    </section>
+  ))}
+</div>
+
+<style>
+  .skills {
+    display: grid;
+    gap: var(--space-8);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .skills {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  ul {
+    padding-left: 1.1rem;
+    margin: 0;
+  }
+  li {
+    margin-bottom: var(--space-1);
+  }
+</style>

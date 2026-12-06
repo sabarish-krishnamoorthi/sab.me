@@ -1,0 +1,38 @@
+order: 1
+company: symplr
+note: 'Continuous employment since 22 May 2018. Joined GE Healthcare, continued through Virence Health and symplr.'
+roles:
+  - title: Staff Quality Engineer
+    start: 2023-07
+    end: null
+    bullets:
+      - text: Quality lead for an enterprise healthcare data integration initiative that connects data across three products.
+        factIds: [F-010]
+      - text: Senior individual contributor on the core team that builds proofs of concept and foundational solutions, then hands direction to four engineering teams.
+        factIds: [F-007]
+      - text: Replaced a manual API regression cycle of four working days for three engineers with a 90-minute automated run of about 200 self-contained workflows, each creating its own data, validating, and cleaning up test data and audit records.
+        factIds: [F-004, F-005]
+      - text: Integrated the suite with GitHub Actions so regression runs after every feature merge to main, not only before a release.
+        factIds: [F-006, F-008]
+      - text: Define testing standards, coding standards and testability expectations across those teams; mentor junior quality engineers.
+        factIds: [F-007]
+      - text: Design end-to-end validation for the integration flow, including failure modes at each boundary, from metadata generation and storage through transformation, authenticated gateway calls, tenant lookup and identity matching, to downstream create/update behavior.
+        factIds: [F-010]
+      - text: 'Validated the behavior of pipeline stages running on AWS Lambda and S3: metadata generation, file landing and downstream triggers, including failure and retry paths.'
+        factIds: [F-008]
+      - text: Introduced reusable prompt templates and a model- and effort-selection practice for the team's use of Claude, so junior engineers prompt well and avoid unnecessary token spend.
+        factIds: [F-009]
+  - title: Senior Quality Engineer
+    start: 2018-05
+    end: 2023-07
+    bullets:
+      - text: Quality engineering for passwordless and mobile authentication services.
+        factIds: [F-011]
+      - text: Developed and enhanced the shared test infrastructure and continuous-integration framework used across teams.
+        factIds: [F-003]
+      - text: Wrote test plans and testing methodology; drove design for testability; built reusable test code other engineers learn from.
+        factIds: [F-003]
+      - text: Investigated defects with developers and contributed functional and technical expertise to fixes.
+        factIds: [F-003]
+      - text: Applied data-driven testing, pairwise testing, mocking and test hooks where they fit the problem.
+        factIds: [F-003]
