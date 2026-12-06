@@ -11,7 +11,9 @@
 | Accessibility     | Playwright + axe, `tests/e2e/a11y.spec.ts`                  | no serious/critical violations (WCAG 2.2 AA tags); skip link; keyboard path to the PDF; heading outline.                                                            |
 | Layout            | Playwright, `tests/e2e/layout.spec.ts`                      | no horizontal scroll at 320–1280px; CTA in viewport on a phone; all internal links resolve; nothing animates under reduced motion.                                  |
 
-Browsers: Chromium, Firefox, WebKit, iPhone 13, Pixel 7 (`playwright.config.ts`). E2E runs against the production build via `astro preview`, never against the dev server.
+Case studies: `tests/unit/case-studies.test.ts` (schema, citations, section order, no banned terms, no unsupported precision) and `tests/e2e/case-studies.spec.ts`, which is data-driven from the content records: drafts must return 404 in production, and visible studies must render every section, a labelled diagram, pass axe and not overflow. CI runs it twice, against the production build and against the draft review build.
+
+Browsers: Chromium, Firefox, WebKit, iPhone 13, Pixel 7 (`playwright.config.ts`). E2E runs against the production build in `dist/` served by `scripts/serve-dist.mjs`, never against the dev server.
 
 Commands: `npm run lint`, `npm run check`, `npm run test:unit`, `npm run build`, `npm run test:e2e`.
 

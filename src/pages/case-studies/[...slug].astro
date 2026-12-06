@@ -1,0 +1,206 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import FlowDiagram from '../../components/FlowDiagram.astro';
+import { site } from '../../lib/site';
+import { getCaseStudies, requireFact, formatDate } from '../../lib/content';
+
+export async function getStaticPaths() {
+  const studies = await getCaseStudies();
+  // No index page and no detail pages exist until at least one study is publishable.
+  if (studies.length === 0) return [];
+  return [
+    { params: { slug: undefined }, props: { study: undefined } },
+    ...studies.map((study) => ({ params: { slug: study.id }, props: { study } })),
+  ];
+}
+
+const { study } = Astro.props;
+const studies = await getCaseStudies();
+const isDraft = study?.data.approvalStatus === 'draft';
+const anyDraft = studies.some((s) => s.data.approvalStatus === 'draft');
+const evidence = study ? await Promise.all(study.data.evidenceIds.map(requireFact)) : [];
+const rendered = study ? await render(study) : undefined;
+const Content = rendered?.Content;
+---
+
+{study && Content ? (
+  <Base
+    title={study.data.title}
+    description={study.data.summary}
+    path={`/case-studies/${study.id}`}
+    noindex={isDraft}
+  >
+    <article class="section study">
+      <div class="container">
+        {isDraft && (
+          <p class="draft-banner" role="note">
+            Draft, not approved for publication. Visible in the local review build only.
+          </p>
+        )}
+        <p class="eyebrow">
+          <a href="/case-studies">Case studies</a>
+        </p>
+        <h1>{study.data.title}</h1>
+        <p class="lede">{study.data.summary}</p>
+        <dl class="meta">
+          <div>
+            <dt>Role</dt>
+            <dd>{study.data.role}</dd>
+          </div>
+          <div>
+            <dt>Period</dt>
+            <dd>{study.data.period}</dd>
+          </div>
+          <div>
+            <dt>Stack</dt>
+            <dd>{study.data.stack.join(', ')}</dd>
+          </div>
+        </dl>
+
+        <FlowDiagram {...study.data.diagram} />
+
+        <div class="prose">
+          <Content />
+
+          <h2>Evidence</h2>
+          <ul>
+            {evidence.map((f) => (
+              <li>{f.text}</li>
+            ))}
+          </ul>
+          <p class="muted small">
+            Each line is a recorded, owner-approved fact from this site's content records.
+          </p>
+
+          <h2>Lessons</h2>
+          <ul>
+            {study.data.lessons.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+
+          <h2>What this study does not claim</h2>
+          <ul>
+            {study.data.limits.map((l) => (
+              <li>{l}</li>
+            ))}
+          </ul>
+        </div>
+
+        <p class="muted small">
+          Last updated {formatDate(study.data.updatedAt)}. Details are generalized; no employer
+          systems, data or identifiers are shown.
+        </p>
+        <p class="next">
+          <a class="button button-secondary" href="/case-studies">
+            All case studies
+          </a>
+          <a class="button button-primary" href="/contact">
+            Get in touch
+          </a>
+        </p>
+      </div>
+    </article>
+  </Base>
+) : (
+  <Base
+    title="Case studies"
+    description={`Engineering case studies by ${site.name}: regression automation as a merge gate, end-to-end integration validation, and cost-conscious AI adoption.`}
+    path="/case-studies"
+    noindex={anyDraft}
+  >
+    <section class="section">
+      <div class="container">
+        <p class="eyebrow">Case studies</p>
+        <h1>How the work was done, and what it changed</h1>
+        <p class="lede">
+          Each study follows the same order: problem, constraints, my contribution, approach and
+          trade-offs, evidence, lessons. Details are generalized and every claim is backed by a
+          recorded fact.
+        </p>
+        <ul class="cards">
+          {studies.map((s) => (
+            <li>
+              <h2>
+                <a href={`/case-studies/${s.id}`}>{s.data.title}</a>
+              </h2>
+              <p>{s.data.summary}</p>
+              <p class="muted small">
+                {s.data.role} · {s.data.period}
+                {s.data.approvalStatus === 'draft' && ' · Draft, not approved for publication'}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  </Base>
+)}
+
+<style>
+  .meta {
+    display: grid;
+    gap: var(--space-3) var(--space-8);
+    grid-template-columns: 1fr;
+    margin: var(--space-6) 0 0;
+  }
+  @media (min-width: 40rem) {
+    .meta {
+      grid-template-columns: repeat(3, auto);
+      justify-content: start;
+    }
+  }
+  .meta dt {
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+  .meta dd {
+    margin: 0;
+  }
+  .prose :global(h2) {
+    margin-top: var(--space-12);
+  }
+  .prose :global(p),
+  .prose :global(ul),
+  .prose :global(ol) {
+    max-width: var(--measure);
+  }
+  .small {
+    font-size: var(--text-small);
+  }
+  .next {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-3);
+    margin-top: var(--space-8);
+    max-width: none;
+  }
+  .cards {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-8) 0 0;
+    display: grid;
+    gap: var(--space-6);
+  }
+  .cards li {
+    margin: 0;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .cards h2 {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-2);
+  }
+  .draft-banner {
+    max-width: none;
+    padding: var(--space-3) var(--space-4);
+    border: 1.5px dashed var(--color-muted);
+    border-radius: var(--radius);
+    font-size: var(--text-small);
+    font-weight: 600;
+  }
+</style>

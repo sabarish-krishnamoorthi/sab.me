@@ -1,0 +1,91 @@
+---
+/**
+ * A flow rendered as an ordered list, so it is a real sequence for assistive technology,
+ * wraps on small screens without horizontal scroll, and needs no image or script.
+ */
+interface Props {
+  title: string;
+  caption: string;
+  steps: { label: string; detail: string }[];
+}
+const { title, caption, steps } = Astro.props;
+const id = `flow-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
+---
+
+<figure class="flow" aria-labelledby={id}>
+  <p class="flow-title" id={id}>
+    {title}
+  </p>
+  <ol>
+    {steps.map((s, i) => (
+      <li>
+        <span class="n tabular" aria-hidden="true">
+          {i + 1}
+        </span>
+        <span class="label">{s.label}</span>
+        <span class="detail">{s.detail}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption>{caption}</figcaption>
+</figure>
+
+<style>
+  .flow {
+    margin: var(--space-8) 0;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  .flow-title {
+    font-family: var(--font-display);
+    font-weight: 600;
+    margin-bottom: var(--space-4);
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--space-3);
+    grid-template-columns: 1fr;
+    counter-reset: step;
+  }
+  @media (min-width: 40rem) {
+    ol {
+      grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    }
+  }
+  li {
+    position: relative;
+    margin: 0;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-left: 3px solid var(--color-brand);
+    border-radius: var(--radius);
+    background: var(--color-canvas);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+  }
+  .n {
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-brand);
+  }
+  .label {
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .detail {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    line-height: 1.45;
+  }
+  figcaption {
+    margin-top: var(--space-4);
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+</style>

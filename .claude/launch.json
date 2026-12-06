@@ -8,6 +8,12 @@
       "port": 4321
     },
     {
+      "name": "sab.me (draft review build)",
+      "runtimeExecutable": "node",
+      "runtimeArgs": ["scripts/serve-dist.mjs", "4322", ".draft-dist"],
+      "port": 4322
+    },
+    {
       "name": "sab.me (dev)",
       "runtimeExecutable": "npm",
       "runtimeArgs": ["run", "dev"],

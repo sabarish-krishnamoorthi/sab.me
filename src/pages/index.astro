@@ -6,7 +6,7 @@ import Timeline from '../components/Timeline.astro';
 import SkillLists from '../components/SkillLists.astro';
 import { site } from '../lib/site';
 import { personJsonLd } from '../lib/seo';
-import { getResume, requireFact, formatDate } from '../lib/content';
+import { getResume, requireFact, formatDate, getCaseStudies } from '../lib/content';
 import portrait from '../assets/portrait/portrait-master-1300x1625.jpg';
 
 const resume = await getResume();
@@ -14,6 +14,7 @@ const regression = await requireFact('F-004');
 const workflows = await requireFact('F-005');
 const gate = await requireFact('F-006');
 const education = await requireFact('F-015');
+const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-merge-gate');
 ---
 
 <Base
@@ -82,9 +83,15 @@ const education = await requireFact('F-015');
       <p>{regression.text}</p>
       <p>{workflows.text}</p>
       <p>{gate.text}</p>
-      <p class="muted small">
-        A full case study with the workflow design follows in the next release of this site.
-      </p>
+      {featured ? (
+        <p>
+          <a class="button button-secondary" href={`/case-studies/${featured.id}`}>
+            Read the case study
+          </a>
+        </p>
+      ) : (
+        <p class="muted small">A full case study with the workflow design is in review.</p>
+      )}
     </div>
   </section>
 

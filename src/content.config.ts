@@ -1,6 +1,12 @@
 import { defineCollection } from 'astro:content';
 import { glob, file } from 'astro/loaders';
-import { careerFactSchema, experienceSchema, skillSchema, resumeSchema } from './lib/schemas';
+import {
+  careerFactSchema,
+  experienceSchema,
+  skillSchema,
+  resumeSchema,
+  caseStudySchema,
+} from './lib/schemas';
 
 /**
  * Everything under src/content is public by construction. Private material lives in .private/ only.
@@ -27,4 +33,9 @@ const resume = defineCollection({
   schema: resumeSchema,
 });
 
-export const collections = { facts, experience, skills, resume };
+const caseStudies = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/case-studies' }),
+  schema: caseStudySchema,
+});
+
+export const collections = { facts, experience, skills, resume, caseStudies };
