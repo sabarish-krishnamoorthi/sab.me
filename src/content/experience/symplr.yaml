@@ -14,7 +14,7 @@ roles:
         factIds: [F-004, F-005]
       - text: Widened regression coverage beyond the manual cycle, adding critical and edge-case scenarios that were not practical to test by hand.
         factIds: [F-018]
-      - text: Made regression practical after each feature merge to main, not only before a release; the 90-minute run is started manually by design.
+      - text: Made full regression part of feature verification: it runs before each feature is merged to main, not only before a release; the 90-minute run is started manually by design.
         factIds: [F-006, F-019]
       - text: Define testing standards, coding standards and testability expectations across those teams; mentor junior quality engineers.
         factIds: [F-007]
