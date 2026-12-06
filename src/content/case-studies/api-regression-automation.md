@@ -1,6 +1,6 @@
 ---
 title: 'From four working days to 90 minutes: automating API regression'
-summary: 'A manual API regression cycle took three engineers four working days, so it ran only before a release. I rebuilt it as about 200 self-contained automated workflows that finish in 90 minutes, cover more than the manual cycle did, and are now run after each feature merge to main.'
+summary: 'A manual API regression cycle took three engineers four working days, so it ran only before a release. I rebuilt it as about 200 self-contained automated workflows that finish in 90 minutes, cover more than the manual cycle did, and are now run before each feature is merged to main.'
 order: 1
 approvalStatus: draft
 updatedAt: '2026-12-06'
@@ -27,9 +27,9 @@ diagram:
 lessons:
   - 'Cleanup is part of the test, not housekeeping. A suite that leaves data behind cannot be run often, and a suite that cannot be run often stops being trusted.'
   - 'Automation should buy coverage, not only time. The run is shorter than the manual cycle and also tests critical and edge cases the manual cycle never reached.'
-  - 'Not everything belongs in the pipeline. A 90-minute run that needs private-network access is cheaper and simpler to start by hand after a merge than to host in CI.'
+  - 'Not everything belongs in the pipeline. A 90-minute run that needs private-network access is cheaper and simpler to start by hand during feature verification than to host in CI.'
 limits:
-  - 'The run is not triggered by the CI pipeline. A person starts it after a feature merge.'
+  - 'The run is not triggered by the CI pipeline. A person starts it during feature verification, before the merge to main.'
   - 'No defect-escape, release-frequency or cost figures are claimed; they were not measured for this study.'
   - 'The four working days are not converted to hours, because the length of a working day is not stated in the record.'
   - 'Workflow counts are approximate.'
@@ -43,7 +43,7 @@ API regression was manual. One full cycle took three engineers four working days
 
 - The tests exercise real API flows, so every run creates records and audit entries. A suite meant to run often has to remove what it creates, and only what it creates.
 - A full run needs private-network access to a database, which hosted CI runners do not have by default.
-- A full run takes about 90 minutes, so running it automatically on every merge has a real compute cost.
+- A full run takes about 90 minutes, so running it automatically for every feature has a real compute cost.
 - It had to be built with the tools the team already used for API testing, so other engineers could read, extend and repair it.
 
 ## My contribution
@@ -60,4 +60,4 @@ I designed and built the automated suite in ReadyAPI and Groovy. I consolidated 
 
 **More coverage, not the same coverage faster.** The suite covers what the team used to test by hand, and adds critical and edge-case scenarios that would otherwise not have been tested in regression at all.
 
-**A manual trigger, on purpose.** The run could have been wired into the CI pipeline. We chose not to. It takes about 90 minutes and needs private-network database access, so hosting it in CI for every merge would mean paying for runner time and for network plumbing. The team starts the run after each feature merge instead. Regression moved from once before a release to after each merge, without that cost.
+**A manual trigger, on purpose.** The run could have been wired into the CI pipeline. We chose not to. It takes about 90 minutes and needs private-network database access, so hosting it in CI for every feature would mean paying for runner time and for network plumbing. The team starts the run as part of verifying each feature, before it is merged to main. Regression moved from once before a release to once per feature, before the change reaches main, without that cost.
