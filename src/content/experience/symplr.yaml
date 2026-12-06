@@ -12,8 +12,10 @@ roles:
         factIds: [F-007]
       - text: Replaced a manual API regression cycle of four working days for three engineers with a 90-minute automated run of about 200 self-contained workflows, each creating its own data, validating, and cleaning up test data and audit records.
         factIds: [F-004, F-005]
-      - text: Integrated the suite with GitHub Actions so regression runs after every feature merge to main, not only before a release.
-        factIds: [F-006, F-008]
+      - text: Widened regression coverage beyond the manual cycle, adding critical and edge-case scenarios that were not practical to test by hand.
+        factIds: [F-018]
+      - text: Made regression practical after each feature merge to main, not only before a release; the 90-minute run is started manually by design.
+        factIds: [F-006, F-019]
       - text: Define testing standards, coding standards and testability expectations across those teams; mentor junior quality engineers.
         factIds: [F-007]
       - text: Design end-to-end validation for the integration flow, including failure modes at each boundary, from metadata generation and storage through transformation, authenticated gateway calls, tenant lookup and identity matching, to downstream create/update behavior.

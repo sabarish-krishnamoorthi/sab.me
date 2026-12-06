@@ -12,6 +12,7 @@ import portrait from '../assets/portrait/portrait-master-1300x1625.jpg';
 const resume = await getResume();
 const regression = await requireFact('F-004');
 const workflows = await requireFact('F-005');
+const coverage = await requireFact('F-018');
 const gate = await requireFact('F-006');
 const education = await requireFact('F-015');
 const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-merge-gate');
@@ -30,7 +31,8 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-m
           {site.name} · {site.title}
         </p>
         <h1>
-          I turn multi-day manual regression into automated quality gates that run on every merge.
+          I replaced four days of manual API regression with a 90-minute automated suite that tests
+          more than the manual cycle did.
         </h1>
         <p class="lede">
           Staff Quality Engineer with 16+ years in enterprise healthcare software and medical
@@ -79,9 +81,10 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-m
   <section class="section" aria-labelledby="featured-heading">
     <div class="container featured">
       <p class="eyebrow">Featured work</p>
-      <h2 id="featured-heading">Four working days of regression, now 90 minutes on every merge</h2>
+      <h2 id="featured-heading">Four working days of regression, now a 90-minute automated run</h2>
       <p>{regression.text}</p>
       <p>{workflows.text}</p>
+      <p>{coverage.text}</p>
       <p>{gate.text}</p>
       {featured ? (
         <p>
