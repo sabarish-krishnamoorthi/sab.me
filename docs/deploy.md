@@ -19,6 +19,14 @@ Nothing in this document has been executed. Each step needs an explicit owner go
 
 Detach the custom domain and restore the `A` record to the GoDaddy IP, or switch nameservers back at GoDaddy. Keep GoDaddy hosting alive for 30 days after cutover, then cancel it and delete the WordPress install.
 
+## Status (2026-12-06)
+
+- Preview deployed to https://sab-me.sab-me.workers.dev (Cloudflare account created by the owner; Wrangler logged in locally).
+- Verified on the preview: security headers, immutable asset caching, PDF content type, legacy blog URLs return 404 with the retirement note, `/feed` and `/wp-sitemap*` redirect, trailing slashes dropped to match canonicals, 50 of 50 Playwright tests pass in Chromium and mobile Chrome.
+- `sab.me` itself is untouched and still serves WordPress from GoDaddy.
+- A new `workers.dev` subdomain takes about two minutes to get its TLS certificate; early requests fail at the handshake.
+- After the custom domain is attached, consider setting `"workers_dev": false` so the preview address stops serving a duplicate copy.
+
 ## Repository secrets
 
 - `BANNED_TERMS`: contents of `.private/banned-terms.txt`. Required by CI; set it before the first push.

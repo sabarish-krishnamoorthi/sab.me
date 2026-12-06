@@ -19,7 +19,9 @@
     "test:unit": "vitest run",
     "test:e2e": "playwright test",
     "validate": "node scripts/check-dist.mjs",
-    "export:wordpress": "node scripts/export-wordpress.mjs"
+    "export:wordpress": "node scripts/export-wordpress.mjs",
+    "deploy:dry": "wrangler deploy --dry-run",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.7",
