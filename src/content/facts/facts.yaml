@@ -49,7 +49,7 @@
     explanation: Each workflow sets up its own data, validates, and cleans up authorized test data and audit records, so runs are repeatable and leave no residue.
 
 - id: F-006
-  text: The automated regression is run after each feature merge to main, instead of only before a release. The run is started manually by design.
+  text: The automated regression is run before each feature is merged to main, as part of feature verification, instead of only before a release. The run is started manually by design.
   sourceType: owner
   approvalStatus: approved
   visibility: public
@@ -140,7 +140,7 @@
   updatedAt: '2026-12-06'
 
 - id: F-019
-  text: The regression run is triggered manually, not from the CI pipeline, as a deliberate choice. It takes about 90 minutes and needs private-network access to a database, so running it on hosted CI for every merge would add cost and infrastructure for little benefit.
+  text: The regression run is triggered manually, not from the CI pipeline, as a deliberate choice. It takes about 90 minutes and needs private-network access to a database, so running it on hosted CI for every feature would add cost and infrastructure for little benefit.
   sourceType: owner
   approvalStatus: approved
   visibility: public
