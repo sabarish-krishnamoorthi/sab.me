@@ -34,7 +34,7 @@ export function personJsonLd(imageUrl?: string) {
       'Software quality engineering',
       'API test automation',
       'Integration validation',
-      'Continuous integration quality gates',
+      'Regression test strategy',
     ],
   };
 }

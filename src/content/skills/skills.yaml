@@ -32,7 +32,7 @@
   evidenceFactId: F-008
 - order: 6
   id: ci-gates
-  name: 'Regression as a merge gate'
+  name: 'Regression strategy: full automated runs after each feature merge'
   category: 'CI'
   status: current
   evidenceFactId: F-006
