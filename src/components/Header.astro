@@ -1,12 +1,15 @@
 ---
 import { site } from '../lib/site';
+import { getCaseStudies } from '../lib/content';
 
 interface Props {
   currentPath: string;
 }
 const { currentPath } = Astro.props;
+const hasCaseStudies = (await getCaseStudies()).length > 0;
 const links = [
   { href: '/experience', label: 'Experience' },
+  ...(hasCaseStudies ? [{ href: '/case-studies', label: 'Case studies' }] : []),
   { href: '/resume', label: 'Résumé' },
   { href: '/contact', label: 'Contact' },
 ];
@@ -21,7 +24,12 @@ const links = [
       <ul>
         {links.map((l) => (
           <li>
-            <a href={l.href} aria-current={currentPath === l.href ? 'page' : undefined}>
+            <a
+              href={l.href}
+              aria-current={
+                currentPath === l.href || currentPath.startsWith(l.href + '/') ? 'page' : undefined
+              }
+            >
               {l.label}
             </a>
           </li>

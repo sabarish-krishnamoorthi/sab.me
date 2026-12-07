@@ -7,6 +7,7 @@ export default [
   {
     ignores: [
       'dist/**',
+      '.draft-dist/**',
       'node_modules/**',
       '.astro/**',
       '.private/**',

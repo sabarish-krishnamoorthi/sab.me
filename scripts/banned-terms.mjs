@@ -8,6 +8,7 @@ export const GENERIC_BANNED = [
   'PRIVATE-TEST-SENTINEL',
   'F-999',
   '[[CONFIRM',
+  'not approved for publication',
   'salary',
   'compensation target',
 ];

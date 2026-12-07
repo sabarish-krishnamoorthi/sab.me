@@ -13,9 +13,18 @@ interface Props {
   /** JSON-LD object to embed, if any. */
   jsonLd?: Record<string, unknown>;
   ogImage?: string;
+  /** Draft review builds must never be indexed. */
+  noindex?: boolean;
 }
 
-const { title, description, path, jsonLd, ogImage = '/og/portrait.jpg' } = Astro.props;
+const {
+  title,
+  description,
+  path,
+  jsonLd,
+  ogImage = '/og/portrait.jpg',
+  noindex = false,
+} = Astro.props;
 const fullTitle = pageTitle(title);
 const url = canonical(path);
 ---
@@ -28,6 +37,7 @@ const url = canonical(path);
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={url} />
+    {noindex && <meta name="robots" content="noindex, nofollow" />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="color-scheme" content="light" />

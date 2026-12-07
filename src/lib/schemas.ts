@@ -70,3 +70,29 @@ export const resumeSchema = z.object({
   highlightFactIds: z.array(z.string()).min(1),
   education: z.array(z.object({ degree: z.string(), institution: z.string(), date: z.string() })),
 });
+
+export const caseStudySchema = z.object({
+  title: z.string(),
+  summary: z.string().min(40),
+  order: z.number().int(),
+  approvalStatus,
+  updatedAt: isoDate,
+  role: z.string(),
+  period: z.string(),
+  stack: z.array(z.string()).min(1),
+  /** Approved public facts this study rests on. Rendered as the Evidence section. */
+  evidenceIds: z.array(z.string().regex(/^F-\d{3}$/)).min(1),
+  /** Generalized flow, rendered as an ordered diagram. Never the employer's real topology. */
+  diagram: z.object({
+    title: z.string(),
+    caption: z.string(),
+    /** Heading of the annotation column beside the stages. */
+    annotationLabel: z.string().optional(),
+    steps: z.array(z.object({ label: z.string(), detail: z.string() })).min(3),
+    /** Optional split at the end of the flow, e.g. into several downstream products. */
+    fanOut: z.object({ label: z.string(), targets: z.array(z.string()).min(2).max(3) }).optional(),
+  }),
+  lessons: z.array(z.string()).min(2),
+  /** What the study deliberately does not claim. */
+  limits: z.array(z.string()).min(1),
+});

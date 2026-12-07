@@ -15,3 +15,6 @@ dist/
 # Test output
 playwright-report/
 test-results/
+
+# Local review build that includes drafts; never deployed
+.draft-dist/

@@ -167,6 +167,20 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-023
+  text: The team prompt templates follow a six-part structure of role, context, task, constraints, output format and validation, and have been used for API test scenario generation. The internal templates themselves are not published.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-024
+  text: Before the templates, quality engineers were using up their AI usage budget within about ten days. With the templates and deliberate model and effort selection, the budget lasted longer. This is an observation, not a benchmark, and the improvement is not quantified.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.

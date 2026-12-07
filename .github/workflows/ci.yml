@@ -34,6 +34,11 @@ jobs:
         env:
           CI: true
           BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
+      - name: Build and test draft content (never deployed)
+        run: npm run build:drafts && npm run test:e2e:drafts
+        env:
+          CI: true
+          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
       - uses: actions/upload-artifact@v4
         if: always()
         with:

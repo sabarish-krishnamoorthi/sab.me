@@ -13,6 +13,12 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 **resume** (`resume/*.yaml`) — `{ roleFocus, published, updatedAt, pdfPath, headline, summary, highlightFactIds[], education[] }`. Highlights are rendered from facts, so a highlight can never say something a fact does not.
 
+**caseStudies** (`case-studies/*.md`) — frontmatter `{ title, summary, order, approvalStatus, updatedAt, role, period, stack[], evidenceIds[], diagram { title, caption, steps[] }, lessons[], limits[] }`; body has exactly four sections: Problem, Constraints, My contribution, Approach and trade-offs. The page template adds Evidence (rendered from the cited facts), Lessons, and "What this study does not claim". Percentages and speed-up multipliers are rejected by the unit tests unless a fact carries them.
+
+## Drafts
+
+A case study with `approvalStatus: draft` is not built into production at all: no page, no index entry, no navigation link, no sitemap entry. `npm run build:drafts` writes a separate review build to `.draft-dist/` with drafts visible, bannered and marked noindex; `npm run preview:drafts` serves it on port 4322. The draft banner text is a banned term in the production output scan, so a draft cannot ship by accident. To publish, the owner approves and the status changes to `approved` in a pull request.
+
 ## Approval workflow
 
 1. Owner states or confirms a fact in writing.
