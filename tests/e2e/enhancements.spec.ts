@@ -47,6 +47,33 @@ test.describe('regression walkthrough (D46)', () => {
     await expect(heading('Clean up')).toBeVisible();
   });
 
+  test('simulates a failed check: validation fails, cleanup still runs (F-040)', async ({
+    page,
+  }) => {
+    await page.goto(STUDY);
+    const section = page.getByRole('region', { name: 'Step through one workflow' });
+    const toggle = section.getByRole('button', { name: 'Simulate a failed check' });
+    const next = section.getByRole('button', { name: 'Next' });
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(section.getByRole('heading', { name: /Validate/ })).toBeVisible();
+    await expect(section.getByText('none found')).toBeVisible();
+    await expect(section.locator('[aria-live]')).toContainText('cleanup still runs');
+
+    await next.click();
+    await expect(section.getByText('none to remove')).toBeVisible();
+    await next.click();
+    await expect(section.getByText(/account activation\s+FAIL/)).toBeVisible();
+    await expect(section.getByText(/validate ✗\s+clean up ✓/)).toBeVisible();
+
+    await toggle.click();
+    await expect(toggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(section.getByText(/account activation\s+PASS/)).toBeVisible();
+    await expect(section.getByText(/account activation\s+FAIL/)).toBeHidden();
+  });
+
   test('works from the keyboard alone', async ({ page }) => {
     await page.goto(STUDY);
     const section = page.getByRole('region', { name: 'Step through one workflow' });
@@ -75,6 +102,7 @@ test.describe('regression walkthrough (D46)', () => {
         await expect(section.getByRole('heading', { name: new RegExp(label) })).toBeVisible();
       }
       await expect(section.getByRole('button')).toHaveCount(0);
+      await expect(section.getByText('If a check fails').first()).toBeVisible();
     });
   });
 });

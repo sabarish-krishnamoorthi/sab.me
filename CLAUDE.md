@@ -1,6 +1,6 @@
 # SAB.ME — Claude Code Project Instructions
 
-**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.2 · **Date:** 2026-12-07 (synced with `docs/decisions.md` through D48)
+**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.2 · **Date:** 2026-12-07 (synced with `docs/decisions.md` through D49)
 
 ## 0. Current state and precedence
 

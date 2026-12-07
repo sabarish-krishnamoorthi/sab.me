@@ -13,7 +13,7 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 **resume** (`resume/*.yaml`) — `{ roleFocus, published, updatedAt, pdfPath, headline, summary, highlightFactIds[], education[] }`. Highlights are rendered from facts, so a highlight can never say something a fact does not.
 
-**caseStudies** (`case-studies/*.md`) — frontmatter `{ title, summary, order, approvalStatus, updatedAt, role, period, stack[], evidenceIds[], diagram { title, caption, steps[] }, walkthrough? { title, note, steps[{ label, does, example, why }] }, lessons[], limits[] }`; body has exactly four sections: Problem, Constraints, My contribution, Approach and trade-offs. The page template adds Evidence (rendered from the cited facts), Lessons, and "What this study does not claim". The optional walkthrough (D46) uses invented, synthetic data only, and the schema rejects a note that does not say so. Percentages and speed-up multipliers are rejected by the unit tests unless a fact carries them.
+**caseStudies** (`case-studies/*.md`) — frontmatter `{ title, summary, order, approvalStatus, updatedAt, role, period, stack[], evidenceIds[], diagram { title, caption, steps[] }, walkthrough? { title, note, steps[{ label, does, example, why, failExample?, failWhy? }] }, lessons[], limits[] }`; body has exactly four sections: Problem, Constraints, My contribution, Approach and trade-offs. The page template adds Evidence (rendered from the cited facts), Lessons, and "What this study does not claim". The optional walkthrough (D46) uses invented, synthetic data only, and the schema rejects a note that does not say so. Percentages and speed-up multipliers are rejected by the unit tests unless a fact carries them.
 
 ## Résumé
 

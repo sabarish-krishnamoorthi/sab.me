@@ -11,9 +11,17 @@
 interface Props {
   title: string;
   note: string;
-  steps: { label: string; does: string; example: string; why: string }[];
+  steps: {
+    label: string;
+    does: string;
+    example: string;
+    why: string;
+    failExample?: string | undefined;
+    failWhy?: string | undefined;
+  }[];
 }
 const { title, note, steps } = Astro.props;
+const canFail = steps.some((s) => s.failExample);
 ---
 
 <section class="walkthrough" aria-labelledby="walkthrough-title" data-walkthrough>
@@ -21,6 +29,15 @@ const { title, note, steps } = Astro.props;
   <p class="note">
     <span class="badge">Demo</span> {note}
   </p>
+
+  {canFail && (
+    <p class="mode" data-mode hidden>
+      <button type="button" class="toggle" aria-pressed="false" data-fail-toggle>
+        <span class="switch" aria-hidden="true" />
+        Simulate a failed check
+      </button>
+    </p>
+  )}
 
   <ol class="stepper" data-stepper hidden>
     {steps.map((s, i) => (
@@ -42,10 +59,21 @@ const { title, note, steps } = Astro.props;
           <span class="tabular">{i + 1}.</span> {s.label}
         </h3>
         <p class="does">{s.does}</p>
-        <pre class="example"><code>{s.example.trimEnd()}</code></pre>
-        <p class="why">
-          <strong>Why it matters.</strong> {s.why}
-        </p>
+        <div data-variant="pass">
+          <pre class="example"><code>{s.example.trimEnd()}</code></pre>
+          <p class="why">
+            <strong>Why it matters.</strong> {s.why}
+          </p>
+        </div>
+        {s.failExample && (
+          <div class="fail" data-variant="fail">
+            <p class="fail-label">
+              <span aria-hidden="true">✗</span> If a check fails
+            </p>
+            <pre class="example"><code>{s.failExample.trimEnd()}</code></pre>
+            {s.failWhy && <p class="why">{s.failWhy}</p>}
+          </div>
+        )}
       </li>
     ))}
   </ol>
@@ -69,7 +97,22 @@ const { title, note, steps } = Astro.props;
     const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
     const position = root.querySelector<HTMLElement>('[data-position]')!;
     const total = panels.length;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-fail-toggle]');
+    const firstFailing = panels.findIndex((p) => p.querySelector('[data-variant="fail"]'));
     let current = 0;
+    let failing = false;
+
+    // Steps with a failure variant show either the passing or the failing version.
+    const applyVariant = () => {
+      for (const p of panels) {
+        const fail = p.querySelector<HTMLElement>('[data-variant="fail"]');
+        const pass = p.querySelector<HTMLElement>('[data-variant="pass"]')!;
+        if (fail) {
+          fail.hidden = !failing;
+          pass.hidden = failing;
+        }
+      }
+    };
 
     const show = (index: number, announce: boolean) => {
       current = Math.max(0, Math.min(total - 1, index));
@@ -87,11 +130,27 @@ const { title, note, steps } = Astro.props;
     };
 
     buttons.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+    toggle?.addEventListener('click', () => {
+      failing = !failing;
+      toggle.setAttribute('aria-pressed', String(failing));
+      root.classList.toggle('is-failing', failing);
+      applyVariant();
+      if (failing && firstFailing >= 0) {
+        show(firstFailing, false);
+        position.textContent = `Failed check simulated. Step ${firstFailing + 1} of ${total}: the check fails, and cleanup still runs.`;
+      } else {
+        show(current, false);
+        position.textContent = `Back to a passing run. Step ${current + 1} of ${total}.`;
+      }
+    });
     prev.addEventListener('click', () => show(current - 1, true));
     next.addEventListener('click', () => show(current + 1, true));
 
     root.querySelector<HTMLElement>('[data-stepper]')!.hidden = false;
     root.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+    const mode = root.querySelector<HTMLElement>('[data-mode]');
+    if (mode) mode.hidden = false;
+    applyVariant();
     root.classList.add('is-enhanced');
     show(0, false);
   }
@@ -125,6 +184,74 @@ const { title, note, steps } = Astro.props;
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--color-ink);
+  }
+  .mode {
+    margin: 0 0 var(--space-4);
+  }
+  .mode[hidden] {
+    display: none;
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle:hover {
+    border-color: var(--color-muted);
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    border: 1.5px solid var(--color-muted);
+    border-radius: 999px;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+    translate: 0 -50%;
+  }
+  .toggle[aria-pressed='true'] .switch {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+  .toggle[aria-pressed='true'] .switch::after {
+    left: auto;
+    right: 0.2rem;
+    background: var(--color-on-brand);
+  }
+  .fail {
+    margin-top: var(--space-4);
+    padding-left: var(--space-4);
+    border-left: 3px dashed var(--color-muted);
+  }
+  .is-enhanced .fail {
+    margin-top: 0;
+  }
+  .fail-label {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+  [data-variant][hidden] {
+    display: none;
   }
   .stepper {
     list-style: none;
@@ -242,8 +369,12 @@ const { title, note, steps } = Astro.props;
     .controls {
       display: none !important;
     }
-    .panel[hidden] {
+    .panel[hidden],
+    [data-variant][hidden] {
       display: block;
+    }
+    .mode {
+      display: none !important;
     }
   }
 </style>

@@ -136,6 +136,9 @@ export const caseStudySchema = z.object({
             does: z.string(),
             example: z.string(),
             why: z.string(),
+            /** What this step shows when the visitor simulates a failed check. */
+            failExample: z.string().optional(),
+            failWhy: z.string().optional(),
           }),
         )
         .min(3),
