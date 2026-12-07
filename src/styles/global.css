@@ -165,6 +165,29 @@ a:hover {
   white-space: nowrap;
 }
 
+/*
+ * Page transitions (D45): a short cross-fade between pages, using the
+ * browser's own cross-document view transitions. No JavaScript. Browsers
+ * without support navigate as before. Visitors who ask for reduced motion
+ * get no transition at all, because the opt-in lives inside this query.
+ * The header is named so it holds still while the page content fades.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

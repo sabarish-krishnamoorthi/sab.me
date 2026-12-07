@@ -17,7 +17,7 @@ Light theme only. Tokens in `src/styles/tokens.css`; every text/background pair 
 
 Type: Manrope (headings, metrics), Inter (body). Fluid sizes via `clamp()`; display 32–56px, body 16–18px, line-height 1.6; reading measure 68ch; content max 72rem; 4/8px spacing scale; 12–16px radii; one restrained shadow.
 
-Interaction: 44px minimum touch targets, visible 3px focus ring, no hover-only affordances, no animation (and a test that confirms none runs under `prefers-reduced-motion`).
+Interaction: 44px minimum touch targets, visible 3px focus ring, no hover-only affordances. The only motion is a 180 ms cross-fade between pages using the browser's cross-document view transitions, with the header held still (D45); it is opted into only under `prefers-reduced-motion: no-preference`, so visitors who ask for reduced motion get none. No scroll, entrance or decorative animation. Tests confirm the transition runs normally and is off under reduced motion, and that no animation runs under reduced motion.
 
 Homepage order: header → hero + résumé CTA → three footnoted metrics → employment timeline and education → featured regression summary → skills by currency → contact → footer.
 
