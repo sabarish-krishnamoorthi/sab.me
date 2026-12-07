@@ -15,6 +15,7 @@ evidenceIds: [F-010, F-008, F-007]
 diagram:
   title: A generalized integration flow, and the question a test asks at each boundary
   caption: 'Synthetic and generalized. Stage names describe kinds of components, not the real services, vendors or topology of any employer system.'
+  annotationLabel: What a test asks at this boundary
   steps:
     - label: Ingestion
       detail: 'Data arrives from an upstream system of record. Did everything arrive, once?'
@@ -30,6 +31,9 @@ diagram:
       detail: 'The record is matched to a tenant and to an existing identity. Right tenant, no duplicate?'
     - label: Downstream synchronization
       detail: 'Three products create or update their copy. Do all three agree afterward?'
+  fanOut:
+    label: create or update
+    targets: [Product A, Product B, Product C]
 lessons:
   - 'Test the boundaries, not only the ends. An end-to-end check that passes says little about which stage would have caught a bad record.'
   - 'Create and update are different tests. The second delivery of the same record is where duplicates and overwrites appear.'

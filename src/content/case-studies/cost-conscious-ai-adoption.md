@@ -14,6 +14,7 @@ evidenceIds: [F-009, F-017]
 diagram:
   title: Choosing how much model a task needs
   caption: 'A working practice, not a product. The steps describe a decision a person makes before sending a prompt.'
+  annotationLabel: The decision
   steps:
     - label: Classify the task
       detail: 'Is this routine and well specified, or does it need multi-step reasoning?'

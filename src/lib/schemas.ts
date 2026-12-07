@@ -86,7 +86,11 @@ export const caseStudySchema = z.object({
   diagram: z.object({
     title: z.string(),
     caption: z.string(),
+    /** Heading of the annotation column beside the stages. */
+    annotationLabel: z.string().optional(),
     steps: z.array(z.object({ label: z.string(), detail: z.string() })).min(3),
+    /** Optional split at the end of the flow, e.g. into several downstream products. */
+    fanOut: z.object({ label: z.string(), targets: z.array(z.string()).min(2).max(3) }).optional(),
   }),
   lessons: z.array(z.string()).min(2),
   /** What the study deliberately does not claim. */

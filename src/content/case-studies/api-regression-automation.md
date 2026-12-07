@@ -13,6 +13,7 @@ evidenceIds: [F-004, F-005, F-018, F-006, F-019]
 diagram:
   title: One self-contained workflow
   caption: 'Every workflow follows the same five stages and owns its data from start to finish. Generalized shape; not a diagram of any employer system.'
+  annotationLabel: What the workflow does
   steps:
     - label: Set up
       detail: Create the data this workflow needs. Depend on nothing left behind by another test.
