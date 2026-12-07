@@ -49,7 +49,7 @@
     explanation: Each workflow sets up its own data, validates, and cleans up authorized test data and audit records, so runs are repeatable and leave no residue.
 
 - id: F-006
-  text: Regression runs after every feature merge to main, instead of only before a release.
+  text: The automated regression is run before each feature is merged to main, as part of feature verification, instead of only before a release. The run is started manually by design.
   sourceType: owner
   approvalStatus: approved
   visibility: public
@@ -63,7 +63,7 @@
   updatedAt: '2026-12-06'
 
 - id: F-008
-  text: Current hands-on stack is ReadyAPI, Groovy, an internally developed API automation tool, GitHub and GitHub Actions; validates the behavior of pipeline stages running on AWS Lambda and S3, including failure and retry paths.
+  text: Current hands-on API automation stack is ReadyAPI with Groovy scripting.
   sourceType: owner
   approvalStatus: approved
   visibility: public
@@ -127,6 +127,41 @@
 
 - id: F-017
   text: Generative AI, retrieval-augmented generation and agentic AI are in progress as learning; no AI product, certification or production AI architecture has been delivered.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-018
+  text: The automated suite covers what the manual regression cycle covered, plus more critical and edge-case scenarios that would otherwise not have been tested in regression.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-019
+  text: The regression run is triggered manually, not from the CI pipeline, as a deliberate choice. It takes about 90 minutes and needs private-network access to a database, so running it on hosted CI for every feature would add cost and infrastructure for little benefit.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-020
+  text: Validates, through manual testing within the integration initiative, the behavior of pipeline stages running on AWS Lambda and S3, including failure and retry paths. Does not own the implementation of those cloud components.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-021
+  text: Hands-on experience with GitHub and GitHub Actions, including proofs of concept and other projects. Whether a project adopts them is a project decision; the API regression suite does not use them.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-022
+  text: Works with an internally developed API automation tool that is a pilot product on a separate initiative.
   sourceType: owner
   approvalStatus: approved
   visibility: public

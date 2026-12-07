@@ -12,14 +12,16 @@ roles:
         factIds: [F-007]
       - text: Replaced a manual API regression cycle of four working days for three engineers with a 90-minute automated run of about 200 self-contained workflows, each creating its own data, validating, and cleaning up test data and audit records.
         factIds: [F-004, F-005]
-      - text: Integrated the suite with GitHub Actions so regression runs after every feature merge to main, not only before a release.
-        factIds: [F-006, F-008]
+      - text: Widened regression coverage beyond the manual cycle, adding critical and edge-case scenarios that were not practical to test by hand.
+        factIds: [F-018]
+      - text: 'Made full regression part of feature verification. It runs before each feature is merged to main, not only before a release, and the 90-minute run is started manually by design.'
+        factIds: [F-006, F-019]
       - text: Define testing standards, coding standards and testability expectations across those teams; mentor junior quality engineers.
         factIds: [F-007]
       - text: Design end-to-end validation for the integration flow, including failure modes at each boundary, from metadata generation and storage through transformation, authenticated gateway calls, tenant lookup and identity matching, to downstream create/update behavior.
         factIds: [F-010]
       - text: 'Validated the behavior of pipeline stages running on AWS Lambda and S3: metadata generation, file landing and downstream triggers, including failure and retry paths.'
-        factIds: [F-008]
+        factIds: [F-020]
       - text: Introduced reusable prompt templates and a model- and effort-selection practice for the team's use of Claude, so junior engineers prompt well and avoid unnecessary token spend.
         factIds: [F-009]
   - title: Senior Quality Engineer

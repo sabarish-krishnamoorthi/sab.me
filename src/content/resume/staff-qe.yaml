@@ -9,10 +9,11 @@ summary: >-
   connects data across three products, working as a senior individual contributor on the core team
   that builds proofs of concept and foundational solutions, and giving technical direction to four
   engineering teams. Replaced an API regression cycle that took three engineers four working days
-  with a 90-minute automated run that executes after every merge to main. Hands-on with API and
-  workflow automation, CI quality gates, test-data lifecycle, and cost-conscious AI-assisted
+  with a 90-minute automated run that covers more than the manual cycle did and is now run before
+  each feature is merged to main. Hands-on with API and workflow automation, regression strategy,
+  test-data lifecycle, and cost-conscious AI-assisted
   engineering.
-highlightFactIds: [F-004, F-005, F-006, F-010, F-002, F-007, F-009]
+highlightFactIds: [F-004, F-018, F-010, F-007, F-009]
 education:
   - degree: MS, Software Engineering
     institution: Birla Institute of Technology and Science, Pilani
