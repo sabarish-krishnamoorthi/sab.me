@@ -93,7 +93,7 @@ const credibility = [
           <p>{featured.data.summary}</p>
           <ol class="mini-flow" aria-label={featured.data.diagram.title}>
             {featured.data.diagram.steps.map((s) => (
-              <li>{s.label}</li>
+              <li class="reveal">{s.label}</li>
             ))}
           </ol>
           <p>

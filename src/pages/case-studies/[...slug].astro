@@ -2,6 +2,7 @@
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import FlowDiagram from '../../components/FlowDiagram.astro';
+import WorkflowWalkthrough from '../../components/WorkflowWalkthrough.astro';
 import { site } from '../../lib/site';
 import { getCaseStudies, requireFact, formatDate } from '../../lib/content';
 
@@ -65,6 +66,8 @@ const Content = rendered?.Content;
         )}
 
         <FlowDiagram {...study.data.diagram} />
+
+        {study.data.walkthrough && <WorkflowWalkthrough {...study.data.walkthrough} />}
 
         <div class="prose">
           <Content />

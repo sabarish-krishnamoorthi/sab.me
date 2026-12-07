@@ -1,6 +1,6 @@
 # Design system (P0)
 
-Light theme only. Tokens in `src/styles/tokens.css`; every text/background pair is asserted ≥ 7:1 in `tests/unit/tokens.test.ts`.
+Light and dark themes (D48). The dark theme follows the visitor's system setting, on screen only; there is no toggle, so no script runs before paint, and print always uses the light palette. Dark values: deep slate canvas `#14171E` and surface `#1B1F28` (not pure black), warm off-white ink `#E6E3DD` (not pure white), muted `#AEB5C2`, a light version of the brand blue `#8CC8EE` with dark text on it (`--color-on-brand`). Tokens in `src/styles/tokens.css`; every text/background pair in both themes is asserted ≥ 7:1 in `tests/unit/tokens.test.ts`, and axe runs on the main pages in dark.
 
 | Token        | Value   | Contrast on canvas             | Use                                                                         |
 | ------------ | ------- | ------------------------------ | --------------------------------------------------------------------------- |
@@ -17,7 +17,15 @@ Light theme only. Tokens in `src/styles/tokens.css`; every text/background pair 
 
 Type: Manrope (headings, metrics), Inter (body). Fluid sizes via `clamp()`; display 32–56px, body 16–18px, line-height 1.6; reading measure 68ch; content max 72rem; 4/8px spacing scale; 12–16px radii; one restrained shadow.
 
-Interaction: 44px minimum touch targets, visible 3px focus ring, no hover-only affordances. The only motion is a 180 ms cross-fade between pages using the browser's cross-document view transitions, with the header held still (D45); it is opted into only under `prefers-reduced-motion: no-preference`, so visitors who ask for reduced motion get none. No scroll, entrance or decorative animation. Tests confirm the transition runs normally and is off under reduced motion, and that no animation runs under reduced motion.
+Interaction: 44px minimum touch targets, visible 3px focus ring, no hover-only affordances.
+
+Motion, all of it off under `prefers-reduced-motion: reduce`, verified by tests:
+
+- A 180 ms cross-fade between pages using the browser's cross-document view transitions, with the header held still (D45).
+- Diagram stages fade and rise 12 px as they scroll into view, using scroll-driven CSS animation, so nothing waits on a script (D47). The metrics never fade: they sit near the first screen's edge and must be fully legible on load. The axe test caught this.
+- Nothing else: no decorative, looping, parallax or count-up animation.
+
+Interactive demo (D46): the regression case study has a step-through walkthrough of one workflow with synthetic data, labelled "Demo". Without JavaScript it is a plain ordered list.
 
 Homepage order: header → hero + résumé CTA → three footnoted metrics → employment timeline and education → featured regression summary → skills by currency → contact → footer.
 

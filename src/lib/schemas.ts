@@ -121,6 +121,26 @@ export const caseStudySchema = z.object({
     /** Optional split at the end of the flow, e.g. into several downstream products. */
     fanOut: z.object({ label: z.string(), targets: z.array(z.string()).min(2).max(3) }).optional(),
   }),
+  /**
+   * Optional interactive walkthrough of one workflow, using invented, synthetic data (D46).
+   * `note` is the visible label that says so; it must mention synthetic data.
+   */
+  walkthrough: z
+    .object({
+      title: z.string(),
+      note: z.string().regex(/synthetic/i, 'the walkthrough note must say the data is synthetic'),
+      steps: z
+        .array(
+          z.object({
+            label: z.string(),
+            does: z.string(),
+            example: z.string(),
+            why: z.string(),
+          }),
+        )
+        .min(3),
+    })
+    .optional(),
   lessons: z.array(z.string()).min(2),
   /** What the study deliberately does not claim. */
   limits: z.array(z.string()).min(1),
