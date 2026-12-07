@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 for (const width of [320, 375, 768, 1280]) {
   test(`no horizontal scroll at ${width}px on any route`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
-    for (const path of ['/', '/experience', '/resume', '/contact']) {
+    for (const path of ['/', '/experience', '/resume', '/contact', '/case-studies']) {
       await page.goto(path);
       const overflow = await page.evaluate(
         () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
@@ -12,6 +12,20 @@ for (const width of [320, 375, 768, 1280]) {
     }
   });
 }
+
+test('case-study cards end where their text ends on a wide screen (D50)', async ({ page }) => {
+  await page.setViewportSize({ width: 1600, height: 900 });
+  await page.goto('/case-studies');
+  const gaps = await page.locator('.cards li').evaluateAll((cards) =>
+    cards.map((card) => {
+      const summary = card.querySelector('p')!;
+      return card.getBoundingClientRect().right - summary.getBoundingClientRect().right;
+    }),
+  );
+  expect(gaps.length).toBeGreaterThan(0);
+  // Only the card's padding and border may sit to the right of the summary, not an empty strip.
+  for (const gap of gaps) expect(gap).toBeLessThanOrEqual(32);
+});
 
 test('primary CTA is visible without scrolling on a phone', async ({ page }) => {
   await page.setViewportSize({ width: 375, height: 812 });
