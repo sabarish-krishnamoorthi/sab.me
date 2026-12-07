@@ -24,11 +24,10 @@ Owner-approved scope as of 2026-12-06 (supersedes the phase table in `docs/plan/
 
 ## P2 — differentiation (kept on the roadmap; must not delay launch)
 
-AI career assistant, evidence-based job-description matching, interactive engineering demonstrations. Rules in `CLAUDE.md` §7 still apply: approved public content only, citations, no match score, cost limits, graceful fallback.
+AI career assistant, evidence-based job-description matching, further interactive engineering demonstrations (the first, the regression walkthrough, shipped under D46). Rules in `CLAUDE.md` §7 still apply: approved public content only, citations, no match score, cost limits, graceful fallback.
 
 ## Deferred
 
-- Dark mode, until the light theme is exceptional.
 - Real-user monitoring, until traffic exists.
 - Private admin tooling.
 

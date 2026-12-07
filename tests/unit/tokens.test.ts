@@ -17,11 +17,15 @@ export function contrast(a: string, b: string): number {
 }
 
 const css = readFileSync(join(__dirname, '../../src/styles/tokens.css'), 'utf8');
-const token = (name: string) => {
-  const m = css.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`));
-  if (!m) throw new Error(`token --color-${name} not found`);
+const DARK = '@media screen and (prefers-color-scheme: dark)';
+const [lightCss, darkCss = ''] = css.split(DARK);
+const reader = (source: string, theme: string) => (name: string) => {
+  const m = source.match(new RegExp(`--color-${name}:\\s*(#[0-9a-fA-F]{6})`));
+  if (!m) throw new Error(`${theme} token --color-${name} not found`);
   return m[1]!;
 };
+const token = reader(lightCss!, 'light');
+const dark = reader(darkCss, 'dark');
 
 describe('design token contrast (decision D11: AAA for text, AA for UI)', () => {
   const canvas = token('canvas');
@@ -42,8 +46,8 @@ describe('design token contrast (decision D11: AAA for text, AA for UI)', () => 
       expect(contrast(token(fg), token(bg))).toBeGreaterThanOrEqual(min);
     });
   }
-  it('white text on brand button ≥ 7:1', () => {
-    expect(contrast('#ffffff', token('brand'))).toBeGreaterThanOrEqual(7);
+  it('on-brand text on brand button ≥ 7:1', () => {
+    expect(contrast(token('on-brand'), token('brand'))).toBeGreaterThanOrEqual(7);
   });
   it('border is visible against canvas and surface (≥ 1.2:1, decorative)', () => {
     expect(contrast(token('border'), canvas)).toBeGreaterThan(1.1);
@@ -53,5 +57,39 @@ describe('design token contrast (decision D11: AAA for text, AA for UI)', () => 
     expect(token('ink').toLowerCase()).not.toBe('#000000');
     expect(canvas.toLowerCase()).not.toBe('#ffffff');
     expect(contrast(token('ink'), canvas)).toBeLessThan(17);
+  });
+});
+
+describe('dark theme token contrast (decision D48: same AAA bar as the light theme)', () => {
+  it('is scoped to screen, so printing always uses the light palette', () => {
+    expect(css).toContain(DARK);
+    expect(darkCss).not.toContain('print');
+  });
+  const pairs: [string, string, number][] = [
+    ['ink', 'canvas', 7],
+    ['ink', 'surface', 7],
+    ['muted', 'canvas', 7],
+    ['muted', 'surface', 7],
+    ['brand', 'canvas', 7],
+    ['brand', 'surface', 7],
+    ['brand-strong', 'canvas', 7],
+    ['success', 'canvas', 4.5],
+    ['focus', 'canvas', 3],
+    ['on-brand', 'brand', 7],
+    ['on-brand', 'brand-strong', 7],
+  ];
+  for (const [fg, bg, min] of pairs) {
+    it(`${fg} on ${bg} ≥ ${min}:1`, () => {
+      expect(contrast(dark(fg), dark(bg))).toBeGreaterThanOrEqual(min);
+    });
+  }
+  it('border is visible against canvas and surface', () => {
+    expect(contrast(dark('border'), dark('canvas'))).toBeGreaterThan(1.1);
+    expect(contrast(dark('border'), dark('surface'))).toBeGreaterThan(1.1);
+  });
+  it('canvas is not pure black and ink is not pure white (glare and halation)', () => {
+    expect(dark('canvas').toLowerCase()).not.toBe('#000000');
+    expect(dark('ink').toLowerCase()).not.toBe('#ffffff');
+    expect(contrast(dark('ink'), dark('canvas'))).toBeLessThan(17);
   });
 });

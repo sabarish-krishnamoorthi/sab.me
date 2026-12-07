@@ -1,6 +1,6 @@
 # SAB.ME — Claude Code Project Instructions
 
-**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D44)
+**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.2 · **Date:** 2026-12-07 (synced with `docs/decisions.md` through D49)
 
 ## 0. Current state and precedence
 
@@ -79,7 +79,7 @@ Palette decided by the owner's delegation (D11): chosen for reading comfort, AAA
 | `surface` | #FFFFFF | Content surfaces                             |
 | `border`  | #E4DFD7 | Subtle structural boundaries                 |
 
-Typography: self-host Manrope (headings and metrics) and Inter (body and UI), using properly licensed variable WOFF2 fonts and system fallbacks. Use display 48–56px desktop / 32–40px mobile; H2 30–36px; H3 22–24px; body 16–18px; line height 1.5–1.7; nav 14–15px; captions 13–14px; code system monospace. Fluid sizes via `clamp()`, reading measure ~60–75 characters, tabular numerals for metrics. Use 4/8px spacing scale, max content width ~1200px, 12-column desktop grid, roomy section spacing (64–96px), 12–16px corners and restrained shadows. Light theme only for now; dark mode is deferred until the light theme is exceptional (D28); colors and contrast must be independently checked in both. Avoid neon, glassmorphism, gradients as decoration, animated backgrounds, auto-playing media and excessive card grids.
+Typography: self-host Manrope (headings and metrics) and Inter (body and UI), using properly licensed variable WOFF2 fonts and system fallbacks. Use display 48–56px desktop / 32–40px mobile; H2 30–36px; H3 22–24px; body 16–18px; line height 1.5–1.7; nav 14–15px; captions 13–14px; code system monospace. Fluid sizes via `clamp()`, reading measure ~60–75 characters, tabular numerals for metrics. Use 4/8px spacing scale, max content width ~1200px, 12-column desktop grid, roomy section spacing (64–96px), 12–16px corners and restrained shadows. Light and dark themes; dark follows the system setting on screen only (D48); colors and contrast are independently checked in both. Avoid neon, glassmorphism, gradients as decoration, animated backgrounds, auto-playing media and excessive card grids.
 
 Homepage hierarchy (desktop and mobile): header/identity → hero and direct résumé link → quantified evidence → employment/education credibility → featured regression case study → distributed systems and AI productivity case studies → expertise and career journey → approved recommendations → optional AI tools → contact/footer. Keep AI secondary to core evidence; no chat widget obscuring content. Mobile first: metrics reflow, no horizontal scroll, nav reachable, no hover-only features; portrait optional. CTAs remain obvious on all viewports. Use semantic landmarks, heading hierarchy, skip link, keyboard navigation, visible focus, reduced motion, accessible names, alt text, contrast ≥4.5:1 for ordinary text, ≥3:1 for large text and relevant UI components, meaningful non-color status indicators, and appropriately sized touch targets. Target WCAG 2.2 AA; do not claim conformance solely from automated scans.
 

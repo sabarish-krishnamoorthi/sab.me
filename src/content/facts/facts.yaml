@@ -294,6 +294,13 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-040
+  text: Each workflow's cleanup runs even when one of its validation checks fails, so a failed check does not leave its test data behind.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-07'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.

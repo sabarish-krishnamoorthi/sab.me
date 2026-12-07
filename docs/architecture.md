@@ -25,6 +25,10 @@ Browser → Cloudflare edge → static file from `dist/`. No functions run. A mi
 
 See `docs/content-model.md`. In short: schema at build, cross-record integrity in unit tests, banned-term scan on the output. A private fact (`F-999`) exists on purpose so the tests can prove the public filter works.
 
+## Client-side JavaScript
+
+One small script, for the regression walkthrough (D46), loaded as a same-origin file on that page only. The page is complete without it. `check-dist.mjs` fails the build on any inline executable script, because the Content-Security-Policy allows only `script-src 'self'`; `astro.config.ts` sets `assetsInlineLimit: 0` so Astro never inlines one. Page transitions (D45), entrance motion (D47) and the dark theme (D48) are CSS only.
+
 ## What is deliberately absent in P0
 
-Contact form, analytics, dark theme, client-side routing, case-study pages, AI features, admin. See `docs/plan/p0-plan.md` §7 and `docs/decisions.md`.
+Contact form, analytics, client-side routing, case-study pages, AI features, admin. See `docs/plan/p0-plan.md` §7 and `docs/decisions.md`.

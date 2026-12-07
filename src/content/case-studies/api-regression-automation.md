@@ -10,7 +10,7 @@ period: 2023 onward
 stack:
   - ReadyAPI
   - Groovy
-evidenceIds: [F-004, F-005, F-027, F-018, F-032, F-006, F-019, F-028, F-029, F-030]
+evidenceIds: [F-004, F-005, F-040, F-027, F-018, F-032, F-006, F-019, F-028, F-029, F-030]
 diagram:
   title: One self-contained workflow
   caption: 'Every workflow follows the same five stages and owns its data from start to finish. Generalized shape; not a diagram of any employer system.'
@@ -26,6 +26,63 @@ diagram:
       detail: Delete the test data and the audit records this workflow created.
     - label: Report
       detail: Record a clear pass or fail for the workflow in the run results.
+walkthrough:
+  title: 'Step through one workflow'
+  note: 'Interactive demo with synthetic data. The endpoints, identifiers and records are invented to show the shape of one workflow. They are not taken from any employer system.'
+  steps:
+    - label: Set up
+      does: Create the data this workflow needs, and keep its identifier.
+      example: |
+        POST /demo/accounts
+        { "name": "wf-0427 test account" }
+        → 201 Created   { "id": "acc-0427" }
+      why: The workflow depends on nothing another test left behind, so it can run alone, in any order.
+    - label: Execute
+      does: Drive the API calls that make up one business flow.
+      example: |
+        PATCH /demo/accounts/acc-0427
+        { "status": "active" }
+        → 200 OK
+      why: One workflow follows one real flow from start to finish, not a single isolated call.
+    - label: Validate
+      does: Check the response, the stored state and the audit trail.
+      example: |
+        GET /demo/accounts/acc-0427
+        → "status": "active"            ✓
+        audit entries for acc-0427
+        → one "status changed" entry    ✓
+      why: A 200 status alone proves little. A missing audit entry is a real defect, and a check like this is how one gets caught before merge.
+      failExample: |
+        GET /demo/accounts/acc-0427
+        → "status": "active"            ✓
+        audit entries for acc-0427
+        → none found                    ✗
+          expected one "status changed" entry
+      failWhy: The check fails and the workflow records what it expected. It does not stop there. Cleanup still follows.
+    - label: Clean up
+      does: Remove the test data and the audit records this workflow created.
+      example: |
+        DELETE /demo/accounts/acc-0427
+        → 204 No Content
+        audit entries for acc-0427
+        → removed
+      why: Cleanup is part of the test, not housekeeping. That is what lets the suite run before every feature merge.
+      failExample: |
+        DELETE /demo/accounts/acc-0427
+        → 204 No Content
+        audit entries for acc-0427
+        → none to remove
+      failWhy: Cleanup runs even when a check has failed, so a failed workflow does not leave its test data behind for the next run.
+    - label: Report
+      does: Record a clear pass or fail for the workflow.
+      example: |
+        wf-0427  account activation   PASS
+        set up ✓  execute ✓  validate ✓  clean up ✓
+      why: About 200 workflows like this one make up the run. Each result names its workflow, so a failure points to one business flow.
+      failExample: |
+        wf-0427  account activation   FAIL
+        set up ✓  execute ✓  validate ✗  clean up ✓
+      failWhy: The failure points to one business flow, and its test data is already gone.
 lessons:
   - 'Cleanup is part of the test, not housekeeping. A suite that leaves data behind cannot be run often, and a suite that cannot be run often stops being trusted.'
   - 'Automation should buy coverage, not only time. The run is shorter than the manual cycle and also tests critical and edge cases the manual cycle never reached.'

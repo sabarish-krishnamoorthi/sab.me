@@ -27,7 +27,7 @@ const id = `flow-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
   </div>
   <ol>
     {steps.map((s, i) => (
-      <li>
+      <li class="reveal">
         <div class="node">
           <span class="n tabular" aria-hidden="true">
             {i + 1}
@@ -102,7 +102,7 @@ const id = `flow-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     min-height: 3.25rem;
     padding: var(--space-3) var(--space-4);
     background: var(--color-brand);
-    color: #fff;
+    color: var(--color-on-brand);
     border-radius: var(--radius);
   }
   .n {
@@ -112,7 +112,7 @@ const id = `flow-${title.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
     display: grid;
     place-items: center;
     border-radius: 50%;
-    background: #fff;
+    background: var(--color-on-brand);
     color: var(--color-brand);
     font-size: var(--text-small);
     font-weight: 700;

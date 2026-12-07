@@ -34,6 +34,15 @@ for await (const file of walk(DIST)) {
     console.error(`PHONE NUMBER PATTERN in ${file}`);
     failures++;
   }
+  // The CSP allows only same-origin script files. Inline executable scripts would be blocked
+  // in production, so fail here instead. JSON-LD data blocks are not executed and are allowed.
+  if (extname(file) === '.html') {
+    for (const tag of text.match(/<script\b[^>]*>/g) ?? []) {
+      if (/\bsrc=/.test(tag) || /type="application\/ld\+json"/.test(tag)) continue;
+      console.error(`INLINE SCRIPT ${tag} in ${file} (blocked by script-src 'self')`);
+      failures++;
+    }
+  }
 }
 
 try {

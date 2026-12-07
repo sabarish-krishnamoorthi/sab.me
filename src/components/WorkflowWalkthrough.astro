@@ -1,0 +1,398 @@
+---
+/**
+ * Interactive walkthrough of one self-contained workflow (D46), using synthetic data only.
+ *
+ * Progressive enhancement: the server renders every step as an ordered list, so the content
+ * is complete without JavaScript, for search engines and for print. The small script below
+ * turns it into a stepper: numbered step buttons, Previous and Next, and a polite live region
+ * that announces the current step. All controls are native buttons, so keyboard and screen
+ * reader support come from the platform.
+ */
+interface Props {
+  title: string;
+  note: string;
+  steps: {
+    label: string;
+    does: string;
+    example: string;
+    why: string;
+    failExample?: string | undefined;
+    failWhy?: string | undefined;
+  }[];
+}
+const { title, note, steps } = Astro.props;
+const canFail = steps.some((s) => s.failExample);
+---
+
+<section class="walkthrough" aria-labelledby="walkthrough-title" data-walkthrough>
+  <h2 id="walkthrough-title">{title}</h2>
+  <p class="note">
+    <span class="badge">Demo</span> {note}
+  </p>
+
+  {canFail && (
+    <p class="mode" data-mode hidden>
+      <button type="button" class="toggle" aria-pressed="false" data-fail-toggle>
+        <span class="switch" aria-hidden="true" />
+        Simulate a failed check
+      </button>
+    </p>
+  )}
+
+  <ol class="stepper" data-stepper hidden>
+    {steps.map((s, i) => (
+      <li>
+        <button type="button" data-step-button={i} aria-current={i === 0 ? 'step' : undefined}>
+          <span class="num tabular" aria-hidden="true">
+            {i + 1}
+          </span>
+          <span class="step-name">{s.label}</span>
+        </button>
+      </li>
+    ))}
+  </ol>
+
+  <ol class="panels">
+    {steps.map((s, i) => (
+      <li class="panel" data-panel={i}>
+        <h3>
+          <span class="tabular">{i + 1}.</span> {s.label}
+        </h3>
+        <p class="does">{s.does}</p>
+        <div data-variant="pass">
+          <pre class="example"><code>{s.example.trimEnd()}</code></pre>
+          <p class="why">
+            <strong>Why it matters.</strong> {s.why}
+          </p>
+        </div>
+        {s.failExample && (
+          <div class="fail" data-variant="fail">
+            <p class="fail-label">
+              <span aria-hidden="true">✗</span> If a check fails
+            </p>
+            <pre class="example"><code>{s.failExample.trimEnd()}</code></pre>
+            {s.failWhy && <p class="why">{s.failWhy}</p>}
+          </div>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <div class="controls" data-controls hidden>
+    <button type="button" class="button button-secondary" data-prev>
+      Previous
+    </button>
+    <p class="position tabular" aria-live="polite" data-position></p>
+    <button type="button" class="button button-primary" data-next>
+      Next
+    </button>
+  </div>
+</section>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-walkthrough]')) {
+    const panels = [...root.querySelectorAll<HTMLElement>('[data-panel]')];
+    const buttons = [...root.querySelectorAll<HTMLButtonElement>('[data-step-button]')];
+    const prev = root.querySelector<HTMLButtonElement>('[data-prev]')!;
+    const next = root.querySelector<HTMLButtonElement>('[data-next]')!;
+    const position = root.querySelector<HTMLElement>('[data-position]')!;
+    const total = panels.length;
+    const toggle = root.querySelector<HTMLButtonElement>('[data-fail-toggle]');
+    const firstFailing = panels.findIndex((p) => p.querySelector('[data-variant="fail"]'));
+    let current = 0;
+    let failing = false;
+
+    // Steps with a failure variant show either the passing or the failing version.
+    const applyVariant = () => {
+      for (const p of panels) {
+        const fail = p.querySelector<HTMLElement>('[data-variant="fail"]');
+        const pass = p.querySelector<HTMLElement>('[data-variant="pass"]')!;
+        if (fail) {
+          fail.hidden = !failing;
+          pass.hidden = failing;
+        }
+      }
+    };
+
+    const show = (index: number, announce: boolean) => {
+      current = Math.max(0, Math.min(total - 1, index));
+      panels.forEach((p, i) => (p.hidden = i !== current));
+      buttons.forEach((b, i) =>
+        i === current ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current'),
+      );
+      prev.disabled = current === 0;
+      next.disabled = current === total - 1;
+      const label = buttons[current]?.querySelector('.step-name')?.textContent ?? '';
+      // Announce only after a visitor acts, not on page load.
+      position.textContent = announce
+        ? `Step ${current + 1} of ${total}: ${label}`
+        : `Step ${current + 1} of ${total}`;
+    };
+
+    buttons.forEach((b, i) => b.addEventListener('click', () => show(i, true)));
+    toggle?.addEventListener('click', () => {
+      failing = !failing;
+      toggle.setAttribute('aria-pressed', String(failing));
+      root.classList.toggle('is-failing', failing);
+      applyVariant();
+      if (failing && firstFailing >= 0) {
+        show(firstFailing, false);
+        position.textContent = `Failed check simulated. Step ${firstFailing + 1} of ${total}: the check fails, and cleanup still runs.`;
+      } else {
+        show(current, false);
+        position.textContent = `Back to a passing run. Step ${current + 1} of ${total}.`;
+      }
+    });
+    prev.addEventListener('click', () => show(current - 1, true));
+    next.addEventListener('click', () => show(current + 1, true));
+
+    root.querySelector<HTMLElement>('[data-stepper]')!.hidden = false;
+    root.querySelector<HTMLElement>('[data-controls]')!.hidden = false;
+    const mode = root.querySelector<HTMLElement>('[data-mode]');
+    if (mode) mode.hidden = false;
+    applyVariant();
+    root.classList.add('is-enhanced');
+    show(0, false);
+  }
+</script>
+
+<style>
+  .walkthrough {
+    margin: var(--space-12) 0;
+    padding: var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-lg);
+  }
+  h2 {
+    font-size: var(--text-h3);
+    margin: 0 0 var(--space-2);
+  }
+  .note {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+    margin: 0 0 var(--space-6);
+  }
+  .badge {
+    display: inline-block;
+    margin-right: var(--space-1);
+    padding: 0 var(--space-2);
+    border: 1.5px solid var(--color-muted);
+    border-radius: 999px;
+    font-weight: 700;
+    font-size: 0.75rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-ink);
+  }
+  .mode {
+    margin: 0 0 var(--space-4);
+  }
+  .mode[hidden] {
+    display: none;
+  }
+  .toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    min-height: 44px;
+    padding: var(--space-2) var(--space-4);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-border);
+    border-radius: 999px;
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .toggle:hover {
+    border-color: var(--color-muted);
+  }
+  .switch {
+    position: relative;
+    flex: none;
+    width: 2.25rem;
+    height: 1.25rem;
+    border: 1.5px solid var(--color-muted);
+    border-radius: 999px;
+  }
+  .switch::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 0.2rem;
+    width: 0.75rem;
+    height: 0.75rem;
+    border-radius: 50%;
+    background: var(--color-muted);
+    translate: 0 -50%;
+  }
+  .toggle[aria-pressed='true'] .switch {
+    background: var(--color-brand);
+    border-color: var(--color-brand);
+  }
+  .toggle[aria-pressed='true'] .switch::after {
+    left: auto;
+    right: 0.2rem;
+    background: var(--color-on-brand);
+  }
+  .fail {
+    margin-top: var(--space-4);
+    padding-left: var(--space-4);
+    border-left: 3px dashed var(--color-muted);
+  }
+  .is-enhanced .fail {
+    margin-top: 0;
+  }
+  .fail-label {
+    margin: 0 0 var(--space-2);
+    font-size: var(--text-small);
+    font-weight: 700;
+  }
+  [data-variant][hidden] {
+    display: none;
+  }
+  .stepper {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 var(--space-6);
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: var(--space-2);
+  }
+  .stepper[hidden] {
+    display: none;
+  }
+  .stepper li {
+    margin: 0;
+  }
+  .stepper button {
+    width: 100%;
+    min-height: 44px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-1);
+    padding: var(--space-2) var(--space-1);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1.5px solid var(--color-border);
+    border-radius: var(--radius);
+    font: inherit;
+    font-size: var(--text-small);
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .stepper button:hover {
+    border-color: var(--color-muted);
+  }
+  .stepper button[aria-current='step'] {
+    background: var(--color-brand);
+    color: var(--color-on-brand);
+    border-color: var(--color-brand);
+  }
+  .num {
+    font-weight: 700;
+  }
+  @media (max-width: 30rem) {
+    .step-name {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+  }
+  .panels {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: var(--space-8);
+  }
+  .panel {
+    margin: 0;
+  }
+  .panel[hidden] {
+    display: none;
+  }
+  .panel h3 {
+    font-size: 1.125rem;
+    margin: 0 0 var(--space-2);
+  }
+  .does,
+  .why {
+    max-width: var(--measure);
+    margin: 0 0 var(--space-3);
+  }
+  .example {
+    margin: 0 0 var(--space-3);
+    padding: var(--space-4);
+    background: var(--color-canvas);
+    color: var(--color-ink);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+    font-family: var(--font-mono);
+    font-size: var(--text-small);
+    line-height: 1.55;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+  .controls {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+  .controls[hidden] {
+    display: none;
+  }
+  .controls button {
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .controls button:disabled {
+    opacity: 0.45;
+    cursor: default;
+  }
+  .position {
+    margin: 0;
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+  /* Windows High Contrast and other forced-colour modes drop background colours, which is
+     how the current step and the switch show their state. Use system colours instead. */
+  @media (forced-colors: active) {
+    .stepper button[aria-current='step'],
+    .toggle[aria-pressed='true'] .switch {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+    .switch::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .toggle[aria-pressed='true'] .switch::after {
+      background: HighlightText;
+    }
+  }
+  @media print {
+    .stepper,
+    .controls {
+      display: none !important;
+    }
+    .panel[hidden],
+    [data-variant][hidden] {
+      display: block;
+    }
+    .mode {
+      display: none !important;
+    }
+  }
+</style>

@@ -51,3 +51,33 @@ test('reduced motion preference disables animation and transitions', async ({ pa
   );
   expect(animated).toBe(0);
 });
+
+// D45: page-to-page cross-fade via cross-document view transitions.
+// `pagereveal` reports whether the new page arrived through a view transition.
+for (const reducedMotion of ['no-preference', 'reduce'] as const) {
+  test(`page transition ${reducedMotion === 'reduce' ? 'is off' : 'runs'} with reduced motion "${reducedMotion}"`, async ({
+    page,
+    browserName,
+  }) => {
+    test.skip(
+      browserName !== 'chromium',
+      'cross-document view transitions are checked in Chromium',
+    );
+    await page.emulateMedia({ reducedMotion });
+    await page.addInitScript(() => {
+      addEventListener('pagereveal', (e) => {
+        (window as unknown as { __vt: boolean }).__vt = Boolean(
+          (e as Event & { viewTransition: unknown }).viewTransition,
+        );
+      });
+    });
+    await page.goto('/');
+    await page
+      .getByRole('navigation', { name: 'Primary' })
+      .getByRole('link', { name: /experience/i })
+      .click();
+    await expect(page).toHaveURL(/\/experience$/);
+    const transitioned = await page.evaluate(() => (window as unknown as { __vt?: boolean }).__vt);
+    expect(transitioned).toBe(reducedMotion === 'no-preference');
+  });
+}

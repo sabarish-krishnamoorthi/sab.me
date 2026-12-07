@@ -10,6 +10,7 @@
 
 html {
   color-scheme: light;
+  background: var(--color-canvas);
   -webkit-text-size-adjust: 100%;
 }
 
@@ -120,11 +121,11 @@ a:hover {
 }
 .button-primary {
   background: var(--color-brand);
-  color: #fff;
+  color: var(--color-on-brand);
 }
 .button-primary:hover {
   background: var(--color-brand-strong);
-  color: #fff;
+  color: var(--color-on-brand);
 }
 .button-secondary {
   background: var(--color-surface);
@@ -163,6 +164,62 @@ a:hover {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
+}
+
+/* Dark theme (D48): screen only, so printing always uses the light palette. */
+@media screen and (prefers-color-scheme: dark) {
+  html {
+    color-scheme: dark;
+  }
+}
+
+/*
+ * Page transitions (D45): a short cross-fade between pages, using the
+ * browser's own cross-document view transitions. No JavaScript. Browsers
+ * without support navigate as before. Visitors who ask for reduced motion
+ * get no transition at all, because the opt-in lives inside this query.
+ * The header is named so it holds still while the page content fades.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 180ms;
+    animation-timing-function: ease-out;
+  }
+
+  .site-header {
+    view-transition-name: site-header;
+  }
+}
+
+/*
+ * Entrance motion (D47): diagram stages fade and rise 12px as they scroll into view. Not
+ * the metrics: they sit near the first screen's edge and must be fully legible on load. Scroll-driven, pure CSS, so content is never hidden waiting for a script. Browsers
+ * without scroll-driven animations show everything at once. Reduced motion: none at all.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    /* Longhands only: a shorthand cannot carry the scroll timeline, and the minifier
+       would otherwise fold the timeline into it, which browsers reject. */
+    .reveal {
+      animation-name: reveal-in;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+  }
+}
+
+@keyframes reveal-in {
+  from {
+    opacity: 0;
+    translate: 0 12px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

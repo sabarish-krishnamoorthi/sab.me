@@ -2,8 +2,11 @@
   Design tokens. Decision D11, 2026-12-06: chosen for reading comfort over several minutes by
   recruiters and hiring managers. Warm paper canvas (no pure-white glare), desaturated near-navy
   ink (no pure-black halation), one deep blue accent that matches the learned link convention,
-  no red, orange or saturated hues anywhere. Light theme only in P0.
-  Every text/background pair is asserted at AAA (7:1) in tests/unit/tokens.test.ts.
+  no red, orange or saturated hues anywhere.
+  Dark theme (D48): follows the visitor's system setting on screen only; print is always light.
+  Deep slate canvas (not pure black), warm off-white ink (not pure white), a light version of
+  the same blue. Every text/background pair in both themes is asserted at AAA (7:1) in
+  tests/unit/tokens.test.ts.
 */
 :root {
   --color-canvas: #faf8f5;
@@ -13,6 +16,7 @@
   --color-border: #e4dfd7;
   --color-brand: #0b4f7a;
   --color-brand-strong: #083a5c;
+  --color-on-brand: #ffffff;
   --color-success: #176a4e;
   --color-focus: #0b4f7a;
 
@@ -47,4 +51,20 @@
   --radius: 0.75rem;
   --radius-lg: 1rem;
   --shadow-sm: 0 1px 2px rgb(31 36 48 / 0.06);
+}
+
+@media screen and (prefers-color-scheme: dark) {
+  :root {
+    --color-canvas: #14171e;
+    --color-surface: #1b1f28;
+    --color-ink: #e6e3dd;
+    --color-muted: #aeb5c2;
+    --color-border: #2e3442;
+    --color-brand: #8cc8ee;
+    --color-brand-strong: #b5dcf5;
+    --color-on-brand: #0d1b26;
+    --color-success: #74d1a9;
+    --color-focus: #8cc8ee;
+    --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  }
 }
