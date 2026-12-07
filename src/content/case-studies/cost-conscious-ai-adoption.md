@@ -2,7 +2,7 @@
 title: 'Cost-conscious AI adoption on a quality engineering team'
 summary: 'Quality engineers on my team were using up their AI usage budget within about ten days. I created reusable six-part prompt templates and a practice for matching model and reasoning effort to the task. The budget lasted longer afterward. That is an observation, not a benchmark.'
 order: 3
-approvalStatus: draft
+approvalStatus: approved
 updatedAt: '2026-12-06'
 role: Staff Quality Engineer, author of the team practice
 period: Current
