@@ -364,6 +364,24 @@ const canFail = steps.some((s) => s.failExample);
     font-size: var(--text-small);
     color: var(--color-muted);
   }
+  /* Windows High Contrast and other forced-colour modes drop background colours, which is
+     how the current step and the switch show their state. Use system colours instead. */
+  @media (forced-colors: active) {
+    .stepper button[aria-current='step'],
+    .toggle[aria-pressed='true'] .switch {
+      forced-color-adjust: none;
+      background: Highlight;
+      color: HighlightText;
+      border-color: Highlight;
+    }
+    .switch::after {
+      forced-color-adjust: none;
+      background: CanvasText;
+    }
+    .toggle[aria-pressed='true'] .switch::after {
+      background: HighlightText;
+    }
+  }
   @media print {
     .stepper,
     .controls {

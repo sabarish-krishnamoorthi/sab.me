@@ -93,6 +93,35 @@ test.describe('regression walkthrough (D46)', () => {
     expect(results.violations, JSON.stringify(results.violations, null, 2)).toEqual([]);
   });
 
+  test.describe('in a forced-colours mode (Windows High Contrast)', () => {
+    test.use({ forcedColors: 'active' });
+    test('the current step and the switch still show their state', async ({ page }) => {
+      await page.goto(STUDY);
+      const section = page.getByRole('region', { name: 'Step through one workflow' });
+      const bg = (name: RegExp) =>
+        section
+          .getByRole('button', { name })
+          .evaluate((el) => getComputedStyle(el).backgroundColor);
+      expect(await bg(/Set up/)).not.toBe(await bg(/Execute/));
+
+      const knob = () =>
+        section
+          .locator('.switch')
+          .evaluate((el) => [
+            getComputedStyle(el).backgroundColor,
+            getComputedStyle(el, '::after').left,
+          ]);
+      const off = await knob();
+      await section.getByRole('button', { name: 'Simulate a failed check' }).click();
+      expect(await knob()).not.toEqual(off);
+      expect(
+        await section
+          .locator('.switch')
+          .evaluate((el) => getComputedStyle(el, '::after').backgroundColor),
+      ).not.toBe('rgba(0, 0, 0, 0)');
+    });
+  });
+
   test.describe('without JavaScript', () => {
     test.use({ javaScriptEnabled: false });
     test('shows every step as a plain list and no dead controls', async ({ page }) => {

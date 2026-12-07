@@ -25,7 +25,7 @@ Motion, all of it off under `prefers-reduced-motion: reduce`, verified by tests:
 - Diagram stages fade and rise 12 px as they scroll into view, using scroll-driven CSS animation, so nothing waits on a script (D47). The metrics never fade: they sit near the first screen's edge and must be fully legible on load. The axe test caught this.
 - Nothing else: no decorative, looping, parallax or count-up animation.
 
-Interactive demo (D46): the regression case study has a step-through walkthrough of one workflow with synthetic data, labelled "Demo", and a "Simulate a failed check" toggle (`aria-pressed`) that shows validation failing and cleanup still running (D49). Without JavaScript it is a plain ordered list with the failing variants shown under "If a check fails".
+Interactive demo (D46): the regression case study has a step-through walkthrough of one workflow with synthetic data, labelled "Demo", and a "Simulate a failed check" toggle (`aria-pressed`) that shows validation failing and cleanup still running (D49). Without JavaScript it is a plain ordered list with the failing variants shown under "If a check fails". In forced-colour modes (Windows High Contrast) the current step and the switch use system colours (`Highlight`), because those modes drop the background colours that otherwise show state; a test covers it.
 
 Homepage order: header → hero + résumé CTA → three footnoted metrics → employment timeline and education → featured regression summary → skills by currency → contact → footer.
 
