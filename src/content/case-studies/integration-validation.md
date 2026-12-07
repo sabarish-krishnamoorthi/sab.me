@@ -10,8 +10,8 @@ stack:
   - ReadyAPI
   - Groovy
   - REST API and workflow automation
-  - AWS Lambda and S3 (validation of behavior)
-evidenceIds: [F-010, F-008, F-007]
+  - AWS Lambda and S3 (manual validation of behavior)
+evidenceIds: [F-010, F-020, F-007, F-008]
 diagram:
   title: A generalized integration flow, and the question a test asks at each boundary
   caption: 'Synthetic and generalized. Stage names describe kinds of components, not the real services, vendors or topology of any employer system.'
