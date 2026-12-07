@@ -1,6 +1,6 @@
 # SAB.ME — Claude Code Project Instructions
 
-**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D43)
+**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D44)
 
 ## 0. Current state and precedence
 
@@ -53,9 +53,9 @@ Do not publish internal system topology, service names, security mechanisms, pat
 
 **Brand:** sab.me · **Descriptor:** Sabarish Krishnamoorthi | Staff Quality Engineer
 
-**Hero (as built, D30):** “I replaced four days of manual API regression with a 90-minute automated suite that tests more than the manual cycle did.” Specific and first-person; the earlier generic line “Engineering quality into complex systems” was dropped.
+**Hero (as built, D44):** “I make regression fast, reliable and routine, and help other teams do the same.” Chosen by the owner; the four metrics below it carry the numbers.
 
-**Supporting copy (as built):** “Staff Quality Engineer with 16+ years in enterprise healthcare software and medical devices. I validate multi-service data integrations end to end, build the automation that keeps them honest, and set the testing standards other teams follow.”
+**Supporting copy (as built, D44):** “Staff Quality Engineer with 16+ years in enterprise healthcare software and medical devices. I work across API automation, integration validation and cross-team technical direction, and introduced a cost-conscious AI practice for my team.” AI stays in the supporting line, secondary to the core evidence.
 
 **Primary CTA:** Download résumé. **Secondary CTA:** Explore my work. **Tertiary:** Contact / LinkedIn. Use verified contact links only. No salary, urgent job-seeking language or unsupported superlatives. Use optional owner-approved professional portrait, otherwise a clean typographic hero, not stock imagery.
 
