@@ -63,7 +63,7 @@
   updatedAt: '2026-12-06'
 
 - id: F-008
-  text: Current hands-on stack is ReadyAPI, Groovy, an internally developed API automation tool, GitHub and GitHub Actions; validates the behavior of pipeline stages running on AWS Lambda and S3, including failure and retry paths.
+  text: Current hands-on API automation stack is ReadyAPI with Groovy scripting.
   sourceType: owner
   approvalStatus: approved
   visibility: public
@@ -141,6 +141,27 @@
 
 - id: F-019
   text: The regression run is triggered manually, not from the CI pipeline, as a deliberate choice. It takes about 90 minutes and needs private-network access to a database, so running it on hosted CI for every feature would add cost and infrastructure for little benefit.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-020
+  text: Validates, through manual testing within the integration initiative, the behavior of pipeline stages running on AWS Lambda and S3, including failure and retry paths. Does not own the implementation of those cloud components.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-021
+  text: Working experience with GitHub and GitHub Actions. They are not what runs the API regression suite.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-022
+  text: Works with an internally developed API automation tool that is a pilot product on a separate initiative.
   sourceType: owner
   approvalStatus: approved
   visibility: public

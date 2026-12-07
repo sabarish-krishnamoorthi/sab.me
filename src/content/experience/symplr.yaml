@@ -21,7 +21,7 @@ roles:
       - text: Design end-to-end validation for the integration flow, including failure modes at each boundary, from metadata generation and storage through transformation, authenticated gateway calls, tenant lookup and identity matching, to downstream create/update behavior.
         factIds: [F-010]
       - text: 'Validated the behavior of pipeline stages running on AWS Lambda and S3: metadata generation, file landing and downstream triggers, including failure and retry paths.'
-        factIds: [F-008]
+        factIds: [F-020]
       - text: Introduced reusable prompt templates and a model- and effort-selection practice for the team's use of Claude, so junior engineers prompt well and avoid unnecessary token spend.
         factIds: [F-009]
   - title: Senior Quality Engineer
