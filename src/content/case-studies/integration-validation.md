@@ -2,7 +2,7 @@
 title: 'Validating a multi-service data integration end to end'
 summary: 'As quality lead for an enterprise healthcare data integration initiative, I design validation for a flow that crosses ingestion, transformation, authenticated orchestration and synchronization into three products. This study describes how I structure that validation and the failure modes it is built to expose.'
 order: 2
-approvalStatus: draft
+approvalStatus: approved
 updatedAt: '2026-12-06'
 role: Staff Quality Engineer, quality lead for the initiative
 period: Current

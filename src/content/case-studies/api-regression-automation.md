@@ -2,7 +2,7 @@
 title: 'From four working days to 90 minutes: automating API regression'
 summary: 'A manual API regression cycle took three engineers four working days, so it ran only before a release. I rebuilt it as about 200 self-contained automated workflows that finish in 90 minutes, cover more than the manual cycle did, and are now run before each feature is merged to main.'
 order: 1
-approvalStatus: draft
+approvalStatus: approved
 updatedAt: '2026-12-06'
 role: Staff Quality Engineer, designer and builder of the suite
 period: 2023 onward
