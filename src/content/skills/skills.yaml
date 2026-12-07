@@ -14,10 +14,10 @@
   evidenceFactId: F-008
 - order: 3
   id: internal-api-tool
-  name: 'Internally developed API automation tool'
+  name: 'Internally developed API automation tool (pilot)'
   category: 'API automation'
   status: current
-  evidenceFactId: F-008
+  evidenceFactId: F-022
 - order: 4
   id: workflow-automation
   name: 'REST API and workflow automation'
@@ -29,7 +29,7 @@
   name: 'GitHub and GitHub Actions'
   category: 'CI'
   status: current
-  evidenceFactId: F-008
+  evidenceFactId: F-021
 - order: 6
   id: ci-gates
   name: 'Regression strategy: full automated runs before each feature merge'
@@ -56,10 +56,10 @@
   evidenceFactId: F-003
 - order: 10
   id: aws-validation
-  name: 'Behavioral validation of AWS Lambda and S3 pipeline stages'
+  name: 'Manual behavioral validation of AWS Lambda and S3 pipeline stages'
   category: 'Cloud'
   status: current
-  evidenceFactId: F-008
+  evidenceFactId: F-020
 - order: 11
   id: integration-validation
   name: 'Multi-service integration validation (tenant and identity resolution)'
