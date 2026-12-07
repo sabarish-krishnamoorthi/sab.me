@@ -154,7 +154,7 @@
   updatedAt: '2026-12-06'
 
 - id: F-021
-  text: Working experience with GitHub and GitHub Actions. They are not what runs the API regression suite.
+  text: Hands-on experience with GitHub and GitHub Actions, including proofs of concept and other projects. Whether a project adopts them is a project decision; the API regression suite does not use them.
   sourceType: owner
   approvalStatus: approved
   visibility: public
