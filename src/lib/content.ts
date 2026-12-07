@@ -61,4 +61,9 @@ export async function getCaseStudies() {
     .sort((a, b) => a.data.order - b.data.order);
 }
 
+export async function getExpertise() {
+  const entries = await getCollection('expertise');
+  return entries.map((e) => e.data).sort((a, b) => a.order - b.order);
+}
+
 export { yearsOfExperience, formatYearMonth, formatRange, formatDate } from './dates';

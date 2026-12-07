@@ -1,20 +1,46 @@
-/* Print and PDF rendering of /resume. Single column, selectable text, no decoration. */
+/*
+  Print and PDF rendering of /resume (owner decision D42, option A).
+  A4, 15 mm margins, single column, static Inter so PDF text extracts as words, not fragments.
+  The variable Inter used on screen makes Chromium write each glyph run separately.
+*/
+@import '@fontsource/inter/400.css';
+@import '@fontsource/inter/600.css';
+@import '@fontsource/inter/700.css';
+
 @page {
   size: A4;
-  margin: 11mm 13mm;
+  margin: 15mm 15mm 16mm;
+  @bottom-right {
+    content: 'Sabarish Krishnamoorthi · page ' counter(page) ' of ' counter(pages);
+    font-family: 'Inter', sans-serif;
+    font-size: 8pt;
+    color: #4b5465;
+  }
 }
+@page :first {
+  @bottom-right {
+    content: none;
+  }
+}
+
 @media print {
+  * {
+    font-family: 'Inter', ui-sans-serif, system-ui, sans-serif !important;
+    font-feature-settings: normal !important;
+    letter-spacing: 0 !important;
+  }
   html {
-    font-size: 9.5pt;
+    font-size: 10.5pt;
   }
   body {
     background: #fff;
-    color: #000;
-    font-size: 9.5pt;
+    color: #1f2430;
+    font-size: 10.5pt;
     line-height: 1.32;
   }
   header.site-header,
   footer.site-footer,
+  .skip-link,
   .no-print {
     display: none !important;
   }
@@ -28,18 +54,27 @@
     width: 100%;
   }
   h1 {
-    font-size: 19pt;
-    margin: 0 0 2pt;
+    font-size: 23pt;
+    font-weight: 700;
+    line-height: 1.1;
+    color: #1f2430;
+    margin: 0 0 3pt;
   }
   h2 {
     font-size: 12pt;
+    font-weight: 700;
+    color: #0b4f7a !important;
     margin: 9pt 0 3pt;
-    border-bottom: 0.75pt solid #777;
     padding-bottom: 1.5pt;
+    border-bottom: 0.75pt solid #0b4f7a;
+    break-after: avoid;
   }
   h3 {
-    font-size: 10.5pt;
-    margin: 6pt 0 1pt;
+    font-size: 11pt;
+    font-weight: 700;
+    color: #1f2430;
+    margin: 7pt 0 1pt;
+    break-after: avoid;
   }
   p,
   ul,
@@ -51,36 +86,82 @@
   }
   ul {
     margin: 0 0 3pt;
-    padding-left: 11pt;
+    padding-left: 12pt;
   }
   li {
-    margin: 0 0 1pt;
+    margin: 0 0 1.75pt;
+  }
+  strong {
+    font-weight: 700;
+  }
+  .headline {
+    font-size: 11.5pt;
+    font-weight: 600;
+    margin-bottom: 2pt !important;
+  }
+  .contact {
+    font-size: 9.5pt;
+    margin-bottom: 0 !important;
   }
   .resume-header {
-    margin-bottom: 4pt !important;
+    margin-bottom: 2pt !important;
   }
   .resume-section {
-    margin-bottom: 4pt !important;
-    break-inside: auto;
+    margin-bottom: 2pt !important;
   }
   .resume-company {
     margin-bottom: 4pt !important;
   }
   .resume-role {
     margin-bottom: 3pt !important;
-    break-inside: avoid;
+  }
+  .role-line {
+    margin: 2pt 0 1pt !important;
+    break-after: avoid;
+  }
+  .role-summary {
+    margin: 1pt 0 0 !important;
   }
   .capability-label {
-    margin: 4pt 0 1pt !important;
-    font-size: 9.5pt !important;
-    color: #000 !important;
+    margin: 5pt 0 1.5pt !important;
+    font-size: 10pt !important;
+    font-weight: 600;
+    color: #1f2430 !important;
+    break-after: avoid;
   }
-  .headline,
-  .contact {
-    margin-bottom: 1pt !important;
+  .muted,
+  .small {
+    color: #4b5465 !important;
+    font-size: 9.5pt !important;
+  }
+  .updated {
+    margin-top: 6pt !important;
+    font-size: 8.5pt !important;
   }
   a {
-    color: #000;
+    color: inherit;
     text-decoration: none;
+  }
+  li,
+  .role-line,
+  .role-summary {
+    break-inside: avoid;
+  }
+  .print-only {
+    display: block !important;
+  }
+  .location {
+    font-weight: 400 !important;
+    color: #4b5465 !important;
+  }
+  /* The first company's earlier role starts page 2, labelled, so page 2 never opens unattributed. */
+  .resume-role.continued {
+    break-before: page;
+  }
+  .continued-label {
+    font-size: 11pt !important;
+    font-weight: 700;
+    color: #1f2430 !important;
+    margin: 0 0 2pt !important;
   }
 }

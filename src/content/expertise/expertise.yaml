@@ -1,0 +1,44 @@
+# Homepage expertise groups. Each cites approved public facts; terms are kept short and scannable.
+- order: 1
+  id: regression-automation
+  title: API and regression automation
+  description: Self-contained API workflows that create, check and remove their own data, run in full before each feature merge.
+  terms: [ReadyAPI, Groovy, REST API testing, Test-data lifecycle]
+  evidenceFactIds: [F-005, F-006, F-008]
+- order: 2
+  id: integration-validation
+  title: Integration and distributed-systems validation
+  description: End-to-end validation across ingestion, transformation, authenticated orchestration and synchronization into three products, including failure modes.
+  terms:
+    [
+      Tenant isolation,
+      Identity resolution,
+      Idempotency,
+      Failure and retry,
+      AWS Lambda and S3 validation,
+    ]
+  evidenceFactIds: [F-010, F-020, F-025]
+- order: 3
+  id: test-architecture
+  title: Test architecture and testability
+  description: Testability requested while a solution is still a proof of concept, and test environments sized to what the tests actually need.
+  terms:
+    [
+      Test strategy,
+      Design for testability,
+      Mocking and test hooks,
+      Data-driven and pairwise testing,
+    ]
+  evidenceFactIds: [F-025, F-038, F-034]
+- order: 4
+  id: leadership
+  title: Technical leadership and adoption
+  description: Technical direction to four engineering teams as an individual contributor, and an automation approach adopted by eight to ten further teams.
+  terms: [Proofs of concept, Mentoring, Shared standards, Developer enablement]
+  evidenceFactIds: [F-007, F-030, F-031, F-026]
+- order: 5
+  id: ai-assisted
+  title: AI-assisted engineering
+  description: Reusable six-part prompt templates and task-based model and reasoning-effort selection for a quality engineering team.
+  terms: [Claude, Prompt templates, Model and effort selection]
+  evidenceFactIds: [F-023, F-009]

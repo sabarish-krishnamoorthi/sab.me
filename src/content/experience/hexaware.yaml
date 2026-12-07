@@ -1,9 +1,11 @@
 order: 2
 company: Hexaware Technologies
+location: United States and India
 clientsNote: 'Client: Wolters Kluwer Health.'
+resumeLine: 'Built and maintained the Selenium test automation framework, with end-to-end automation in Selenium, JBehave, JUnit and Gradle, and regression testing for every release.'
 roles:
   - title: System Analyst
-    entity: 'Hexaware Technologies Inc, US; role on the client team: Scrum Developer'
+    entity: 'Hexaware Inc, US · client-team role: Scrum Developer'
     start: 2017-05
     end: 2018-05
     bullets:
@@ -12,7 +14,7 @@ roles:
       - text: Regression testing for every release across multiple products; fixed defects and updated JUnit tests; maintained Jenkins automation jobs.
         factIds: [F-012]
   - title: Senior Software Engineer
-    entity: Hexaware Technologies Ltd, India
+    entity: Hexaware Ltd, India
     start: 2015-07
     end: 2017-04
     bullets:

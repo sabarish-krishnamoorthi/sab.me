@@ -75,6 +75,18 @@ describe('citations', () => {
   });
 });
 
+describe('expertise groups', () => {
+  const groups = parse(readFileSync(join(root, 'expertise/expertise.yaml'), 'utf8')) as {
+    id: string;
+    evidenceFactIds: string[];
+  }[];
+  it('cite only approved public facts and have unique ids', () => {
+    for (const g of groups)
+      for (const id of g.evidenceFactIds) expect(publicIds.has(id), `${g.id}: ${id}`).toBe(true);
+    expect(new Set(groups.map((g) => g.id)).size).toBe(groups.length);
+  });
+});
+
 describe('role dates', () => {
   it('are ordered newest first within a company and do not overlap', () => {
     for (const company of experience) {

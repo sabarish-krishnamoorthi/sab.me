@@ -3,7 +3,7 @@ import { test, expect } from '@playwright/test';
 const routes = [
   {
     path: '/',
-    h1: /90-minute automated suite/i,
+    h1: /fast, reliable and routine/i,
     title: /Sabarish Krishnamoorthi \| Staff Quality Engineer/,
   },
   { path: '/experience', h1: /Sixteen years/i, title: /Experience \| Sabarish/ },

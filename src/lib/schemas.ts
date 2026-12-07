@@ -41,6 +41,10 @@ export const roleSchema = z.object({
       text: z.string(),
       factIds: z.array(z.string()).default([]),
       capability: capability.optional(),
+      /** False when the bullet is promoted to the résumé's impact section, to avoid repeating it. */
+      onResume: z.boolean().default(true),
+      /** Shorter wording for the two-page résumé; the website shows the full text. */
+      resumeText: z.string().optional(),
     }),
   ),
 });
@@ -48,8 +52,14 @@ export const roleSchema = z.object({
 export const experienceSchema = z.object({
   order: z.number().int(),
   company: z.string(),
+  /** Country or countries where the work was done, confirmed by the owner. */
+  location: z.string(),
   note: z.string().optional(),
   clientsNote: z.string().optional(),
+  /** Short label for the homepage credibility row. Defaults to the company name. */
+  credibilityLabel: z.string().optional(),
+  /** One-line summary used on the résumé instead of the bullets (older roles). */
+  resumeLine: z.string().optional(),
   roles: z.array(roleSchema).min(1),
 });
 
@@ -75,12 +85,24 @@ export const resumeSchema = z.object({
   highlightFactIds: z.array(z.string()).default([]),
   /** Capability labels, in display order, for grouping the current role's bullets. */
   capabilities: z.array(z.object({ id: capability, label: z.string() })).default([]),
+  /** Selected engineering impact: the strongest outcomes, stated once, near the top. */
+  impact: z
+    .array(z.object({ text: z.string(), factIds: z.array(z.string().regex(/^F-\d{3}$/)).min(1) }))
+    .default([]),
+  /** Résumé skill lines: each combines one or more skill categories. */
+  skillGroups: z
+    .array(z.object({ label: z.string(), categories: z.array(z.string()).min(1) }))
+    .default([]),
   education: z.array(z.object({ degree: z.string(), institution: z.string(), date: z.string() })),
 });
 
 export const caseStudySchema = z.object({
   title: z.string(),
   summary: z.string().min(40),
+  /** Short line for the homepage list. Falls back to the summary. */
+  teaser: z.string().optional(),
+  /** One-sentence outcome shown as a callout near the top of the study. */
+  outcome: z.string().optional(),
   order: z.number().int(),
   approvalStatus,
   updatedAt: isoDate,
@@ -102,4 +124,13 @@ export const caseStudySchema = z.object({
   lessons: z.array(z.string()).min(2),
   /** What the study deliberately does not claim. */
   limits: z.array(z.string()).min(1),
+});
+
+export const expertiseSchema = z.object({
+  order: z.number().int(),
+  id: z.string(),
+  title: z.string(),
+  description: z.string().min(20),
+  terms: z.array(z.string()).min(2),
+  evidenceFactIds: z.array(z.string().regex(/^F-\d{3}$/)).min(1),
 });

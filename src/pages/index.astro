@@ -3,19 +3,29 @@ import { Picture } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import EvidenceStrip from '../components/EvidenceStrip.astro';
 import Timeline from '../components/Timeline.astro';
-import SkillLists from '../components/SkillLists.astro';
 import { site } from '../lib/site';
 import { personJsonLd } from '../lib/seo';
-import { getResume, requireFact, formatDate, getCaseStudies } from '../lib/content';
+import {
+  getResume,
+  getExperience,
+  getExpertise,
+  getSkillsByStatus,
+  getCaseStudies,
+  formatDate,
+} from '../lib/content';
 import portrait from '../assets/portrait/portrait-master-1300x1625.jpg';
 
 const resume = await getResume();
-const regression = await requireFact('F-004');
-const workflows = await requireFact('F-005');
-const coverage = await requireFact('F-018');
-const gate = await requireFact('F-006');
-const education = await requireFact('F-015');
-const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-automation');
+const experience = await getExperience();
+const expertise = await getExpertise();
+const { historical, learning } = await getSkillsByStatus();
+const studies = await getCaseStudies();
+const featured = studies.find((s) => s.id === 'api-regression-automation') ?? studies[0];
+const others = studies.filter((s) => s !== featured);
+const credibility = [
+  ...experience.map((e) => e.credibilityLabel ?? e.company),
+  'MS Software Engineering, BITS Pilani',
+];
 ---
 
 <Base
@@ -26,40 +36,35 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
 >
   <section class="section hero">
     <div class="container hero-grid">
-      <div>
-        <p class="eyebrow">
+      <div class="hero-text">
+        <p class="eyebrow identity">
           {site.name} · {site.title}
         </p>
-        <h1>
-          I replaced four days of manual API regression with a 90-minute automated suite that tests
-          more than the manual cycle did.
-        </h1>
+        <h1>I make regression fast, reliable and routine, and help other teams do the same.</h1>
         <p class="lede">
           Staff Quality Engineer with 16+ years in enterprise healthcare software and medical
-          devices. I validate multi-service data integrations end to end, build the automation that
-          keeps them honest, and contribute the testing standards and practices other teams adopt.
+          devices. I work across API automation, integration validation and cross-team technical
+          direction, and introduced a cost-conscious AI practice for my team.
         </p>
         <div class="cta">
           <a class="button button-primary" href={resume.pdfPath} download>
             Download résumé
           </a>
-          <a class="button button-secondary" href="/experience">
-            Explore my experience
+          <a class="button button-secondary" href="/case-studies">
+            Read the case studies
           </a>
           <a class="inline-link" href={site.linkedin} rel="me noopener">
             LinkedIn
           </a>
         </div>
-        <p class="muted cta-note">
-          PDF, two pages, selectable text, updated {formatDate(resume.updatedAt)}.
-        </p>
+        <p class="muted cta-note">PDF · updated {formatDate(resume.updatedAt)}</p>
       </div>
       <figure class="portrait">
         <Picture
           src={portrait}
           formats={['avif', 'webp']}
-          widths={[320, 480, 640]}
-          sizes="(max-width: 48rem) 14rem, 18rem"
+          widths={[160, 320, 480, 640]}
+          sizes="(max-width: 48rem) 4.5rem, 18rem"
           alt={`Portrait of ${site.name}`}
           loading="eager"
           fetchpriority="high"
@@ -68,40 +73,81 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
     </div>
   </section>
 
-  <EvidenceStrip factIds={['F-004', 'F-005', 'F-001']} />
+  <EvidenceStrip factIds={['F-004', 'F-005', 'F-030', 'F-028']} />
 
-  <section class="section" aria-labelledby="work-heading">
+  <section class="credibility" aria-label="Employers and education">
     <div class="container">
-      <h2 id="work-heading">Where I've worked</h2>
+      <p>{credibility.join(' · ')}</p>
+    </div>
+  </section>
+
+  {featured && (
+    <section class="section" aria-labelledby="cases-heading">
+      <div class="container">
+        <h2 id="cases-heading">Case studies</h2>
+        <article class="featured">
+          <p class="eyebrow">Featured</p>
+          <h3>
+            <a href={`/case-studies/${featured.id}`}>{featured.data.title}</a>
+          </h3>
+          <p>{featured.data.summary}</p>
+          <ol class="mini-flow" aria-label={featured.data.diagram.title}>
+            {featured.data.diagram.steps.map((s) => (
+              <li>{s.label}</li>
+            ))}
+          </ol>
+          <p>
+            <a class="button button-secondary" href={`/case-studies/${featured.id}`}>
+              Read the case study
+            </a>
+          </p>
+        </article>
+        {others.length > 0 && (
+          <ul class="other-cases">
+            {others.map((s) => (
+              <li>
+                <h3>
+                  <a href={`/case-studies/${s.id}`}>{s.data.title}</a>
+                </h3>
+                <p>{s.data.teaser ?? s.data.summary}</p>
+              </li>
+            ))}
+          </ul>
+        )}
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="expertise-heading">
+    <div class="container">
+      <h2 id="expertise-heading">Expertise</h2>
+      <div class="expertise">
+        {expertise.map((x) => (
+          <section aria-labelledby={`x-${x.id}`}>
+            <h3 id={`x-${x.id}`}>{x.title}</h3>
+            <p>{x.description}</p>
+            <p class="terms">{x.terms.join(' · ')}</p>
+          </section>
+        ))}
+      </div>
+      <p class="muted small">Earlier experience: {historical.map((s) => s.name).join(', ')}.</p>
+      <p class="muted small">
+        Continuing professional development: {learning.map((s) => s.name).join(', ')}.
+      </p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="career-heading">
+    <div class="container">
+      <h2 id="career-heading">Career</h2>
       <Timeline />
-      <p class="muted education">{education.text}</p>
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="featured-heading">
-    <div class="container featured">
-      <p class="eyebrow">Featured work</p>
-      <h2 id="featured-heading">Four working days of regression, now a 90-minute automated run</h2>
-      <p>{regression.text}</p>
-      <p>{workflows.text}</p>
-      <p>{coverage.text}</p>
-      <p>{gate.text}</p>
-      {featured ? (
-        <p>
-          <a class="button button-secondary" href={`/case-studies/${featured.id}`}>
-            Read the case study
-          </a>
-        </p>
-      ) : (
-        <p class="muted small">A full case study with the workflow design is in review.</p>
-      )}
-    </div>
-  </section>
-
-  <section class="section" aria-labelledby="skills-heading">
-    <div class="container">
-      <h2 id="skills-heading">What I work with</h2>
-      <SkillLists />
+      <ul class="education">
+        {resume.education.map((ed) => (
+          <li>
+            {ed.degree}, {ed.institution}, {ed.date}
+          </li>
+        ))}
+      </ul>
     </div>
   </section>
 
@@ -113,7 +159,7 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
         <a href={site.linkedin} rel="me noopener">
           LinkedIn
         </a>
-        . The résumé is a two-page PDF with selectable text.
+        .
       </p>
     </div>
   </section>
@@ -124,16 +170,18 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
     padding-top: clamp(var(--space-8), 6vw, var(--space-16));
   }
   .hero-grid {
+    position: relative;
     display: grid;
     gap: var(--space-8);
     grid-template-columns: 1fr;
     align-items: start;
   }
-  @media (min-width: 48rem) {
-    .hero-grid {
-      grid-template-columns: minmax(0, 1fr) 18rem;
-      gap: var(--space-12);
-    }
+  .hero h1 {
+    max-width: 26ch;
+    font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
+  }
+  .hero .lede {
+    max-width: 60ch;
   }
   .cta {
     display: flex;
@@ -142,25 +190,17 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
     gap: var(--space-3) var(--space-4);
     margin-top: var(--space-6);
   }
-  .cta-note {
-    font-size: var(--text-small);
-    margin-top: var(--space-3);
-  }
   .inline-link {
     min-height: 44px;
     display: inline-flex;
     align-items: center;
   }
+  .cta-note {
+    font-size: var(--text-small);
+    margin-top: var(--space-3);
+  }
   .portrait {
     margin: 0;
-    width: 14rem;
-    justify-self: start;
-  }
-  @media (min-width: 48rem) {
-    .portrait {
-      width: 18rem;
-      justify-self: end;
-    }
   }
   .portrait :global(img) {
     display: block;
@@ -169,11 +209,139 @@ const featured = (await getCaseStudies()).find((s) => s.id === 'api-regression-a
     border-radius: var(--radius-lg);
     border: 1px solid var(--color-border);
   }
-  .education {
-    margin-top: var(--space-6);
+  /* Phones: a small portrait beside the name, so the evidence is not pushed down a screen. */
+  @media (max-width: 47.99rem) {
+    .portrait {
+      position: absolute;
+      top: 0;
+      right: 0;
+      width: 4.5rem;
+    }
+    .portrait :global(img) {
+      aspect-ratio: 1;
+      object-fit: cover;
+      object-position: 50% 20%;
+      border-radius: 50%;
+    }
+    .identity {
+      min-height: 4.5rem;
+      padding-right: 5.5rem;
+      display: flex;
+      align-items: center;
+    }
   }
-  .featured p {
-    max-width: var(--measure);
+  @media (min-width: 48rem) {
+    .hero-grid {
+      grid-template-columns: minmax(0, 1fr) 17rem;
+      gap: var(--space-12);
+    }
+  }
+  .credibility {
+    padding-block: var(--space-6);
+    border-block: 1px solid var(--color-border);
+  }
+  .credibility p {
+    margin: 0;
+    max-width: none;
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    font-weight: 500;
+    letter-spacing: 0.01em;
+    text-align: center;
+  }
+  .featured {
+    padding: var(--space-8);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-brand);
+    border-radius: var(--radius-lg);
+  }
+  .featured h3 {
+    font-size: var(--text-h2);
+  }
+  .featured h3 a,
+  .other-cases h3 a {
+    color: var(--color-ink);
+    text-decoration: none;
+  }
+  .featured h3 a:hover,
+  .other-cases h3 a:hover {
+    color: var(--color-brand);
+    text-decoration: underline;
+  }
+  .mini-flow {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-2);
+    padding: 0;
+    margin: var(--space-6) 0;
+    counter-reset: step;
+  }
+  .mini-flow li {
+    margin: 0;
+    padding: var(--space-1) var(--space-3);
+    font-size: var(--text-small);
+    font-weight: 600;
+    color: var(--color-brand);
+    border: 1px solid var(--color-border);
+    border-radius: 999px;
+    background: var(--color-canvas);
+  }
+  .other-cases {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0 0;
+    display: grid;
+    gap: var(--space-6);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 48rem) {
+    .other-cases {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  .other-cases li {
+    margin: 0;
+    padding: var(--space-6);
+    border-top: 1px solid var(--color-border);
+  }
+  .other-cases h3 {
+    font-size: var(--text-h3);
+    margin-bottom: var(--space-2);
+  }
+  .expertise {
+    display: grid;
+    gap: var(--space-8) var(--space-12);
+    grid-template-columns: 1fr;
+    margin-bottom: var(--space-8);
+  }
+  @media (min-width: 48rem) {
+    .expertise {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  @media (min-width: 72rem) {
+    .expertise {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+  .expertise h3 {
+    font-size: 1.125rem;
+    margin-bottom: var(--space-2);
+  }
+  .expertise p {
+    margin-bottom: var(--space-2);
+  }
+  .terms {
+    font-size: var(--text-small);
+    color: var(--color-muted);
+  }
+  .education {
+    list-style: none;
+    padding: 0;
+    margin: var(--space-6) 0 0;
+    color: var(--color-muted);
   }
   .small {
     font-size: var(--text-small);

@@ -23,6 +23,14 @@ There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built
 
 `npm run resume:private` produces an application copy of the PDF in `.private/resume/`. It adds one line under the contact details, read from the untracked `.private/resume-private.txt`. The line is passed to a throwaway build through an environment variable, the intermediate build is deleted, and nothing about it is committed or deployed. Public builds never set the variable, and the private banned-term list rejects the line's wording if it ever reached public output.
 
+### Résumé structure (D42)
+
+`resume/staff-qe.yaml` holds `impact` (three or four cited outcomes, shown first) and `skillGroups` (which skill categories share a résumé line). Experience bullets may set `onResume: false` when promoted to the impact section, and `resumeText` for shorter résumé wording; the experience page always shows the full `text`. Older companies set `resumeLine`, a one-line summary used on the résumé instead of their bullets. `**bold**` in bullet or impact text is rendered as bold by `src/components/Emphasis.astro`; nothing else is interpreted.
+
+### Homepage expertise
+
+`expertise/expertise.yaml` holds the homepage expertise groups: title, one sentence, a few terms, and the facts they rest on.
+
 ## Drafts
 
 A case study with `approvalStatus: draft` is not built into production at all: no page, no index entry, no navigation link, no sitemap entry. `npm run build:drafts` writes a separate review build to `.draft-dist/` with drafts visible, bannered and marked noindex; `npm run preview:drafts` serves it on port 4322. The draft banner text is a banned term in the production output scan, so a draft cannot ship by accident. To publish, the owner approves and the status changes to `approved` in a pull request.

@@ -3,14 +3,27 @@ published: true
 updatedAt: '2026-12-06'
 pdfPath: /resume/sabarish-krishnamoorthi-resume.pdf
 headline: Staff Quality Engineer
-summary: |
-  Staff Quality Engineer with 16+ years of experience in enterprise software, healthcare technology and distributed systems validation.
-
-  Transformed a four-day, three-engineer manual API regression process into a 90-minute automated suite of approximately 200 self-contained workflows, expanding test coverage and establishing full pre-merge regression validation.
-
-  Lead quality engineering for an enterprise integration initiative spanning three products and provide technical direction across four engineering teams.
-
-  Specialize in API automation, test architecture, design for testability and AI-assisted engineering productivity.
+summary: >-
+  Staff Quality Engineer with 16+ years in enterprise software, healthcare technology and
+  distributed systems validation. Specialist in API automation, test architecture and design for
+  testability, providing technical direction across four engineering teams as a senior individual
+  contributor.
+impact:
+  - text: 'Replaced a manual API regression cycle of about twelve engineer-days (three engineers, four working days) with a **90-minute automated suite** of approximately 200 self-contained ReadyAPI and Groovy workflows, as the sole quality engineer on a five-person product team.'
+    factIds: [F-027, F-004, F-005, F-008]
+  - text: 'Extended the framework to two additional products; the approach was subsequently **adopted by eight to ten further teams** across the organization.'
+    factIds: [F-029, F-030]
+  - text: 'Release cadence moved **from quarterly to monthly** after the regression was automated, with the capability to release every two-week sprint.'
+    factIds: [F-028]
+  - text: 'Quality lead for an enterprise healthcare data integration initiative spanning three products, designing end-to-end validation from ingestion through tenant and identity resolution to downstream synchronization, including failure modes at each boundary.'
+    factIds: [F-010]
+skillGroups:
+  - label: Automation and test architecture
+    categories: ['API & Automation', 'Quality Architecture']
+  - label: Distributed systems and cloud validation
+    categories: ['Distributed Systems Quality', 'Cloud & Integration Validation']
+  - label: Engineering tooling and AI-assisted engineering
+    categories: ['Engineering Infrastructure', 'AI-Assisted Engineering']
 capabilities:
   - id: automation
     label: Test automation and regression transformation

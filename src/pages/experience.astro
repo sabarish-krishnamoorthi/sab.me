@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emphasis from '../components/Emphasis.astro';
 import SkillLists from '../components/SkillLists.astro';
 import { site } from '../lib/site';
 import { getExperience, formatRange } from '../lib/content';
@@ -16,14 +17,16 @@ const experience = await getExperience();
     <div class="container">
       <p class="eyebrow">Experience</p>
       <h1>Sixteen years of quality engineering, from medical devices to enterprise integration</h1>
-      <p class="lede">Every claim below is backed by a recorded, owner-approved fact.</p>
     </div>
   </section>
 
   {experience.map((e) => (
     <section class="section" aria-labelledby={`company-${e.order}`}>
       <div class="container">
-        <h2 id={`company-${e.order}`}>{e.company}</h2>
+        <h2 id={`company-${e.order}`}>
+          {e.company}
+          <span class="location"> · {e.location}</span>
+        </h2>
         {e.note && <p class="muted">{e.note}</p>}
         {e.clientsNote && <p class="muted">{e.clientsNote}</p>}
         {e.roles.map((r) => (
@@ -35,7 +38,9 @@ const experience = await getExperience();
             <p class="range tabular muted">{formatRange(r.start, r.end)}</p>
             <ul>
               {r.bullets.map((b) => (
-                <li>{b.text}</li>
+                <li>
+                  <Emphasis text={b.text} />
+                </li>
               ))}
             </ul>
           </article>
@@ -53,6 +58,11 @@ const experience = await getExperience();
 </Base>
 
 <style>
+  .location {
+    font-weight: 400;
+    font-size: 0.6em;
+    color: var(--color-muted);
+  }
   .role {
     margin-bottom: var(--space-8);
   }

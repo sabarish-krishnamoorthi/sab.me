@@ -1,0 +1,9 @@
+---
+import { emphasis } from '../lib/emphasis';
+interface Props {
+  text: string;
+}
+const parts = emphasis(Astro.props.text);
+---
+
+{parts.map((p) => (p.strong ? <strong>{p.text}</strong> : p.text))}

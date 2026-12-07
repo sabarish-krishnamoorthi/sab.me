@@ -20,6 +20,11 @@ try {
   const page = await browser.newPage();
   await page.goto(`http://127.0.0.1:${port}/resume`, { waitUntil: 'networkidle' });
   await page.emulateMedia({ media: 'print' });
+  // The print stylesheet switches to static Inter; make sure every weight is loaded first.
+  await page.evaluate(async () => {
+    await Promise.all(['400', '600', '700'].map((w) => document.fonts.load(`${w} 10pt Inter`)));
+    await document.fonts.ready;
+  });
   const pdf = await page.pdf({ format: 'A4', printBackground: false, preferCSSPageSize: true });
   const doc = await PDFDocument.load(pdf);
   const pages = doc.getPageCount();

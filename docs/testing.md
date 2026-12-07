@@ -13,6 +13,8 @@
 
 Case studies: `tests/unit/case-studies.test.ts` (schema, citations, section order, no banned terms, no unsupported precision) and `tests/e2e/case-studies.spec.ts`, which is data-driven from the content records: drafts must return 404 in production, and visible studies must render every section, a labelled diagram, pass axe and not overflow. CI runs it twice, against the production build and against the draft review build.
 
+Résumé PDF text: `tests/e2e/resume.spec.ts` extracts the PDF with pdf.js and fails if it exceeds 600 text fragments, if key phrases are missing, or if the page-2 identifier is missing or appears on page 1. Homepage structure and the absence of internal wording are checked in `tests/e2e/home.spec.ts`.
+
 Browsers: Chromium, Firefox, WebKit, iPhone 13, Pixel 7 (`playwright.config.ts`). E2E runs against the production build in `dist/` served by `scripts/serve-dist.mjs`, never against the dev server.
 
 Commands: `npm run lint`, `npm run check`, `npm run test:unit`, `npm run build`, `npm run test:e2e`.
