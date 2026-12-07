@@ -197,6 +197,9 @@ const Content = rendered?.Content;
     margin: var(--space-8) 0 0;
     display: grid;
     gap: var(--space-6);
+    /* The summary stops at the reading measure, so the card stops there too;
+       otherwise a wide screen shows an empty strip down each card's right side. */
+    max-width: calc(var(--measure) + 2 * var(--space-6) + 2px);
   }
   .cards li {
     margin: 0;
