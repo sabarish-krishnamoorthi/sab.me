@@ -30,6 +30,9 @@ roles:
       - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
         factIds: [F-025]
         capability: integration
+      - text: 'Quality engineering for passwordless and mobile authentication services.'
+        factIds: [F-011]
+        capability: integration
       - text: 'Extended the framework to two additional products, building the base framework, authentication flow and initial workflows for each, and trained those teams to continue independently.'
         factIds: [F-029]
         capability: leadership
@@ -52,13 +55,11 @@ roles:
     start: 2018-05
     end: 2023-07
     bullets:
-      - text: Quality engineering for passwordless and mobile authentication services.
-        factIds: [F-011]
-      - text: Developed and enhanced the shared test infrastructure and continuous-integration framework used across teams.
-        factIds: [F-003]
-      - text: Authored test plans and testing methodology; drove design for testability; built reusable test code used as a reference by other engineers.
-        factIds: [F-003]
-      - text: Investigated defects with developers and contributed functional and technical expertise to fixes.
-        factIds: [F-003]
-      - text: 'Applied data-driven testing, pairwise testing, mocking and test hooks.'
-        factIds: [F-003]
+      - text: 'Quality engineering for workforce management and provider credentialing software, primarily through manual functional, integration and regression testing.'
+        factIds: [F-035]
+      - text: 'Built a UI automation proof of concept for an Angular application using Selenium, Java and Cucumber, chosen over Cypress to match team skills and hiring constraints; another team later adopted and scaled it.'
+        factIds: [F-036]
+      - text: 'Traced stale-element and asynchronous test failures to missing stable element attributes in the application; developers adopted the attributes as a testability practice.'
+        factIds: [F-037]
+      - text: 'Authored test plans and investigated defects with developers.'
+        factIds: [F-035]

@@ -89,19 +89,19 @@
   name: 'Data-Driven Testing'
   category: 'Quality Architecture'
   status: current
-  evidenceFactId: F-003
+  evidenceFactId: F-034
 - order: 16
   id: pairwise
   name: 'Pairwise Testing'
   category: 'Quality Architecture'
   status: current
-  evidenceFactId: F-003
+  evidenceFactId: F-034
 - order: 17
   id: mocking
   name: 'Mocking'
   category: 'Quality Architecture'
   status: current
-  evidenceFactId: F-003
+  evidenceFactId: F-034
 - order: 18
   id: aws-lambda
   name: 'AWS Lambda'
@@ -143,7 +143,7 @@
   name: 'Continuous Integration'
   category: 'Engineering Infrastructure'
   status: current
-  evidenceFactId: F-003
+  evidenceFactId: F-034
 - order: 25
   id: claude
   name: 'Claude'
@@ -179,7 +179,7 @@
   name: 'Java'
   category: 'Previous Technical Experience'
   status: historical
-  evidenceFactId: F-012
+  evidenceFactId: F-036
 - order: 31
   id: javascript
   name: 'JavaScript'
@@ -197,7 +197,7 @@
   name: 'Selenium'
   category: 'Previous Technical Experience'
   status: historical
-  evidenceFactId: F-012
+  evidenceFactId: F-036
 - order: 34
   id: junit
   name: 'JUnit'
@@ -215,7 +215,7 @@
   name: 'Cucumber'
   category: 'Previous Technical Experience'
   status: historical
-  evidenceFactId: F-012
+  evidenceFactId: F-036
 - order: 37
   id: protractor
   name: 'Protractor'
