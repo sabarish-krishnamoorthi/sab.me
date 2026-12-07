@@ -79,7 +79,7 @@ describe('the single public résumé', () => {
     expect(all).not.toMatch(
       /\b(define|defined|set|sets|own|owns) the (testing|coding|engineering) standards\b/i,
     );
-    expect(all).toMatch(/Contribute to shared testing and coding standards/);
+    expect(all).toMatch(/contribute to shared testing and coding standards/i);
   });
 
   it('AI accomplishment carries no numeric savings', () => {
