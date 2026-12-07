@@ -24,13 +24,16 @@ roles:
       - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
         factIds: [F-025]
         capability: integration
-      - text: 'Senior individual contributor on the core team that delivers proofs of concept and foundational solutions; provide technical direction to four engineering teams building on that work, without people-management responsibility.'
+      - text: 'Develop proofs of concept and foundational engineering solutions within a core technical team, providing quality engineering direction to four engineering teams.'
         factIds: [F-007]
         capability: leadership
-      - text: 'Contribute to the testing and coding standards those teams adopt; drive testability requirements (test hooks, mocks, observable intermediate state) at the proof-of-concept stage; mentor junior quality engineers.'
+      - text: 'Contribute to shared testing and coding standards, incorporating test hooks, mocking and intermediate-state observability during proof-of-concept development.'
         factIds: [F-007, F-025]
         capability: leadership
-      - text: "Standardized the team's use of Claude through reusable six-part prompt templates and task-based selection of model and reasoning effort, reducing avoidable token consumption."
+      - text: 'Mentor junior quality engineers in automation maintainability, test design, reusable engineering practices and effective AI utilization.'
+        factIds: [F-026]
+        capability: leadership
+      - text: 'Introduced reusable six-part prompt templates and task-based AI model and reasoning-effort selection to improve prompting consistency and reduce unnecessary token consumption.'
         factIds: [F-023, F-009]
         capability: leadership
   - title: Senior Quality Engineer

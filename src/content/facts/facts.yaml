@@ -188,6 +188,13 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-026
+  text: Mentors junior quality engineers in automation maintainability, test design, reusable engineering practices and effective use of AI tools.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.

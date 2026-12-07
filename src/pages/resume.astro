@@ -56,7 +56,13 @@ const grouped = (bullets: Bullet[]) =>
 
       <section class="resume-section" aria-labelledby="r-summary">
         <h2 id="r-summary">Summary</h2>
-        <p>{resume.summary}</p>
+        {resume.summary
+          .split(/\n\s*\n/)
+          .map((para) => para.trim())
+          .filter(Boolean)
+          .map((para) => (
+            <p>{para}</p>
+          ))}
       </section>
 
       <section class="resume-section" aria-labelledby="r-experience">
@@ -105,7 +111,7 @@ const grouped = (bullets: Bullet[]) =>
           </p>
         ))}
         <p>
-          <strong>Earlier experience:</strong>
+          <strong>Previous Technical Experience:</strong>
           {historical.map((s) => s.name).join(', ')}.
         </p>
       </section>

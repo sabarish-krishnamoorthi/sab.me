@@ -29,8 +29,10 @@ describe('the single public résumé', () => {
   });
 
   it('opens with the measurable regression result, in the summary and the first bullet', () => {
-    for (const figure of ['three engineers', 'four working days', '90-minute']) {
+    for (const figure of ['four-day', 'three-engineer', '90-minute']) {
       expect(resume.summary.includes(figure), `summary: ${figure}`).toBe(true);
+    }
+    for (const figure of ['three engineers', 'four working days', '90-minute']) {
       expect(current.bullets[0]!.text.includes(figure), `first bullet: ${figure}`).toBe(true);
     }
     // Stated once in the experience section, not repeated across bullets.
@@ -57,7 +59,9 @@ describe('the single public résumé', () => {
     const cloud = current.bullets.map(text).find((t) => t.includes('AWS Lambda'))!;
     expect(cloud).toMatch(/quality validation/);
     expect(cloud).toMatch(/not their development/);
-    expect(skills.find((s) => s.id === 'aws-validation')!.name).toMatch(/validation/);
+    // On the résumé the cloud services sit under a category that says what the work was.
+    expect(skills.find((s) => s.id === 'aws-lambda')!.category).toMatch(/Validation/);
+    expect(skills.find((s) => s.id === 'amazon-s3')!.category).toMatch(/Validation/);
   });
 
   it('does not overstate authority: no management claim, standards are contributed to', () => {
@@ -66,11 +70,11 @@ describe('the single public résumé', () => {
     expect(all).not.toMatch(
       /\b(define|defined|set|sets|own|owns) the (testing|coding|engineering) standards\b/i,
     );
-    expect(all).toMatch(/without people-management responsibility/);
+    expect(all).toMatch(/Contribute to shared testing and coding standards/);
   });
 
   it('AI accomplishment carries no numeric savings', () => {
-    const ai = current.bullets.map(text).find((t) => t.includes('Claude'))!;
+    const ai = current.bullets.map(text).find((t) => t.includes('prompt templates'))!;
     expect(ai).not.toMatch(/\d/);
   });
 
@@ -81,6 +85,10 @@ describe('the single public résumé', () => {
     expect(all).not.toMatch(
       /\b(afterward it lasted|had been exhausting|Ask for|Build testability in early)\b/,
     );
+  });
+
+  it('the summary is four short paragraphs', () => {
+    expect(resume.summary.split(/\n\s*\n/).filter((p) => p.trim()).length).toBe(4);
   });
 
   it('skills are categorized: every current skill has a category, with 3 to 6 categories', () => {
