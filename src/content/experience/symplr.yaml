@@ -1,6 +1,7 @@
 order: 1
 company: symplr
-note: 'Continuous employment since 22 May 2018. Joined GE Healthcare, continued through Virence Health and symplr.'
+note: 'Continuous employment since May 2018: GE Healthcare, then Virence Health, then symplr.'
+credibilityLabel: 'symplr (joined via GE Healthcare)'
 roles:
   - title: Staff Quality Engineer
     start: 2023-07
@@ -9,14 +10,13 @@ roles:
       - text: 'As the sole quality engineer on a five-person product team, engineered approximately 200 self-contained API automation workflows in ReadyAPI and Groovy, replacing a manual regression cycle of about twelve engineer-days, shared with developers, with a 90-minute automated suite.'
         factIds: [F-027, F-004, F-005, F-008]
         capability: automation
+        onResume: false
       - text: 'Release cadence moved from quarterly to monthly after automation, with the capability to release every two-week sprint.'
         factIds: [F-028]
         capability: automation
-      - text: 'Extended coverage beyond the manual cycle to critical and edge-case scenarios; the suite detected missing audit-log generation and regressions introduced during a major refactoring, before merge.'
-        factIds: [F-018, F-032]
-        capability: automation
-      - text: 'Established manually initiated, full automated regression validation before each feature merge.'
-        factIds: [F-006, F-019]
+        onResume: false
+      - text: 'Established manually initiated, full automated regression validation before each feature merge, and extended coverage to critical and edge-case scenarios; the suite caught a **missing audit-log generation** and refactoring regressions before merge.'
+        factIds: [F-006, F-019, F-018, F-032]
         capability: automation
       - text: 'Diagnosed and fixed a test-data cleanup defect that caused search timeouts, and introduced periodic restoration of the test database to a clean baseline.'
         factIds: [F-033]
@@ -24,33 +24,35 @@ roles:
       - text: 'Quality lead for an enterprise healthcare data integration initiative connecting three products; designed end-to-end validation spanning ingestion, metadata generation, transformation, authenticated gateway calls, tenant and identity resolution, and downstream create/update synchronization, including failure modes at each boundary.'
         factIds: [F-010]
         capability: integration
+        onResume: false
       - text: 'Performed quality validation of pipeline stages running on AWS Lambda and S3 (metadata generation, file landing, downstream triggers), including failure and retry paths.'
         factIds: [F-020]
         capability: integration
       - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
         factIds: [F-025]
         capability: integration
-      - text: "Simplified the integration test environment by deploying only the downstream products' database layer instead of their full front-end and back-end stacks, since the initiative's new ontology-format APIs read from the database directly; the setup is used by four teams."
+      - text: "Simplified the integration test environment by deploying only the downstream products' database layer instead of their full front-end and back-end stacks, since the initiative's new ontology-format APIs read from the database directly; **used by four teams**."
         factIds: [F-038]
         capability: integration
+        resumeText: "Reduced the integration test environment to the downstream products' database layer, since the new ontology-format APIs read from it directly; **used by four teams**."
       - text: 'Quality engineering for passwordless and mobile authentication services.'
         factIds: [F-011]
         capability: integration
       - text: 'Extended the framework to two additional products, building the base framework, authentication flow and initial workflows for each, and trained those teams to continue independently.'
         factIds: [F-029]
         capability: leadership
+        onResume: false
       - text: 'Approach subsequently adopted by eight to ten further teams across the organization.'
         factIds: [F-030]
         capability: leadership
-      - text: 'Trained developers to author and review automated workflows, returning time spent on manual regression to feature development.'
-        factIds: [F-031]
-        capability: leadership
-      - text: 'Develop proofs of concept and foundational engineering solutions within a core technical team, providing quality engineering direction to four engineering teams.'
-        factIds: [F-007]
+        onResume: false
+      - text: 'Develop proofs of concept and foundational engineering solutions within a core technical team, providing quality engineering direction to four engineering teams; trained developers to author and review automated workflows.'
+        factIds: [F-007, F-031]
         capability: leadership
       - text: 'Participate in architecture design for the integration initiative, raising testability requirements (test hooks, mocking, intermediate-state observability) before implementation; contribute to shared testing and coding standards; mentor junior quality engineers in automation maintainability, test design and effective AI utilization.'
         factIds: [F-039, F-007, F-025, F-026]
         capability: leadership
+        resumeText: 'Participate in architecture design, raising testability requirements (test hooks, mocking, intermediate-state observability) early; contribute to shared testing and coding standards; mentor junior quality engineers.'
       - text: 'Introduced reusable six-part prompt templates and task-based AI model and reasoning-effort selection to improve prompting consistency and reduce unnecessary token consumption.'
         factIds: [F-023, F-009]
         capability: leadership
@@ -58,11 +60,9 @@ roles:
     start: 2018-05
     end: 2023-07
     bullets:
-      - text: 'Quality engineering for workforce management and provider credentialing software, primarily through manual functional, integration and regression testing.'
+      - text: 'Quality engineering for workforce management and provider credentialing software, primarily through manual functional, integration and regression testing; authored test plans and investigated defects with developers.'
         factIds: [F-035]
       - text: 'Built a UI automation proof of concept for an Angular application using Selenium, Java and Cucumber, chosen over Cypress to match team skills and hiring constraints; another team later adopted and scaled it.'
         factIds: [F-036]
       - text: 'Traced stale-element and asynchronous test failures to missing stable element attributes in the application; developers adopted the attributes as a testability practice.'
         factIds: [F-037]
-      - text: 'Authored test plans and investigated defects with developers.'
-        factIds: [F-035]

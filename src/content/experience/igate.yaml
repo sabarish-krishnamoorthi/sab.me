@@ -1,6 +1,7 @@
 order: 4
 company: iGATE Global Solutions
 clientsNote: 'Clients: GE Healthcare, Perfint Healthcare and Cardiac Science.'
+resumeLine: 'Verification and validation of robotic medical devices, ECG devices and hospital information systems, including on-site usability work with clinicians.'
 roles:
   - title: Senior Engineer, Verification and Validation
     start: 2012-03

@@ -15,7 +15,7 @@ test('résumé PDF downloads, is a real PDF, and is at most two pages', async ({
 test('HTML résumé states the last-updated date and links the PDF', async ({ page }) => {
   await page.goto('/resume');
   await expect(page.getByText(/Last updated \w+ \d{4}/)).toBeVisible();
-  const link = page.getByRole('link', { name: /download as pdf/i });
+  const link = page.getByRole('link', { name: /download pdf/i });
   await expect(link).toHaveAttribute('href', '/resume/sabarish-krishnamoorthi-resume.pdf');
 });
 
@@ -39,7 +39,37 @@ test('résumé shows the held title, three achievement groups and no aspirationa
   expect(text).not.toContain('Learning, not delivered work');
   await expect(page.getByRole('heading', { name: 'Career highlights' })).toHaveCount(0);
   await expect(page.getByRole('heading', { name: 'Technical skills' })).toBeVisible();
-  await expect(
-    page.getByRole('heading', { name: 'Continuing professional development' }),
-  ).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Selected engineering impact' })).toBeVisible();
+  await expect(page.getByText('Continuing professional development:')).toBeVisible();
+});
+
+test('résumé PDF text extracts as words, with the page-2 identifier only on page 2', async ({
+  request,
+}) => {
+  const { getDocument } = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const res = await request.get('/resume/sabarish-krishnamoorthi-resume.pdf');
+  const doc = await getDocument({ data: new Uint8Array(await res.body()) }).promise;
+  expect(doc.numPages).toBe(2);
+  const pages: string[] = [];
+  let fragments = 0;
+  for (let i = 1; i <= doc.numPages; i++) {
+    const content = await (await doc.getPage(i)).getTextContent();
+    const items = content.items.filter((it) => 'str' in it && it.str.trim());
+    fragments += items.length;
+    pages.push(items.map((it) => ('str' in it ? it.str : '')).join(' '));
+  }
+  // Variable fonts made Chromium write about 2,000 fragments; static Inter writes about 200.
+  expect(fragments).toBeLessThan(600);
+  const all = pages.join(' ');
+  for (const phrase of [
+    'Staff Quality Engineer',
+    'Selected engineering impact',
+    'ReadyAPI',
+    'Wolters Kluwer Health',
+  ]) {
+    expect(all, phrase).toContain(phrase);
+  }
+  expect(pages[0]).not.toMatch(/page \d of 2/);
+  expect(pages[1]).toContain('page 2 of 2');
+  expect(pages[1]).toContain('symplr, continued');
 });

@@ -10,7 +10,7 @@
   metric:
     value: '16+'
     label: years in quality engineering
-    explanation: Counted from June 2010, the start of the first engineering role. Recomputed at build time.
+    explanation: Counted from June 2010, the start of the first engineering role.
 
 - id: F-002
   text: Staff Quality Engineer at symplr since 24 July 2023.
@@ -35,7 +35,7 @@
   metric:
     value: '4 days → 90 min'
     label: API regression, manual to automated
-    explanation: Manual regression took three engineers four working days. The automated suite completes in about 90 minutes. Hours are not computed because working-day length is not stated.
+    explanation: Manual regression took three engineers four working days. The automated suite runs in about 90 minutes.
 
 - id: F-005
   text: About 200 self-contained automated workflows, each creating its own data, running the test, and deleting its test data and audit records.
@@ -46,7 +46,7 @@
   metric:
     value: '~200'
     label: self-contained workflows
-    explanation: Each workflow sets up its own data, validates, and cleans up authorized test data and audit records, so runs are repeatable and leave no residue.
+    explanation: Each workflow creates, checks and removes its own data.
 
 - id: F-006
   text: The automated regression is run before each feature is merged to main, as part of feature verification, instead of only before a release. The run is started manually by design.
@@ -208,6 +208,10 @@
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
+  metric:
+    value: 'Quarterly → monthly'
+    label: release cadence
+    explanation: Release cadence after the regression was automated.
 
 - id: F-029
   text: Extended the automation framework to two additional products, building the base framework, the authentication flow and the initial workflows for each, and trained those teams to continue independently.
@@ -222,6 +226,10 @@
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
+  metric:
+    value: '8–10 teams'
+    label: adopted the approach
+    explanation: After the framework was extended to two more products.
 
 - id: F-031
   text: Trained developers to author and review automated workflows. Time previously spent on manual regression returned to feature development.

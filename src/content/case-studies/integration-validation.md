@@ -1,6 +1,8 @@
 ---
 title: 'Validating a multi-service data integration end to end'
 summary: 'As quality lead for an enterprise healthcare data integration initiative, I design validation for a flow that crosses ingestion, transformation, authenticated orchestration and synchronization into three products. This study describes how I structure that validation and the failure modes it is built to expose.'
+teaser: 'End-to-end validation for a flow that crosses ingestion, transformation, authenticated orchestration and synchronization into three products.'
+outcome: 'Validation is organized around what each boundary must get right, and integration test environments deploy only the database layer the new APIs need, a setup four teams now use.'
 order: 2
 approvalStatus: approved
 updatedAt: '2026-12-06'
@@ -11,7 +13,7 @@ stack:
   - Groovy
   - REST API and workflow automation
   - AWS Lambda and S3 (manual validation of behavior)
-evidenceIds: [F-010, F-020, F-007, F-008]
+evidenceIds: [F-010, F-020, F-038, F-007, F-008]
 diagram:
   title: A generalized integration flow, and the question a test asks at each boundary
   caption: 'Synthetic and generalized. Stage names describe kinds of components, not the real services, vendors or topology of any employer system.'

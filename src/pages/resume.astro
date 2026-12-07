@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emphasis from '../components/Emphasis.astro';
 import { site } from '../lib/site';
 import {
   getResume,
@@ -20,18 +21,19 @@ const updated = formatDate(resume.updatedAt);
  */
 const privateLine = process.env['RESUME_PRIVATE_LINE']?.trim();
 
-/** Current skills grouped by category, in authored order. */
-const skillGroups = [...new Set(current.map((s) => s.category))].map((category) => ({
-  category,
-  names: current.filter((s) => s.category === category).map((s) => s.name),
+/** Résumé skill lines: each combines the configured categories, in authored order. */
+const skillLines = resume.skillGroups.map((g) => ({
+  label: g.label,
+  names: current.filter((s) => g.categories.includes(s.category)).map((s) => s.name),
 }));
 
 type Bullet = (typeof experience)[number]['roles'][number]['bullets'][number];
-/** Group a role's bullets by capability, in the résumé's capability order. */
+/** Group a role's résumé bullets by capability, in the résumé's capability order. */
 const grouped = (bullets: Bullet[]) =>
   resume.capabilities
     .map((c) => ({ label: c.label, items: bullets.filter((b) => b.capability === c.id) }))
     .filter((g) => g.items.length > 0);
+const onResume = (bullets: Bullet[]) => bullets.filter((b) => b.onResume);
 ---
 
 <Base
@@ -44,7 +46,7 @@ const grouped = (bullets: Bullet[]) =>
       <header class="resume-header">
         <p class="no-print">
           <a class="button button-primary" href={resume.pdfPath} download>
-            Download as PDF (two pages, updated {updated})
+            Download PDF · updated {updated}
           </a>
         </p>
         <h1>{site.name}</h1>
@@ -63,13 +65,18 @@ const grouped = (bullets: Bullet[]) =>
 
       <section class="resume-section" aria-labelledby="r-summary">
         <h2 id="r-summary">Summary</h2>
-        {resume.summary
-          .split(/\n\s*\n/)
-          .map((para) => para.trim())
-          .filter(Boolean)
-          .map((para) => (
-            <p>{para}</p>
+        <p>{resume.summary}</p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-impact">
+        <h2 id="r-impact">Selected engineering impact</h2>
+        <ul class="impact">
+          {resume.impact.map((i) => (
+            <li>
+              <Emphasis text={i.text} />
+            </li>
           ))}
+        </ul>
       </section>
 
       <section class="resume-section" aria-labelledby="r-experience">
@@ -79,53 +86,72 @@ const grouped = (bullets: Bullet[]) =>
             <h3>{e.company}</h3>
             {e.note && <p class="muted small">{e.note}</p>}
             {e.clientsNote && <p class="muted small">{e.clientsNote}</p>}
-            {e.roles.map((r) => (
-              <div class="resume-role">
-                <p class="role-line">
-                  <strong>{r.title}</strong>
-                  {r.entity && <span class="muted"> · {r.entity}</span>}
-                  <span class="range tabular muted"> · {formatRange(r.start, r.end)}</span>
-                </p>
-                {r.bullets.some((b) => b.capability) ? (
-                  grouped(r.bullets).map((g) => (
-                    <div class="capability">
-                      <p class="capability-label">{g.label}</p>
-                      <ul>
-                        {g.items.map((b) => (
-                          <li>{b.text}</li>
-                        ))}
-                      </ul>
-                    </div>
-                  ))
-                ) : (
-                  <ul>
-                    {r.bullets.map((b) => (
-                      <li>{b.text}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            ))}
+            {e.resumeLine ? (
+              <>
+                {e.roles.map((r) => (
+                  <p class="role-line">
+                    <strong>{r.title}</strong>
+                    {r.entity && <span class="muted"> · {r.entity}</span>}
+                    <span class="range tabular muted"> · {formatRange(r.start, r.end)}</span>
+                  </p>
+                ))}
+                <p class="role-summary">{e.resumeLine}</p>
+              </>
+            ) : (
+              e.roles.map((r, i) => (
+                <div class:list={['resume-role', { continued: e.order === 1 && i === 1 }]}>
+                  {e.order === 1 && i === 1 && (
+                    <p class="print-only continued-label">{e.company}, continued</p>
+                  )}
+                  <p class="role-line">
+                    <strong>{r.title}</strong>
+                    {r.entity && <span class="muted"> · {r.entity}</span>}
+                    <span class="range tabular muted"> · {formatRange(r.start, r.end)}</span>
+                  </p>
+                  {r.bullets.some((b) => b.capability) ? (
+                    grouped(onResume(r.bullets)).map((g) => (
+                      <div class="capability">
+                        <p class="capability-label">{g.label}</p>
+                        <ul>
+                          {g.items.map((b) => (
+                            <li>
+                              <Emphasis text={b.resumeText ?? b.text} />
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    ))
+                  ) : (
+                    <ul>
+                      {onResume(r.bullets).map((b) => (
+                        <li>
+                          <Emphasis text={b.resumeText ?? b.text} />
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                </div>
+              ))
+            )}
           </div>
         ))}
       </section>
 
       <section class="resume-section" aria-labelledby="r-skills">
         <h2 id="r-skills">Technical skills</h2>
-        {skillGroups.map((g) => (
+        {skillLines.map((g) => (
           <p>
-            <strong>{g.category}:</strong> {g.names.join(', ')}.
+            <strong>{g.label}:</strong> {g.names.join(', ')}.
           </p>
         ))}
         <p>
-          <strong>Previous Technical Experience:</strong>
+          <strong>Previous technical experience:</strong>
           {historical.map((s) => s.name).join(', ')}.
         </p>
-      </section>
-
-      <section class="resume-section" aria-labelledby="r-cpd">
-        <h2 id="r-cpd">Continuing professional development</h2>
-        <p>{learning.map((s) => s.name).join(', ')} (in progress).</p>
+        <p>
+          <strong>Continuing professional development:</strong>
+          {learning.map((s) => s.name).join(', ')} (in progress).
+        </p>
       </section>
 
       <section class="resume-section" aria-labelledby="r-education">
@@ -139,7 +165,7 @@ const grouped = (bullets: Bullet[]) =>
         </ul>
       </section>
 
-      <p class="muted small">Last updated {updated}.</p>
+      <p class="muted small updated">Last updated {updated}.</p>
     </div>
   </article>
 </Base>
@@ -161,6 +187,9 @@ const grouped = (bullets: Bullet[]) =>
   .resume-section {
     margin-bottom: var(--space-8);
   }
+  .resume-section h2 {
+    color: var(--color-brand);
+  }
   .resume-company {
     margin-bottom: var(--space-6);
   }
@@ -171,7 +200,10 @@ const grouped = (bullets: Bullet[]) =>
     margin-bottom: var(--space-4);
   }
   .role-line {
-    margin-bottom: var(--space-2);
+    margin-bottom: var(--space-1);
+  }
+  .role-summary {
+    margin-top: var(--space-2);
   }
   .capability-label {
     font-weight: 600;

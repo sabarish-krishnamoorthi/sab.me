@@ -6,6 +6,7 @@ import {
   skillSchema,
   resumeSchema,
   caseStudySchema,
+  expertiseSchema,
 } from './lib/schemas';
 
 /**
@@ -38,4 +39,9 @@ const caseStudies = defineCollection({
   schema: caseStudySchema,
 });
 
-export const collections = { facts, experience, skills, resume, caseStudies };
+const expertise = defineCollection({
+  loader: file('src/content/expertise/expertise.yaml'),
+  schema: expertiseSchema,
+});
+
+export const collections = { facts, experience, skills, resume, caseStudies, expertise };

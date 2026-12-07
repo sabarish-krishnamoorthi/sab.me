@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Emphasis from '../components/Emphasis.astro';
 import SkillLists from '../components/SkillLists.astro';
 import { site } from '../lib/site';
 import { getExperience, formatRange } from '../lib/content';
@@ -16,7 +17,6 @@ const experience = await getExperience();
     <div class="container">
       <p class="eyebrow">Experience</p>
       <h1>Sixteen years of quality engineering, from medical devices to enterprise integration</h1>
-      <p class="lede">Every claim below is backed by a recorded, owner-approved fact.</p>
     </div>
   </section>
 
@@ -35,7 +35,9 @@ const experience = await getExperience();
             <p class="range tabular muted">{formatRange(r.start, r.end)}</p>
             <ul>
               {r.bullets.map((b) => (
-                <li>{b.text}</li>
+                <li>
+                  <Emphasis text={b.text} />
+                </li>
               ))}
             </ul>
           </article>

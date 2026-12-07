@@ -58,6 +58,12 @@ const Content = rendered?.Content;
           </div>
         </dl>
 
+        {study.data.outcome && (
+          <p class="outcome">
+            <strong>Outcome.</strong> {study.data.outcome}
+          </p>
+        )}
+
         <FlowDiagram {...study.data.diagram} />
 
         <div class="prose">
@@ -69,9 +75,6 @@ const Content = rendered?.Content;
               <li>{f.text}</li>
             ))}
           </ul>
-          <p class="muted small">
-            Each line is a recorded, owner-approved fact from this site's content records.
-          </p>
 
           <h2>Lessons</h2>
           <ul>
@@ -89,8 +92,8 @@ const Content = rendered?.Content;
         </div>
 
         <p class="muted small">
-          Last updated {formatDate(study.data.updatedAt)}. Details are generalized; no employer
-          systems, data or identifiers are shown.
+          Last updated {formatDate(study.data.updatedAt)}. Details generalized to protect
+          confidential information.
         </p>
         <p class="next">
           <a class="button button-secondary" href="/case-studies">
@@ -116,8 +119,7 @@ const Content = rendered?.Content;
         <h1>How the work was done, and what it changed</h1>
         <p class="lede">
           Each study follows the same order: problem, constraints, my contribution, approach and
-          trade-offs, evidence, lessons. Details are generalized and every claim is backed by a
-          recorded fact.
+          trade-offs, evidence, lessons. Details are generalized.
         </p>
         <ul class="cards">
           {studies.map((s) => (
@@ -139,6 +141,15 @@ const Content = rendered?.Content;
 )}
 
 <style>
+  .outcome {
+    max-width: var(--measure);
+    margin: var(--space-8) 0 0;
+    padding: var(--space-4) var(--space-6);
+    background: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-left: 4px solid var(--color-brand);
+    border-radius: var(--radius);
+  }
   .meta {
     display: grid;
     gap: var(--space-3) var(--space-8);

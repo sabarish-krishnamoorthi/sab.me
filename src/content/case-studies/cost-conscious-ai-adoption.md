@@ -1,6 +1,8 @@
 ---
 title: 'Cost-conscious AI adoption on a quality engineering team'
 summary: 'Quality engineers on my team were using up their AI usage budget within about ten days. I created reusable six-part prompt templates and a practice for matching model and reasoning effort to the task. The budget lasted longer afterward. That is an observation, not a benchmark.'
+teaser: 'Six-part prompt templates and task-based model selection for a quality engineering team, and what changed.'
+outcome: 'Quality engineers who had used up their AI usage budget within about ten days found it lasted longer once the templates and model-selection practice were in place.'
 order: 3
 approvalStatus: approved
 updatedAt: '2026-12-06'

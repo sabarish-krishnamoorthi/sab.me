@@ -20,3 +20,7 @@ Type: Manrope (headings, metrics), Inter (body). Fluid sizes via `clamp()`; disp
 Interaction: 44px minimum touch targets, visible 3px focus ring, no hover-only affordances, no animation (and a test that confirms none runs under `prefers-reduced-motion`).
 
 Homepage order: header → hero + résumé CTA → three footnoted metrics → employment timeline and education → featured regression summary → skills by currency → contact → footer.
+
+## Résumé print typography (D42)
+
+A4, 15 mm margins, Inter in its static (non-variable) form, 23 pt name, 12 pt section headings in brand navy with a hairline rule, 10.5 pt body, 1.32 line height. Single column, no icons, no colour beyond the headings. Page 2 carries a footer with name and page number; page 1 does not. Static Inter is required: the variable font makes Chromium write the PDF as thousands of text fragments.
