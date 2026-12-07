@@ -1,6 +1,6 @@
 # SAB.ME — Claude Code Project Instructions
 
-**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D37)
+**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D38)
 
 ## 0. Current state and precedence
 
@@ -8,7 +8,7 @@ Read this first. The brief below was written before implementation; owner decisi
 
 - **Precedence when sources disagree:** `docs/decisions.md` (latest decision wins) → `docs/roadmap.md` → this brief. Lines in this brief that a decision changed carry the decision number, for example (D5).
 - **Built and tested:** Astro static site with home, experience, résumé (HTML and two-page PDF), contact, three approved case studies, content model with approved facts, output guard, unit and end-to-end tests, CI on GitHub Actions. Repository: github.com/sabarish-krishnamoorthi/sab.me (public).
-- **Deployed:** a Cloudflare preview on a `workers.dev` address. The `sab.me` domain still serves the retired WordPress blog until the owner switches nameservers (`docs/deploy.md`).
+- **Deployed and live (D38):** `https://sab.me` serves this site from Cloudflare. The WordPress blog is retired from the domain. Open follow-ups (HTTPS redirect, `www` redirect, cancelling old hosting) are listed in `docs/deploy.md`.
 - **Working agreement (D29):** every change goes through a branch and a pull request; `main` moves only by merge after CI passes. Content is published only with `approvalStatus: approved` set after the owner's explicit yes; drafts are excluded from production builds by status.
 - **Accuracy rule learned the hard way:** do not infer how the owner's work was done. Ask, record the answer as a fact in `src/content/facts/facts.yaml`, then cite it.
 - **Sensitive names** (the current employer's internal product and feature names, and integration vendors) are never written in this repository. Historical client names are public by owner decision (D36). The private names live in `.private/`, and the banned-term list reaches CI through the `BANNED_TERMS` secret.

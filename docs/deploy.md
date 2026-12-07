@@ -19,13 +19,26 @@ Nothing in this document has been executed. Each step needs an explicit owner go
 
 Detach the custom domain and restore the `A` record to the GoDaddy IP, or switch nameservers back at GoDaddy. Keep GoDaddy hosting alive for 30 days after cutover, then cancel it and delete the WordPress install.
 
-## Status (2026-12-06)
+## Status: live (launched 2026-12-06)
 
-- Preview deployed to https://sab-me.sab-me.workers.dev (Cloudflare account created by the owner; Wrangler logged in locally).
-- Verified on the preview: security headers, immutable asset caching, PDF content type, legacy blog URLs return 404 with the retirement note, `/feed` and `/wp-sitemap*` redirect, trailing slashes dropped to match canonicals, 50 of 50 Playwright tests pass in Chromium and mobile Chrome.
-- `sab.me` itself is untouched and still serves WordPress from GoDaddy.
-- A new `workers.dev` subdomain takes about two minutes to get its TLS certificate; early requests fail at the handshake.
-- After the custom domain is attached, consider setting `"workers_dev": false` so the preview address stops serving a duplicate copy.
+- `https://sab.me` serves this site from the `sab-me` Worker as a Cloudflare custom domain, declared in `wrangler.jsonc`. Nameservers are Cloudflare's.
+- Verified on the live domain at launch: all routes 200, the two-page résumé PDF, security headers, legacy blog and WordPress paths return 404 with the retirement note, `/feed` redirects to the sitemap, 62 of 62 Playwright tests in Chromium and mobile Chrome.
+- `https://www.sab.me` also serves the site through a DNS record managed in the dashboard, not by `wrangler.jsonc`. Pages declare `https://sab.me` as canonical. Adding `www` to `routes` fails while that record exists.
+- The `workers.dev` address is disabled, which happens automatically once `routes` is set.
+- The old WordPress install on GoDaddy is untouched and unreachable from the domain. Its origin address was 50.63.176.67.
+
+### Follow-ups in the Cloudflare dashboard (owner)
+
+1. SSL/TLS, then Edge Certificates: turn on **Always Use HTTPS**. At launch, plain `http://sab.me` answered 200 without redirecting.
+2. Rules, then Redirect Rules: redirect `www.sab.me/*` to `https://sab.me/$1` with status 301, so there is one address.
+3. After 30 days without problems: cancel GoDaddy hosting and delete the WordPress install.
+4. Submit `https://sab.me/sitemap-index.xml` in Google Search Console.
+
+### What the launch taught
+
+- Cloudflare will not attach a custom domain while a DNS record it did not create exists for that hostname. Delete the imported record first; the hostname does not resolve until the deploy completes.
+- A deploy that lists several custom domains is applied partially when one fails.
+- Rollback: remove the `routes` entry and deploy, then recreate an `A` record for `sab.me` pointing at the old origin address.
 
 ## Repository secrets
 
