@@ -23,6 +23,7 @@
     "preview:drafts": "node scripts/serve-dist.mjs 4322 .draft-dist",
     "validate": "node scripts/check-dist.mjs",
     "export:wordpress": "node scripts/export-wordpress.mjs",
+    "resume:private": "node scripts/build-private-resume.mjs",
     "deploy:dry": "wrangler deploy --dry-run",
     "deploy": "npm run build && wrangler deploy"
   },

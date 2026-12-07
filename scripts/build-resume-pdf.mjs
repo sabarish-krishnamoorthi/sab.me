@@ -7,7 +7,8 @@ import { join } from 'node:path';
 import { chromium } from '@playwright/test';
 import { PDFDocument } from 'pdf-lib';
 
-const DIST = 'dist';
+// Usage: node scripts/build-resume-pdf.mjs [dir]
+const DIST = process.argv[2] ?? 'dist';
 const OUT = join(DIST, 'resume', 'sabarish-krishnamoorthi-resume.pdf');
 const MAX_PAGES = 2;
 const server = createDistServer(DIST);

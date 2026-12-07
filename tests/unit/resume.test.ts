@@ -32,11 +32,11 @@ describe('the single public résumé', () => {
     for (const figure of ['four-day', 'three-engineer', '90-minute']) {
       expect(resume.summary.includes(figure), `summary: ${figure}`).toBe(true);
     }
-    for (const figure of ['three engineers', 'four working days', '90-minute']) {
+    for (const figure of ['four-day', 'three-engineer', '90-minute', '200']) {
       expect(current.bullets[0]!.text.includes(figure), `first bullet: ${figure}`).toBe(true);
     }
     // Stated once in the experience section, not repeated across bullets.
-    expect(current.bullets.filter((b) => b.text.includes('four working days')).length).toBe(1);
+    expect(current.bullets.filter((b) => b.text.includes('four-day')).length).toBe(1);
   });
 
   it('groups the current role into at most three groups, every bullet grouped', () => {
@@ -49,16 +49,17 @@ describe('the single public résumé', () => {
     }
   });
 
-  it('keeps regression manually initiated before merge, not CI-triggered', () => {
+  it('keeps regression manually initiated before merge, and never claims a CI trigger', () => {
     const bullets = current.bullets.map(text).join(' ');
-    expect(bullets).toMatch(/manually initiated before each feature merge/);
-    expect(bullets).toMatch(/rather than triggered through CI/);
+    expect(bullets).toMatch(/manually initiated/);
+    expect(bullets).toMatch(/before each feature merge/);
+    expect(bullets).not.toMatch(/(triggered|runs|run) (automatically|by CI|in CI|on every merge)/i);
   });
 
   it('distinguishes cloud validation from cloud development', () => {
     const cloud = current.bullets.map(text).find((t) => t.includes('AWS Lambda'))!;
     expect(cloud).toMatch(/quality validation/);
-    expect(cloud).toMatch(/not their development/);
+    expect(cloud).not.toMatch(/\b(built|developed|implemented|deployed)\b/i);
     // On the résumé the cloud services sit under a category that says what the work was.
     expect(skills.find((s) => s.id === 'aws-lambda')!.category).toMatch(/Validation/);
     expect(skills.find((s) => s.id === 'amazon-s3')!.category).toMatch(/Validation/);

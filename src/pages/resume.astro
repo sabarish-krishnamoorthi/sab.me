@@ -14,6 +14,12 @@ const experience = await getExperience();
 const { current, historical, learning } = await getSkillsByStatus();
 const updated = formatDate(resume.updatedAt);
 
+/**
+ * Optional extra line for a privately tailored copy (for example location and availability).
+ * Set only by scripts/build-private-resume.mjs from an untracked file; unset in every public build.
+ */
+const privateLine = process.env['RESUME_PRIVATE_LINE']?.trim();
+
 /** Current skills grouped by category, in authored order. */
 const skillGroups = [...new Set(current.map((s) => s.category))].map((category) => ({
   category,
@@ -52,6 +58,7 @@ const grouped = (bullets: Bullet[]) =>
           {' · '}
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
+        {privateLine && <p class="contact private-line">{privateLine}</p>}
       </header>
 
       <section class="resume-section" aria-labelledby="r-summary">

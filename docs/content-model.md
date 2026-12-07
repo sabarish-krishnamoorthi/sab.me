@@ -19,6 +19,10 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34, D35). Its `capabilities` list names at most three achievement groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary leads with the measurable regression result, which is then detailed once, in the first bullet. Skills are grouped on the résumé by their `category`; learning items appear under "Continuing professional development". Unit tests enforce the held title, the absence of aspirational titles, the manual pre-merge regression wording, the validation-versus-development distinction, non-overstated authority, and no percentages.
 
+### Privately tailored copy
+
+`npm run resume:private` produces an application copy of the PDF in `.private/resume/`. It adds one line under the contact details, read from the untracked `.private/resume-private.txt`. The line is passed to a throwaway build through an environment variable, the intermediate build is deleted, and nothing about it is committed or deployed. Public builds never set the variable, and the private banned-term list rejects the line's wording if it ever reached public output.
+
 ## Drafts
 
 A case study with `approvalStatus: draft` is not built into production at all: no page, no index entry, no navigation link, no sitemap entry. `npm run build:drafts` writes a separate review build to `.draft-dist/` with drafts visible, bannered and marked noindex; `npm run preview:drafts` serves it on port 4322. The draft banner text is a banned term in the production output scan, so a draft cannot ship by accident. To publish, the owner approves and the status changes to `approved` in a pull request.
