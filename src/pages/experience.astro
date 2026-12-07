@@ -23,7 +23,10 @@ const experience = await getExperience();
   {experience.map((e) => (
     <section class="section" aria-labelledby={`company-${e.order}`}>
       <div class="container">
-        <h2 id={`company-${e.order}`}>{e.company}</h2>
+        <h2 id={`company-${e.order}`}>
+          {e.company}
+          <span class="location"> · {e.location}</span>
+        </h2>
         {e.note && <p class="muted">{e.note}</p>}
         {e.clientsNote && <p class="muted">{e.clientsNote}</p>}
         {e.roles.map((r) => (
@@ -55,6 +58,11 @@ const experience = await getExperience();
 </Base>
 
 <style>
+  .location {
+    font-weight: 400;
+    font-size: 0.6em;
+    color: var(--color-muted);
+  }
   .role {
     margin-bottom: var(--space-8);
   }

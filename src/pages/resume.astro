@@ -83,7 +83,10 @@ const onResume = (bullets: Bullet[]) => bullets.filter((b) => b.onResume);
         <h2 id="r-experience">Experience</h2>
         {experience.map((e) => (
           <div class="resume-company">
-            <h3>{e.company}</h3>
+            <h3>
+              {e.company}
+              <span class="location"> · {e.location}</span>
+            </h3>
             {e.note && <p class="muted small">{e.note}</p>}
             {e.clientsNote && <p class="muted small">{e.clientsNote}</p>}
             {e.resumeLine ? (
@@ -204,6 +207,10 @@ const onResume = (bullets: Bullet[]) => bullets.filter((b) => b.onResume);
   }
   .role-summary {
     margin-top: var(--space-2);
+  }
+  .location {
+    font-weight: 400;
+    color: var(--color-muted);
   }
   .capability-label {
     font-weight: 600;

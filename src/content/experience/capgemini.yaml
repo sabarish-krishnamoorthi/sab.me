@@ -1,5 +1,6 @@
 order: 3
 company: Capgemini
+location: India
 clientsNote: 'Clients: TransUnion Canada and Morgan Stanley.'
 resumeLine: 'Test strategy and credit-score algorithm verification; led a four-member testing team and built a Selenium automation proof of concept.'
 roles:

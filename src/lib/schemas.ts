@@ -52,6 +52,8 @@ export const roleSchema = z.object({
 export const experienceSchema = z.object({
   order: z.number().int(),
   company: z.string(),
+  /** Country or countries where the work was done, confirmed by the owner. */
+  location: z.string(),
   note: z.string().optional(),
   clientsNote: z.string().optional(),
   /** Short label for the homepage credibility row. Defaults to the company name. */

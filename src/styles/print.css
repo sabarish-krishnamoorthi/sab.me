@@ -150,6 +150,10 @@
   .print-only {
     display: block !important;
   }
+  .location {
+    font-weight: 400 !important;
+    color: #4b5465 !important;
+  }
   /* The first company's earlier role starts page 2, labelled, so page 2 never opens unattributed. */
   .resume-role.continued {
     break-before: page;

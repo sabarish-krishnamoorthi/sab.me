@@ -1,5 +1,6 @@
 order: 2
 company: Hexaware Technologies
+location: United States and India
 clientsNote: 'Client: Wolters Kluwer Health.'
 resumeLine: 'Built and maintained the Selenium test automation framework, with end-to-end automation in Selenium, JBehave, JUnit and Gradle, and regression testing for every release.'
 roles:
