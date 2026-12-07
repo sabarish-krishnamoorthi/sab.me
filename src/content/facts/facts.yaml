@@ -244,6 +244,34 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-034
+  text: In the current Staff role, applies data-driven testing, pairwise testing, mocking and test hooks as test design techniques, and integrates project testing with continuous integration.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-035
+  text: From 2018 to 2023, as Senior Quality Engineer, tested workforce management and provider credentialing software, primarily through manual functional, integration and regression testing, including test planning and defect investigation with developers.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-036
+  text: Built a UI automation proof of concept for an Angular application using Selenium, Java and Cucumber. Selenium with Java was chosen over Cypress to match the team's skills and hiring constraints. Another team later adopted and scaled the proof of concept.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-037
+  text: Traced stale-element and asynchronous test failures to missing stable element attributes in the application. Developers adopted the attributes after it was raised as a testability requirement.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.
