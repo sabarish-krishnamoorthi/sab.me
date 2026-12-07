@@ -5,16 +5,21 @@ import {
   getResume,
   getExperience,
   getSkillsByStatus,
-  requireFact,
   formatRange,
   formatDate,
 } from '../lib/content';
 
 const resume = await getResume();
 const experience = await getExperience();
-const highlights = await Promise.all(resume.highlightFactIds.map(requireFact));
 const { current, historical, learning } = await getSkillsByStatus();
 const updated = formatDate(resume.updatedAt);
+
+type Bullet = (typeof experience)[number]['roles'][number]['bullets'][number];
+/** Group a role's bullets by capability, in the résumé's capability order. */
+const grouped = (bullets: Bullet[]) =>
+  resume.capabilities
+    .map((c) => ({ label: c.label, items: bullets.filter((b) => b.capability === c.id) }))
+    .filter((g) => g.items.length > 0);
 ---
 
 <Base
@@ -48,15 +53,6 @@ const updated = formatDate(resume.updatedAt);
         <p>{resume.summary}</p>
       </section>
 
-      <section class="resume-section" aria-labelledby="r-highlights">
-        <h2 id="r-highlights">Career highlights</h2>
-        <ul>
-          {highlights.map((f) => (
-            <li>{f.text}</li>
-          ))}
-        </ul>
-      </section>
-
       <section class="resume-section" aria-labelledby="r-experience">
         <h2 id="r-experience">Experience</h2>
         {experience.map((e) => (
@@ -71,11 +67,24 @@ const updated = formatDate(resume.updatedAt);
                   {r.entity && <span class="muted"> · {r.entity}</span>}
                   <span class="range tabular muted"> · {formatRange(r.start, r.end)}</span>
                 </p>
-                <ul>
-                  {r.bullets.map((b) => (
-                    <li>{b.text}</li>
-                  ))}
-                </ul>
+                {r.bullets.some((b) => b.capability) ? (
+                  grouped(r.bullets).map((g) => (
+                    <div class="capability">
+                      <p class="capability-label">{g.label}</p>
+                      <ul>
+                        {g.items.map((b) => (
+                          <li>{b.text}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))
+                ) : (
+                  <ul>
+                    {r.bullets.map((b) => (
+                      <li>{b.text}</li>
+                    ))}
+                  </ul>
+                )}
               </div>
             ))}
           </div>
@@ -91,7 +100,8 @@ const updated = formatDate(resume.updatedAt);
           <strong>Earlier in career:</strong> {historical.map((s) => s.name).join(', ')}.
         </p>
         <p>
-          <strong>Learning, not delivered work:</strong> {learning.map((s) => s.name).join(', ')}.
+          <strong>Learning, not delivered work:</strong>
+          {learning.map((s) => s.name).join(', ')}.
         </p>
       </section>
 
@@ -142,6 +152,13 @@ const updated = formatDate(resume.updatedAt);
   }
   .role-line {
     margin-bottom: var(--space-2);
+  }
+  .capability-label {
+    font-weight: 600;
+    font-size: var(--text-small);
+    letter-spacing: 0.02em;
+    color: var(--color-brand);
+    margin: var(--space-3) 0 var(--space-1);
   }
   .small {
     font-size: var(--text-small);

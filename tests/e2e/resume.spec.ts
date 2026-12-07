@@ -25,3 +25,15 @@ test('résumé HTML contains no phone number and no banned terms', async ({ page
   expect(text).not.toMatch(PHONE_PATTERN);
   for (const term of loadBannedTerms().terms) expect(text, term).not.toContain(term);
 });
+
+test('résumé shows the held title, five capability groups and no aspirational titles', async ({
+  page,
+}) => {
+  await page.goto('/resume');
+  await expect(page.locator('.headline')).toHaveText('Staff Quality Engineer');
+  await expect(page.locator('.capability-label')).toHaveCount(5);
+  const text = await page.locator('main').innerText();
+  expect(text).not.toMatch(/\bPrincipal\b/);
+  expect(text).not.toMatch(/\bArchitect\b/);
+  await expect(page.getByRole('heading', { name: 'Career highlights' })).toHaveCount(0);
+});

@@ -4,16 +4,22 @@ updatedAt: '2026-12-06'
 pdfPath: /resume/sabarish-krishnamoorthi-resume.pdf
 headline: Staff Quality Engineer
 summary: >-
-  Staff Quality Engineer with 16+ years across enterprise software, healthcare information systems
-  and medical devices. Quality lead for an enterprise healthcare data integration initiative that
-  connects data across three products, working as a senior individual contributor on the core team
-  that builds proofs of concept and foundational solutions, and giving technical direction to four
-  engineering teams. Replaced an API regression cycle that took three engineers four working days
-  with a 90-minute automated run that covers more than the manual cycle did and is now run before
-  each feature is merged to main. Hands-on with API and workflow automation, regression strategy,
-  test-data lifecycle, and cost-conscious AI-assisted
-  engineering.
-highlightFactIds: [F-004, F-018, F-010, F-007, F-009]
+  Staff Quality Engineer with 16+ years in enterprise software, healthcare information systems and
+  medical devices. Senior individual contributor who validates multi-service data integrations end
+  to end, designs test automation that changes how teams verify their work, and sets the
+  engineering standards other teams build on. Combines hands-on API automation with cross-team
+  technical leadership and practical, cost-conscious use of AI in engineering work.
+capabilities:
+  - id: integration
+    label: Enterprise quality engineering and integration validation
+  - id: automation
+    label: Automation architecture and measurable transformation
+  - id: leadership
+    label: Cross-team technical leadership
+  - id: standards
+    label: Engineering standards, testability and maintainability
+  - id: ai
+    label: AI-assisted engineering productivity
 education:
   - degree: MS, Software Engineering
     institution: Birla Institute of Technology and Science, Pilani

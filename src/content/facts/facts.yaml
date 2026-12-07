@@ -181,6 +181,13 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-025
+  text: Asks for testability, meaning test hooks, mocks and observable intermediate state, while a solution is still a proof of concept. Designs deliberate negative tests for wrong-tenant and duplicate-identity cases, and checks that a repeated input leaves the same end state.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.

@@ -16,7 +16,7 @@ const skills = parse(readFileSync(join(root, 'skills/skills.yaml'), 'utf8')) as 
   evidenceFactId?: string;
 }[];
 const resume = parse(readFileSync(join(root, 'resume/staff-qe.yaml'), 'utf8')) as {
-  highlightFactIds: string[];
+  highlightFactIds?: string[];
 };
 
 const parsedFacts = facts.map((f) => careerFactSchema.parse(f));
@@ -65,8 +65,9 @@ describe('citations', () => {
       expect(publicIds.has(s.evidenceFactId ?? ''), `skill ${s.id}`).toBe(true);
   });
   it('résumé highlights cite approved public facts with no duplicates', () => {
-    for (const id of resume.highlightFactIds) expect(publicIds.has(id), id).toBe(true);
-    expect(new Set(resume.highlightFactIds).size).toBe(resume.highlightFactIds.length);
+    const ids = resume.highlightFactIds ?? [];
+    for (const id of ids) expect(publicIds.has(id), id).toBe(true);
+    expect(new Set(ids).size).toBe(ids.length);
   });
   it('skill ids are unique', () => {
     const ids = skills.map((s) => s.id);

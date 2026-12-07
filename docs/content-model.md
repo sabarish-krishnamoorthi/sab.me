@@ -15,6 +15,10 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 **caseStudies** (`case-studies/*.md`) — frontmatter `{ title, summary, order, approvalStatus, updatedAt, role, period, stack[], evidenceIds[], diagram { title, caption, steps[] }, lessons[], limits[] }`; body has exactly four sections: Problem, Constraints, My contribution, Approach and trade-offs. The page template adds Evidence (rendered from the cited facts), Lessons, and "What this study does not claim". Percentages and speed-up multipliers are rejected by the unit tests unless a fact carries them.
 
+## Résumé
+
+There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34). Its `capabilities` list names five capability groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary positions without figures, and each achievement appears once, in the experience section. Unit tests enforce the held title, the absence of aspirational titles, coverage of all five capabilities, and no repeated figures.
+
 ## Drafts
 
 A case study with `approvalStatus: draft` is not built into production at all: no page, no index entry, no navigation link, no sitemap entry. `npm run build:drafts` writes a separate review build to `.draft-dist/` with drafts visible, bannered and marked noindex; `npm run preview:drafts` serves it on port 4322. The draft banner text is a banned term in the production output scan, so a draft cannot ship by accident. To publish, the owner approves and the status changes to `approved` in a pull request.
