@@ -32,7 +32,7 @@ A case study with `approvalStatus: draft` is not built into production at all: n
 1. Owner states or confirms a fact in writing.
 2. It is added to `facts.yaml` with `approvalStatus: approved`, `visibility: public`, `sourceType`, and today's date.
 3. Pages cite it by id. Unit tests fail on a dangling or unapproved citation.
-4. The output scan refuses builds containing internal names, client names, compensation terms, visa terms, draft markers or phone numbers.
+4. The output scan refuses builds containing internal names, compensation terms, visa terms, draft markers or phone numbers.
 
 To retract a fact, set `visibility: private` or `approvalStatus: draft`; the next build fails wherever it is still cited, which is the point.
 

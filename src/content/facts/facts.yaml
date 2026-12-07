@@ -91,21 +91,21 @@
   updatedAt: '2026-12-06'
 
 - id: F-012
-  text: Hexaware Technologies, July 2015 to May 2018; Senior Software Engineer (India entity), then Scrum Developer (US entity) from May 2017; Selenium, JBehave, JUnit, Gradle and Jenkins automation for a healthcare information software client.
+  text: Hexaware Technologies, July 2015 to May 2018; Senior Software Engineer (India entity), then Scrum Developer (US entity) from May 2017; Selenium, JBehave, JUnit, Gradle and Jenkins automation for the client Wolters Kluwer Health.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
 
 - id: F-013
-  text: Capgemini, January 2014 to June 2015, Associate Consultant; test strategy, credit-score algorithm verification, led a four-member testing team, Selenium proof of concept, audit artifacts, for a credit bureau and a global investment bank.
+  text: Capgemini, January 2014 to June 2015, Associate Consultant; test strategy, credit-score algorithm verification, led a four-member testing team, Selenium proof of concept, audit artifacts, for the clients TransUnion Canada and Morgan Stanley.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
 
 - id: F-014
-  text: iGATE Global Solutions, June 2010 to December 2013, Software Engineer then Senior Engineer V&V; verification and validation of medical devices, ECG systems, robotic devices and healthcare information systems.
+  text: iGATE Global Solutions, June 2010 to December 2013, Software Engineer then Senior Engineer V&V; verification and validation of medical devices, ECG systems, robotic devices and healthcare information systems, for the clients GE Healthcare, Perfint Healthcare and Cardiac Science.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
