@@ -175,7 +175,9 @@ pre {
   margin: 0 0 var(--space-4);
   padding: var(--space-4);
   max-width: var(--measure);
-  background: var(--color-surface);
+  /* Override the markdown highlighter's inline dark theme; the site is light only. */
+  background: var(--color-surface) !important;
+  color: var(--color-ink) !important;
   border: 1px solid var(--color-border);
   border-left: 3px solid var(--color-brand);
   border-radius: var(--radius);
@@ -185,6 +187,9 @@ pre {
   /* Wrap long lines so code never causes horizontal scrolling on small screens. */
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+pre span {
+  color: inherit !important;
 }
 code {
   font-family: var(--font-mono);
