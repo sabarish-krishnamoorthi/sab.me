@@ -10,6 +10,47 @@ test('homepage shows four impact metrics in the agreed order', async ({ page }) 
   await expect(values.nth(3)).toHaveText('Quarterly → monthly');
 });
 
+test('name, then title, then headline, with the name set apart from the title (D51)', async ({
+  page,
+}) => {
+  await page.goto('/');
+  const name = page.locator('.hero .identity .name');
+  const role = page.locator('.hero .identity .role');
+  const h1 = page.locator('.hero h1');
+  await expect(name).toHaveText('Sabarish Krishnamoorthi');
+  await expect(role).toHaveText('Staff Quality Engineer');
+  await expect(name).toBeInViewport();
+  const [n, r, h] = await Promise.all([name, role, h1].map((l) => l.boundingBox()));
+  expect(n!.y).toBeLessThan(r!.y);
+  expect(r!.y).toBeLessThan(h!.y);
+  const style = (sel: string) =>
+    page.locator(sel).evaluate((el) => {
+      const c = getComputedStyle(el);
+      return { size: parseFloat(c.fontSize), weight: Number(c.fontWeight), color: c.color };
+    });
+  const [ns, rs] = await Promise.all([
+    style('.hero .identity .name'),
+    style('.hero .identity .role'),
+  ]);
+  expect(ns.size).toBeGreaterThanOrEqual(rs.size * 1.3);
+  expect(ns.weight).toBeGreaterThan(rs.weight);
+  expect(ns.color).not.toBe(rs.color);
+});
+
+test('metric numbers sit level across the four-card row (D51)', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto('/');
+  const bottoms = await page
+    .locator('.metric .value')
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().bottom)));
+  expect(bottoms).toHaveLength(4);
+  expect(Math.max(...bottoms) - Math.min(...bottoms)).toBeLessThanOrEqual(1);
+  const labelTops = await page
+    .locator('.metric .label')
+    .evaluateAll((els) => els.map((e) => Math.round(e.getBoundingClientRect().top)));
+  expect(Math.max(...labelTops) - Math.min(...labelTops)).toBeLessThanOrEqual(1);
+});
+
 test('homepage offers the résumé first and the case studies second', async ({ page }) => {
   await page.goto('/');
   const buttons = page.locator('.hero .cta .button');

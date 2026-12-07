@@ -37,8 +37,9 @@ const credibility = [
   <section class="section hero">
     <div class="container hero-grid">
       <div class="hero-text">
-        <p class="eyebrow identity">
-          {site.name} · {site.title}
+        <p class="identity">
+          <span class="name">{site.name}</span>
+          <span class="role">{site.title}</span>
         </p>
         <h1>I make regression fast, reliable and routine, and help other teams do the same.</h1>
         <p class="lede">
@@ -176,6 +177,26 @@ const credibility = [
     grid-template-columns: 1fr;
     align-items: start;
   }
+  /* Name first, title second, claim third (D51): the name is in the heading
+     font and the main text colour, so it is read before the headline. */
+  .identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    margin-bottom: var(--space-6);
+  }
+  .name {
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+    font-weight: 700;
+    line-height: var(--leading-tight);
+    color: var(--color-ink);
+  }
+  .role {
+    font-size: var(--text-body);
+    font-weight: 500;
+    color: var(--color-muted);
+  }
   .hero h1 {
     max-width: 26ch;
     font-size: clamp(2rem, 1.3rem + 2.4vw, 3rem);
@@ -226,8 +247,7 @@ const credibility = [
     .identity {
       min-height: 4.5rem;
       padding-right: 5.5rem;
-      display: flex;
-      align-items: center;
+      justify-content: center;
     }
   }
   @media (min-width: 48rem) {

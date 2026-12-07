@@ -14,22 +14,25 @@ const years = yearsOfExperience();
     <h2 id="evidence-heading" class="visually-hidden">
       Evidence
     </h2>
-    <dl class="strip">
+    <ul class="strip" role="list">
       {metrics.map((m) => (
-        <div class="metric">
-          <dt class="label">{m.label}</dt>
-          <dd>
-            <span class="value tabular">{m.id === 'F-001' ? years : m.value}</span>
-            <span class="explain">{m.explanation}</span>
-          </dd>
-        </div>
+        <li class="metric">
+          <p class="value tabular">{m.id === 'F-001' ? years : m.value}</p>
+          <p class="label">{m.label}</p>
+          <p class="explain">{m.explanation}</p>
+        </li>
       ))}
-    </dl>
+    </ul>
   </div>
 </section>
 
 <style>
+  /* Number first, then what it measures, then the footnote (D51). In the
+     four-across layout a subgrid lines up each row across the cards, so the
+     numbers' last lines and the labels sit level whatever the text length. */
   .strip {
+    list-style: none;
+    padding: 0;
     display: grid;
     gap: var(--space-4);
     grid-template-columns: 1fr;
@@ -47,22 +50,30 @@ const years = yearsOfExperience();
     }
   }
   .metric {
+    display: grid;
+    align-content: start;
+    gap: var(--space-2);
+    margin: 0;
     background: var(--color-surface);
     border: 1px solid var(--color-border);
     border-radius: var(--radius-lg);
     padding: var(--space-6);
   }
-  dd {
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: var(--space-2);
+  @supports (grid-template-rows: subgrid) {
+    .metric {
+      grid-row: span 3;
+      grid-template-rows: subgrid;
+      row-gap: var(--space-2);
+    }
+    /* A two-line number sets the row height; the others sit on its last line,
+       so every label is directly under its number. */
+    .value {
+      align-self: end;
+    }
   }
-  .label {
-    font-size: var(--text-small);
-    font-weight: 600;
-    color: var(--color-muted);
-    order: 2;
+  .metric p {
+    margin: 0;
+    max-width: none;
   }
   .value {
     font-family: var(--font-display);
@@ -70,6 +81,11 @@ const years = yearsOfExperience();
     text-wrap: balance;
     font-weight: 700;
     line-height: 1.1;
+    color: var(--color-ink);
+  }
+  .label {
+    font-size: var(--text-small);
+    font-weight: 600;
     color: var(--color-ink);
   }
   .explain {
