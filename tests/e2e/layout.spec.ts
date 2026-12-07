@@ -91,7 +91,10 @@ for (const reducedMotion of ['no-preference', 'reduce'] as const) {
       .getByRole('link', { name: /experience/i })
       .click();
     await expect(page).toHaveURL(/\/experience$/);
-    const transitioned = await page.evaluate(() => (window as unknown as { __vt?: boolean }).__vt);
-    expect(transitioned).toBe(reducedMotion === 'no-preference');
+    // The URL changes when the navigation commits; `pagereveal` fires later, at first render.
+    // Over a real network that gap is visible, so wait for the event rather than reading early.
+    await expect
+      .poll(() => page.evaluate(() => (window as unknown as { __vt?: boolean }).__vt))
+      .toBe(reducedMotion === 'no-preference');
   });
 }
