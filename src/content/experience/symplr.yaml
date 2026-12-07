@@ -30,6 +30,9 @@ roles:
       - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
         factIds: [F-025]
         capability: integration
+      - text: "Simplified the integration test environment by deploying only the downstream products' database layer instead of their full front-end and back-end stacks, since the initiative's new ontology-format APIs read from the database directly; the setup is used by four teams."
+        factIds: [F-038]
+        capability: integration
       - text: 'Quality engineering for passwordless and mobile authentication services.'
         factIds: [F-011]
         capability: integration
@@ -45,8 +48,8 @@ roles:
       - text: 'Develop proofs of concept and foundational engineering solutions within a core technical team, providing quality engineering direction to four engineering teams.'
         factIds: [F-007]
         capability: leadership
-      - text: 'Contribute to shared testing and coding standards, incorporating test hooks, mocking and intermediate-state observability during proof-of-concept development; mentor junior quality engineers in automation maintainability, test design and effective AI utilization.'
-        factIds: [F-007, F-025, F-026]
+      - text: 'Participate in architecture design for the integration initiative, raising testability requirements (test hooks, mocking, intermediate-state observability) before implementation; contribute to shared testing and coding standards; mentor junior quality engineers in automation maintainability, test design and effective AI utilization.'
+        factIds: [F-039, F-007, F-025, F-026]
         capability: leadership
       - text: 'Introduced reusable six-part prompt templates and task-based AI model and reasoning-effort selection to improve prompting consistency and reduce unnecessary token consumption.'
         factIds: [F-023, F-009]

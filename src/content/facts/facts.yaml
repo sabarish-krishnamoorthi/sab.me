@@ -272,6 +272,20 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-038
+  text: "After July 2023, simplified the integration test environment: because the initiative's new ontology-format APIs read from the database directly, proposed deploying only the downstream products' database layer instead of their full front-end and back-end stacks. Four teams use the setup."
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-039
+  text: Participates in architecture design for the integration initiative, raising testability requirements before implementation.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.
