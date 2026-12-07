@@ -2,7 +2,7 @@ import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { parse } from 'yaml';
-import { resumeSchema, experienceSchema } from '../../src/lib/schemas';
+import { resumeSchema, experienceSchema, skillSchema } from '../../src/lib/schemas';
 
 const root = join(__dirname, '../../src/content');
 const files = readdirSync(join(root, 'resume')).filter((f) => f.endsWith('.yaml'));
@@ -11,6 +11,10 @@ const symplr = experienceSchema.parse(
   parse(readFileSync(join(root, 'experience/symplr.yaml'), 'utf8')),
 );
 const current = symplr.roles.find((r) => r.end === null)!;
+const skills = (parse(readFileSync(join(root, 'skills/skills.yaml'), 'utf8')) as unknown[]).map(
+  (s) => skillSchema.parse(s),
+);
+const text = (b: { text: string }) => b.text;
 
 describe('the single public résumé', () => {
   it('is the only résumé record', () => {
@@ -19,47 +23,69 @@ describe('the single public résumé', () => {
 
   it('carries the held title and names no aspirational title', () => {
     expect(resume.headline).toBe('Staff Quality Engineer');
-    const text = JSON.stringify(resume);
-    expect(text).not.toMatch(/\bPrincipal\b/);
-    expect(text).not.toMatch(/\bArchitect\b/);
+    const all = JSON.stringify(resume) + current.bullets.map(text).join(' ');
+    expect(all).not.toMatch(/\bPrincipal\b/);
+    expect(all).not.toMatch(/\bArchitect\b/);
   });
 
-  it('balances five capabilities, each backed by at least one bullet in the current role', () => {
-    expect(resume.capabilities.map((c) => c.id)).toEqual([
-      'integration',
-      'automation',
-      'leadership',
-      'standards',
-      'ai',
-    ]);
+  it('opens with the measurable regression result, in the summary and the first bullet', () => {
+    for (const figure of ['three engineers', 'four working days', '90-minute']) {
+      expect(resume.summary.includes(figure), `summary: ${figure}`).toBe(true);
+      expect(current.bullets[0]!.text.includes(figure), `first bullet: ${figure}`).toBe(true);
+    }
+    // Stated once in the experience section, not repeated across bullets.
+    expect(current.bullets.filter((b) => b.text.includes('four working days')).length).toBe(1);
+  });
+
+  it('groups the current role into at most three groups, every bullet grouped', () => {
+    expect(resume.capabilities.length).toBeLessThanOrEqual(3);
+    expect(current.bullets.every((b) => b.capability)).toBe(true);
     for (const c of resume.capabilities) {
       const n = current.bullets.filter((b) => b.capability === c.id).length;
-      expect(n, c.id).toBeGreaterThanOrEqual(1);
-      expect(n, `${c.id} dominates`).toBeLessThanOrEqual(3);
-    }
-    expect(current.bullets.every((b) => b.capability)).toBe(true);
-  });
-
-  it('does not repeat achievements: the summary carries no figures that the experience states', () => {
-    expect(resume.highlightFactIds).toEqual([]);
-    for (const figure of [
-      'four working days',
-      '90-minute',
-      '90 minutes',
-      '200',
-      'three engineers',
-      'ten days',
-    ]) {
-      expect(resume.summary.includes(figure), figure).toBe(false);
+      expect(n, c.id).toBeGreaterThanOrEqual(2);
+      expect(n, c.id).toBeLessThanOrEqual(4);
     }
   });
 
-  it('no two bullets in the current role say the same thing', () => {
-    const openings = current.bullets.map((b) =>
-      b.text.split(' ').slice(0, 5).join(' ').toLowerCase(),
+  it('keeps regression manually initiated before merge, not CI-triggered', () => {
+    const bullets = current.bullets.map(text).join(' ');
+    expect(bullets).toMatch(/manually initiated before each feature merge/);
+    expect(bullets).toMatch(/rather than triggered through CI/);
+  });
+
+  it('distinguishes cloud validation from cloud development', () => {
+    const cloud = current.bullets.map(text).find((t) => t.includes('AWS Lambda'))!;
+    expect(cloud).toMatch(/quality validation/);
+    expect(cloud).toMatch(/not their development/);
+    expect(skills.find((s) => s.id === 'aws-validation')!.name).toMatch(/validation/);
+  });
+
+  it('does not overstate authority: no management claim, standards are contributed to', () => {
+    const all = resume.summary + ' ' + current.bullets.map(text).join(' ');
+    expect(all).not.toMatch(/\b(manage[sd]?|managing|led|lead) (four|the four|4)\b/i);
+    expect(all).not.toMatch(
+      /\b(define|defined|set|sets|own|owns) the (testing|coding|engineering) standards\b/i,
     );
-    expect(new Set(openings).size).toBe(openings.length);
-    // The headline regression figure appears exactly once.
-    expect(current.bullets.filter((b) => b.text.includes('four working days')).length).toBe(1);
+    expect(all).toMatch(/without people-management responsibility/);
+  });
+
+  it('AI accomplishment carries no numeric savings', () => {
+    const ai = current.bullets.map(text).find((t) => t.includes('Claude'))!;
+    expect(ai).not.toMatch(/\d/);
+  });
+
+  it('contains no percentages, multipliers or conversational filler', () => {
+    const all = resume.summary + ' ' + symplr.roles.flatMap((r) => r.bullets.map(text)).join(' ');
+    expect(all).not.toMatch(/\d+(\.\d+)?\s?%/);
+    expect(all).not.toMatch(/\b\d+(\.\d+)?x\b/i);
+    expect(all).not.toMatch(
+      /\b(afterward it lasted|had been exhausting|Ask for|Build testability in early)\b/,
+    );
+  });
+
+  it('skills are categorized: every current skill has a category, with 3 to 6 categories', () => {
+    const cats = new Set(skills.filter((s) => s.status === 'current').map((s) => s.category));
+    expect(cats.size).toBeGreaterThanOrEqual(3);
+    expect(cats.size).toBeLessThanOrEqual(6);
   });
 });

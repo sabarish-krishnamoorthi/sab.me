@@ -17,7 +17,7 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 ## Résumé
 
-There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34). Its `capabilities` list names five capability groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary positions without figures, and each achievement appears once, in the experience section. Unit tests enforce the held title, the absence of aspirational titles, coverage of all five capabilities, and no repeated figures.
+There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34, D35). Its `capabilities` list names at most three achievement groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary leads with the measurable regression result, which is then detailed once, in the first bullet. Skills are grouped on the résumé by their `category`; learning items appear under "Continuing professional development". Unit tests enforce the held title, the absence of aspirational titles, the manual pre-merge regression wording, the validation-versus-development distinction, non-overstated authority, and no percentages.
 
 ## Drafts
 

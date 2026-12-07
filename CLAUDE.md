@@ -1,6 +1,6 @@
 # SAB.ME — Claude Code Project Instructions
 
-**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D34)
+**Owner:** Sabarish Krishnamoorthi · **Domain:** https://sab.me · **Version:** 1.1 · **Date:** 2026-12-06 (synced with `docs/decisions.md` through D35)
 
 ## 0. Current state and precedence
 
@@ -140,7 +140,7 @@ Definition of done per phase: approved content, correct links, responsive access
 
 ## 10. Delivery plan and operating instructions
 
-- **P0 — Launch foundation (D28):** design tokens, homepage, approved experience, HTML/PDF résumé, contact, SEO, privacy baseline, CI and accessibility (built); three case studies (built, approved); one résumé positioned for Staff, Principal and Architect-level roles, with no variants and no aspirational titles (built, D34); Lighthouse CI with performance budgets (planned). Publish only approved content. Start applications independently of website delivery.
+- **P0 — Launch foundation (D28):** design tokens, homepage, approved experience, HTML/PDF résumé, contact, SEO, privacy baseline, CI and accessibility (built); three case studies (built, approved); one résumé positioned for Staff, Principal and Architect-level roles, with no variants and no aspirational titles (built, D34, D35); Lighthouse CI with performance budgets (planned). Publish only approved content. Start applications independently of website delivery.
 - **P1 — Credibility (D28):** lightweight recruiter contact form; technical insights (AI-assisted drafting allowed, owner approval required, no placeholders); recommendations only with each author's permission; improve design using recruiter feedback and real metrics.
 - **P2 — Differentiation:** role alignment, optional career assistant, approved knowledge base, synthetic workflow demo, AI evals and engineering standards page. Launch one AI feature at a time; degrade gracefully; do not hold P0/P1 hostage to AI.
 - **P3 — Private tools:** admin, content management, job tracker, aggregate analytics, résumé variants and AI settings only where valuable; add database/auth and recovery controls after scope approval.

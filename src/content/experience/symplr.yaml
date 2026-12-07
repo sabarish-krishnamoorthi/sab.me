@@ -6,33 +6,33 @@ roles:
     start: 2023-07
     end: null
     bullets:
-      - text: 'Quality lead for an enterprise healthcare data integration initiative that connects data across three products. Design the end-to-end validation, from ingestion and metadata generation through transformation, authenticated gateway calls, tenant lookup and identity matching, to downstream create and update behavior, including the failure modes at each boundary.'
-        factIds: [F-010]
-        capability: integration
-      - text: 'Validated the behavior of pipeline stages running on AWS Lambda and S3: metadata generation, file landing and downstream triggers, including failure and retry paths.'
-        factIds: [F-020]
-        capability: integration
-      - text: 'Replaced a manual API regression cycle of four working days for three engineers with a 90-minute automated run of about 200 self-contained workflows in ReadyAPI and Groovy. Each workflow creates its own data, validates the result, and cleans up its test data and audit records.'
+      - text: 'Replaced a manual API regression cycle requiring three engineers for four working days with a 90-minute automated run of about 200 self-contained workflows built in ReadyAPI and Groovy; each workflow provisions its own data, validates results, and removes its test data and audit records.'
         factIds: [F-004, F-005, F-008]
         capability: automation
-      - text: 'Widened regression coverage beyond the manual cycle, adding critical and edge-case scenarios that were not practical to test by hand.'
+      - text: 'Extended regression coverage beyond the manual cycle to critical and edge-case scenarios not previously exercised in regression.'
         factIds: [F-018]
         capability: automation
-      - text: 'Made full regression part of feature verification. It runs before each feature is merged to main, not only before a release, and is started manually by design.'
+      - text: 'Established full regression as a pre-merge verification step, manually initiated before each feature merge rather than triggered through CI; a deliberate decision given the 90-minute duration and private-network data dependencies.'
         factIds: [F-006, F-019]
         capability: automation
-      - text: 'Senior individual contributor on the core team that builds proofs of concept and foundational solutions, then gives technical direction to four engineering teams.'
+      - text: 'Quality lead for an enterprise healthcare data integration initiative connecting three products; designed end-to-end validation spanning ingestion, metadata generation, transformation, authenticated gateway calls, tenant and identity resolution, and downstream create/update synchronization, including failure modes at each boundary.'
+        factIds: [F-010]
+        capability: integration
+      - text: 'Performed quality validation of pipeline stages running on AWS Lambda and S3 (metadata generation, file landing, downstream triggers), including failure and retry paths; validation of the cloud services, not their development.'
+        factIds: [F-020]
+        capability: integration
+      - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
+        factIds: [F-025]
+        capability: integration
+      - text: 'Senior individual contributor on the core team that delivers proofs of concept and foundational solutions; provide technical direction to four engineering teams building on that work, without people-management responsibility.'
         factIds: [F-007]
         capability: leadership
-      - text: 'Define the testing standards and coding standards those teams follow, and mentor junior quality engineers.'
-        factIds: [F-007]
-        capability: standards
-      - text: 'Build testability in early. Ask for test hooks, mocks and observable intermediate state while a solution is still a proof of concept, and design deliberate negative tests for wrong-tenant and duplicate-identity cases.'
-        factIds: [F-025]
-        capability: standards
-      - text: "Created six-part prompt templates and a model- and effort-selection practice for the team's use of Claude. Quality engineers had been exhausting their AI usage budget within about ten days, and afterward it lasted longer."
-        factIds: [F-023, F-024, F-009]
-        capability: ai
+      - text: 'Contribute to the testing and coding standards those teams adopt; drive testability requirements (test hooks, mocks, observable intermediate state) at the proof-of-concept stage; mentor junior quality engineers.'
+        factIds: [F-007, F-025]
+        capability: leadership
+      - text: "Standardized the team's use of Claude through reusable six-part prompt templates and task-based selection of model and reasoning effort, reducing avoidable token consumption."
+        factIds: [F-023, F-009]
+        capability: leadership
   - title: Senior Quality Engineer
     start: 2018-05
     end: 2023-07
@@ -41,7 +41,7 @@ roles:
         factIds: [F-011]
       - text: Developed and enhanced the shared test infrastructure and continuous-integration framework used across teams.
         factIds: [F-003]
-      - text: Wrote test plans and testing methodology; drove design for testability; built reusable test code other engineers learn from.
+      - text: Authored test plans and testing methodology; drove design for testability; built reusable test code used as a reference by other engineers.
         factIds: [F-003]
       - text: Investigated defects with developers and contributed functional and technical expertise to fixes.
         factIds: [F-003]
