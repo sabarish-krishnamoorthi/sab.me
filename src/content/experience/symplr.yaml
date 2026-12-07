@@ -30,6 +30,9 @@ roles:
       - text: 'Designed negative tests for wrong-tenant and duplicate-identity cases, and verified that repeated inputs produce the same end state.'
         factIds: [F-025]
         capability: integration
+      - text: 'Quality engineering for passwordless and mobile authentication services.'
+        factIds: [F-011]
+        capability: integration
       - text: 'Extended the framework to two additional products, building the base framework, authentication flow and initial workflows for each, and trained those teams to continue independently.'
         factIds: [F-029]
         capability: leadership
@@ -52,8 +55,6 @@ roles:
     start: 2018-05
     end: 2023-07
     bullets:
-      - text: Quality engineering for passwordless and mobile authentication services.
-        factIds: [F-011]
       - text: Developed and enhanced the shared test infrastructure and continuous-integration framework used across teams.
         factIds: [F-003]
       - text: Authored test plans and testing methodology; drove design for testability; built reusable test code used as a reference by other engineers.
