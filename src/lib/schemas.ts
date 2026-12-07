@@ -28,6 +28,9 @@ export const careerFactSchema = z.object({
     .optional(),
 });
 
+/** The five capabilities the résumé balances. Used to group bullets of the current role. */
+export const capability = z.enum(['integration', 'automation', 'leadership', 'standards', 'ai']);
+
 export const roleSchema = z.object({
   title: z.string(),
   entity: z.string().optional(),
@@ -37,6 +40,7 @@ export const roleSchema = z.object({
     z.object({
       text: z.string(),
       factIds: z.array(z.string()).default([]),
+      capability: capability.optional(),
     }),
   ),
 });
@@ -67,7 +71,10 @@ export const resumeSchema = z.object({
   pdfPath: z.string().startsWith('/'),
   headline: z.string(),
   summary: z.string(),
-  highlightFactIds: z.array(z.string()).min(1),
+  /** Optional. Empty by default: achievements live once, in the experience section. */
+  highlightFactIds: z.array(z.string()).default([]),
+  /** Capability labels, in display order, for grouping the current role's bullets. */
+  capabilities: z.array(z.object({ id: capability, label: z.string() })).default([]),
   education: z.array(z.object({ degree: z.string(), institution: z.string(), date: z.string() })),
 });
 
