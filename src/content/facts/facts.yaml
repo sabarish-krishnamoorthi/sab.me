@@ -195,6 +195,55 @@
   visibility: public
   updatedAt: '2026-12-06'
 
+- id: F-027
+  text: Was the only quality engineer on a five-person product team. The manual regression cycle of about twelve engineer-days was shared between the developers and the quality engineer.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-028
+  text: Release cadence moved from quarterly to monthly after the regression suite was automated, and the team is able to release every two-week sprint. Other factors may have contributed.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-029
+  text: Extended the automation framework to two additional products, building the base framework, the authentication flow and the initial workflows for each, and trained those teams to continue independently.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-030
+  text: The automation approach was subsequently adopted by eight to ten further teams across the organization.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-031
+  text: Trained developers to author and review automated workflows. Time previously spent on manual regression returned to feature development.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-032
+  text: The automated suite detected a missing audit-log generation defect and regressions introduced during a major refactoring, before merge.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-033
+  text: Diagnosed and fixed a test-data cleanup defect that left residual data and caused search timeouts, and introduced periodic restoration of the test database to a clean baseline.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
 # Example of a record the build must never surface. Used by tests to prove the filter works.
 - id: F-999
   text: PRIVATE-TEST-SENTINEL This record is private and must never appear in any built page.

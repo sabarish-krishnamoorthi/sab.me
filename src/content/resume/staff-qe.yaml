@@ -17,7 +17,7 @@ capabilities:
   - id: integration
     label: Integration and cloud validation
   - id: leadership
-    label: Technical leadership and engineering practice
+    label: Technical leadership and organizational adoption
 education:
   - degree: MS, Software Engineering
     institution: Birla Institute of Technology and Science, Pilani

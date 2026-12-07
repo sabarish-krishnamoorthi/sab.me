@@ -32,11 +32,19 @@ describe('the single public résumé', () => {
     for (const figure of ['four-day', 'three-engineer', '90-minute']) {
       expect(resume.summary.includes(figure), `summary: ${figure}`).toBe(true);
     }
-    for (const figure of ['four-day', 'three-engineer', '90-minute', '200']) {
+    for (const figure of ['sole quality engineer', 'twelve engineer-days', '90-minute', '200']) {
       expect(current.bullets[0]!.text.includes(figure), `first bullet: ${figure}`).toBe(true);
     }
     // Stated once in the experience section, not repeated across bullets.
-    expect(current.bullets.filter((b) => b.text.includes('four-day')).length).toBe(1);
+    expect(current.bullets.filter((b) => b.text.includes('90-minute')).length).toBe(1);
+  });
+
+  it('shows influence beyond the team: adoption by other products and teams is stated', () => {
+    const all = current.bullets.map(text).join(' ');
+    expect(all).toMatch(/two additional products/);
+    expect(all).toMatch(/eight to ten further teams/);
+    // Cadence is stated as what happened after automation, not as a claimed cause.
+    expect(all).toMatch(/moved from quarterly to monthly after automation/);
   });
 
   it('groups the current role into at most three groups, every bullet grouped', () => {
@@ -45,7 +53,7 @@ describe('the single public résumé', () => {
     for (const c of resume.capabilities) {
       const n = current.bullets.filter((b) => b.capability === c.id).length;
       expect(n, c.id).toBeGreaterThanOrEqual(2);
-      expect(n, c.id).toBeLessThanOrEqual(4);
+      expect(n, c.id).toBeLessThanOrEqual(6);
     }
   });
 
