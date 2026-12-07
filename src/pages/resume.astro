@@ -14,6 +14,18 @@ const experience = await getExperience();
 const { current, historical, learning } = await getSkillsByStatus();
 const updated = formatDate(resume.updatedAt);
 
+/**
+ * Optional extra line for a privately tailored copy (for example location and availability).
+ * Set only by scripts/build-private-resume.mjs from an untracked file; unset in every public build.
+ */
+const privateLine = process.env['RESUME_PRIVATE_LINE']?.trim();
+
+/** Current skills grouped by category, in authored order. */
+const skillGroups = [...new Set(current.map((s) => s.category))].map((category) => ({
+  category,
+  names: current.filter((s) => s.category === category).map((s) => s.name),
+}));
+
 type Bullet = (typeof experience)[number]['roles'][number]['bullets'][number];
 /** Group a role's bullets by capability, in the résumé's capability order. */
 const grouped = (bullets: Bullet[]) =>
@@ -46,11 +58,18 @@ const grouped = (bullets: Bullet[]) =>
           {' · '}
           <a href={`mailto:${site.email}`}>{site.email}</a>
         </p>
+        {privateLine && <p class="contact private-line">{privateLine}</p>}
       </header>
 
       <section class="resume-section" aria-labelledby="r-summary">
         <h2 id="r-summary">Summary</h2>
-        <p>{resume.summary}</p>
+        {resume.summary
+          .split(/\n\s*\n/)
+          .map((para) => para.trim())
+          .filter(Boolean)
+          .map((para) => (
+            <p>{para}</p>
+          ))}
       </section>
 
       <section class="resume-section" aria-labelledby="r-experience">
@@ -92,17 +111,21 @@ const grouped = (bullets: Bullet[]) =>
       </section>
 
       <section class="resume-section" aria-labelledby="r-skills">
-        <h2 id="r-skills">Skills</h2>
+        <h2 id="r-skills">Technical skills</h2>
+        {skillGroups.map((g) => (
+          <p>
+            <strong>{g.category}:</strong> {g.names.join(', ')}.
+          </p>
+        ))}
         <p>
-          <strong>Current, hands-on:</strong> {current.map((s) => s.name).join('; ')}.
+          <strong>Previous Technical Experience:</strong>
+          {historical.map((s) => s.name).join(', ')}.
         </p>
-        <p>
-          <strong>Earlier in career:</strong> {historical.map((s) => s.name).join(', ')}.
-        </p>
-        <p>
-          <strong>Learning, not delivered work:</strong>
-          {learning.map((s) => s.name).join(', ')}.
-        </p>
+      </section>
+
+      <section class="resume-section" aria-labelledby="r-cpd">
+        <h2 id="r-cpd">Continuing professional development</h2>
+        <p>{learning.map((s) => s.name).join(', ')} (in progress).</p>
       </section>
 
       <section class="resume-section" aria-labelledby="r-education">
@@ -116,10 +139,7 @@ const grouped = (bullets: Bullet[]) =>
         </ul>
       </section>
 
-      <p class="muted small">
-        Last updated {updated}. Source of truth: the structured content records in this site's
-        repository.
-      </p>
+      <p class="muted small">Last updated {updated}.</p>
     </div>
   </article>
 </Base>

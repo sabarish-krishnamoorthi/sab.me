@@ -28,8 +28,8 @@ export const careerFactSchema = z.object({
     .optional(),
 });
 
-/** The five capabilities the résumé balances. Used to group bullets of the current role. */
-export const capability = z.enum(['integration', 'automation', 'leadership', 'standards', 'ai']);
+/** The three groups the résumé uses for the current role's achievements. */
+export const capability = z.enum(['automation', 'integration', 'leadership']);
 
 export const roleSchema = z.object({
   title: z.string(),

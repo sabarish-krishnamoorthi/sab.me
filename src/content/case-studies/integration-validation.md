@@ -57,7 +57,7 @@ The initiative connects data across three healthcare products. A record that ent
 
 ## My contribution
 
-I am the quality lead for the initiative. I design the end-to-end validation, decide what must be asserted at each boundary, define the testability the solution needs while it is still being proven, and set the testing standards the four teams follow.
+I am the quality lead for the initiative. I design the end-to-end validation, decide what must be asserted at each boundary, define the testability the solution needs while it is still being proven, and contribute to the testing standards the four teams adopt.
 
 ## Approach and trade-offs
 

@@ -9,7 +9,7 @@ period: 2023 onward
 stack:
   - ReadyAPI
   - Groovy
-evidenceIds: [F-004, F-005, F-018, F-006, F-019]
+evidenceIds: [F-004, F-005, F-027, F-018, F-032, F-006, F-019, F-028, F-029, F-030]
 diagram:
   title: One self-contained workflow
   caption: 'Every workflow follows the same five stages and owns its data from start to finish. Generalized shape; not a diagram of any employer system.'
@@ -31,7 +31,7 @@ lessons:
   - 'Not everything belongs in the pipeline. A 90-minute run that needs private-network access is cheaper and simpler to start by hand during feature verification than to host in CI.'
 limits:
   - 'The run is not triggered by the CI pipeline. A person starts it during feature verification, before the merge to main.'
-  - 'No defect-escape, release-frequency or cost figures are claimed; they were not measured for this study.'
+  - 'No defect-escape rate or cost figures are claimed. Release cadence changed after automation; other factors may have contributed.'
   - 'The four working days are not converted to hours, because the length of a working day is not stated in the record.'
   - 'Workflow counts are approximate.'
 ---
@@ -49,7 +49,9 @@ API regression was manual. One full cycle took three engineers four working days
 
 ## My contribution
 
-I designed and built the automated suite in ReadyAPI and Groovy. I consolidated the existing individual API test cases into about 200 workflows, defined the structure every workflow follows, and extended coverage to critical and edge-case scenarios that the manual cycle did not include.
+I was the only quality engineer on a five-person product team, and I designed and built the automated suite in ReadyAPI and Groovy. I consolidated the existing individual API test cases into about 200 workflows, defined the structure every workflow follows, and extended coverage to critical and edge-case scenarios that the manual cycle did not include.
+
+I trained the developers to author and review workflows, so the suite is maintained by the team and not by one person. I then extended the framework to two additional products, building the base framework, the authentication flow and the initial workflows for each and showing those teams how to continue. Eight to ten further teams across the organization have since adopted the approach.
 
 ## Approach and trade-offs
 
@@ -60,5 +62,11 @@ I designed and built the automated suite in ReadyAPI and Groovy. I consolidated 
 **Consolidation over one-to-one conversion.** Automating each manual test case as its own script would have preserved the shape of the manual process. Grouping related checks into a workflow that mirrors a real flow kept the count near 200 and made each failure point to a business behavior.
 
 **More coverage, not the same coverage faster.** The suite covers what the team used to test by hand, and adds critical and edge-case scenarios that would otherwise not have been tested in regression at all.
+
+**What it caught.** Before merge, the suite detected a missing audit-log generation, which matters in healthcare software, and regressions introduced while refactoring after a major requirement change.
+
+**What changed for the team.** The manual cycle had consumed about twelve engineer-days, shared between developers and the quality engineer. With that time returned to feature work, release cadence moved from quarterly to monthly, and the team is able to release every two-week sprint.
+
+**A cleanup defect, and what it taught.** A defect in the cleanup step once left data behind. A search test then ran across thousands of residual records and timed out. I fixed the cleanup and introduced periodic restoration of the test database to a clean baseline. It is the clearest demonstration I have of why cleanup is part of the test.
 
 **A manual trigger, on purpose.** The run could have been wired into the CI pipeline. We chose not to. It takes about 90 minutes and needs private-network database access, so hosting it in CI for every feature would mean paying for runner time and for network plumbing. The team starts the run as part of verifying each feature, before it is merged to main. Regression moved from once before a release to once per feature, before the change reaches main, without that cost.

@@ -4,15 +4,15 @@ Owner-approved scope as of 2026-12-06 (supersedes the phase table in `docs/plan/
 
 ## P0 — launch foundation
 
-| Item                                                                                                       | Status                                    |
-| ---------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
-| Home, experience, résumé, contact; SEO; security headers                                                   | Built, deployed to preview                |
-| Content model with approved facts and output guard                                                         | Built                                     |
-| CI: lint, typecheck, unit, build, e2e in five browser profiles                                             | Built, green                              |
-| Cloudflare preview deployment                                                                              | Done; custom-domain cutover pending owner |
-| Three engineering case studies, each on its own page with a generalized diagram                            | In progress (`feat/case-studies`)         |
-| One résumé positioned for Staff, Principal and Architect-level roles, organized by five capabilities (D34) | Built                                     |
-| Lighthouse CI with performance budgets                                                                     | Planned                                   |
+| Item                                                                                                                                | Status                                    |
+| ----------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------- |
+| Home, experience, résumé, contact; SEO; security headers                                                                            | Built, deployed to preview                |
+| Content model with approved facts and output guard                                                                                  | Built                                     |
+| CI: lint, typecheck, unit, build, e2e in five browser profiles                                                                      | Built, green                              |
+| Cloudflare preview deployment                                                                                                       | Done; custom-domain cutover pending owner |
+| Three engineering case studies, each on its own page with a generalized diagram                                                     | In progress (`feat/case-studies`)         |
+| One résumé positioned for Staff, Principal and Architect-level roles, with three achievement groups for the current role (D34, D35) | Built                                     |
+| Lighthouse CI with performance budgets                                                                                              | Planned                                   |
 
 ## P1 — credibility
 

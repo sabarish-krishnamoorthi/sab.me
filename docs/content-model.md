@@ -17,7 +17,11 @@ Pages may only read facts through `getPublicFacts()` / `requireFact()` in `src/l
 
 ## Résumé
 
-There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34). Its `capabilities` list names five capability groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary positions without figures, and each achievement appears once, in the experience section. Unit tests enforce the held title, the absence of aspirational titles, coverage of all five capabilities, and no repeated figures.
+There is one résumé record, `resume/staff-qe.yaml`, and one page and PDF built from it (D34, D35). Its `capabilities` list names at most three achievement groups in display order. Bullets of the current role carry a `capability` tag and are rendered under those group labels on the résumé; the experience page shows the same bullets as a plain list. The summary leads with the measurable regression result, which is then detailed once, in the first bullet. Skills are grouped on the résumé by their `category`; learning items appear under "Continuing professional development". Unit tests enforce the held title, the absence of aspirational titles, the manual pre-merge regression wording, the validation-versus-development distinction, non-overstated authority, and no percentages.
+
+### Privately tailored copy
+
+`npm run resume:private` produces an application copy of the PDF in `.private/resume/`. It adds one line under the contact details, read from the untracked `.private/resume-private.txt`. The line is passed to a throwaway build through an environment variable, the intermediate build is deleted, and nothing about it is committed or deployed. Public builds never set the variable, and the private banned-term list rejects the line's wording if it ever reached public output.
 
 ## Drafts
 
@@ -28,7 +32,7 @@ A case study with `approvalStatus: draft` is not built into production at all: n
 1. Owner states or confirms a fact in writing.
 2. It is added to `facts.yaml` with `approvalStatus: approved`, `visibility: public`, `sourceType`, and today's date.
 3. Pages cite it by id. Unit tests fail on a dangling or unapproved citation.
-4. The output scan refuses builds containing internal names, client names, compensation terms, visa terms, draft markers or phone numbers.
+4. The output scan refuses builds containing internal names, compensation terms, visa terms, draft markers or phone numbers.
 
 To retract a fact, set `visibility: private` or `approvalStatus: draft`; the next build fails wherever it is still cited, which is the point.
 

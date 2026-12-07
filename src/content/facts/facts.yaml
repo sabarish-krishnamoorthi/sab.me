@@ -91,21 +91,21 @@
   updatedAt: '2026-12-06'
 
 - id: F-012
-  text: Hexaware Technologies, July 2015 to May 2018; Senior Software Engineer (India entity), then Scrum Developer (US entity) from May 2017; Selenium, JBehave, JUnit, Gradle and Jenkins automation for a healthcare information software client.
+  text: Hexaware Technologies, July 2015 to May 2018; Senior Software Engineer (India entity), then Scrum Developer (US entity) from May 2017; Selenium, JBehave, JUnit, Gradle and Jenkins automation for the client Wolters Kluwer Health.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
 
 - id: F-013
-  text: Capgemini, January 2014 to June 2015, Associate Consultant; test strategy, credit-score algorithm verification, led a four-member testing team, Selenium proof of concept, audit artifacts, for a credit bureau and a global investment bank.
+  text: Capgemini, January 2014 to June 2015, Associate Consultant; test strategy, credit-score algorithm verification, led a four-member testing team, Selenium proof of concept, audit artifacts, for the clients TransUnion Canada and Morgan Stanley.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
   updatedAt: '2026-12-06'
 
 - id: F-014
-  text: iGATE Global Solutions, June 2010 to December 2013, Software Engineer then Senior Engineer V&V; verification and validation of medical devices, ECG systems, robotic devices and healthcare information systems.
+  text: iGATE Global Solutions, June 2010 to December 2013, Software Engineer then Senior Engineer V&V; verification and validation of medical devices, ECG systems, robotic devices and healthcare information systems, for the clients GE Healthcare, Perfint Healthcare and Cardiac Science.
   sourceType: resume-2017
   approvalStatus: approved
   visibility: public
@@ -183,6 +183,62 @@
 
 - id: F-025
   text: Asks for testability, meaning test hooks, mocks and observable intermediate state, while a solution is still a proof of concept. Designs deliberate negative tests for wrong-tenant and duplicate-identity cases, and checks that a repeated input leaves the same end state.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-026
+  text: Mentors junior quality engineers in automation maintainability, test design, reusable engineering practices and effective use of AI tools.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-027
+  text: Was the only quality engineer on a five-person product team. The manual regression cycle of about twelve engineer-days was shared between the developers and the quality engineer.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-028
+  text: Release cadence moved from quarterly to monthly after the regression suite was automated, and the team is able to release every two-week sprint. Other factors may have contributed.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-029
+  text: Extended the automation framework to two additional products, building the base framework, the authentication flow and the initial workflows for each, and trained those teams to continue independently.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-030
+  text: The automation approach was subsequently adopted by eight to ten further teams across the organization.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-031
+  text: Trained developers to author and review automated workflows. Time previously spent on manual regression returned to feature development.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-032
+  text: The automated suite detected a missing audit-log generation defect and regressions introduced during a major refactoring, before merge.
+  sourceType: owner
+  approvalStatus: approved
+  visibility: public
+  updatedAt: '2026-12-06'
+
+- id: F-033
+  text: Diagnosed and fixed a test-data cleanup defect that left residual data and caused search timeouts, and introduced periodic restoration of the test database to a clean baseline.
   sourceType: owner
   approvalStatus: approved
   visibility: public
