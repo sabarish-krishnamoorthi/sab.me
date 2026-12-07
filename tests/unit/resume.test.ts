@@ -162,7 +162,7 @@ describe('the single public résumé', () => {
 
   it('every employer states the owner-confirmed country', () => {
     expect(Object.fromEntries(companies.map((c) => [c.company, c.location]))).toEqual({
-      symplr: 'United States',
+      symplr: 'United States (remote)',
       'Hexaware Technologies': 'United States and India',
       Capgemini: 'India',
       'iGATE Global Solutions': 'India',
