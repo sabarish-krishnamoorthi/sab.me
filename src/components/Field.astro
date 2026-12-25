@@ -1,11 +1,13 @@
 ---
+import type { FieldKind } from '../lib/calc';
+
 // One labelled number field with its own error line. Text input with a numeric keypad:
 // type="number" would accept "1e5" and silently drop what it cannot read.
 interface Props {
   id: string;
   label: string;
   value: number;
-  kind: 'amount' | 'travel' | 'months' | 'days';
+  kind: FieldKind;
   error: string;
 }
 const { id, label, value, kind, error } = Astro.props;
@@ -17,7 +19,7 @@ const { id, label, value, kind, error } = Astro.props;
     id={id}
     name={id}
     type="text"
-    inputmode={kind === 'months' ? 'decimal' : 'numeric'}
+    inputmode={kind === 'months' || kind === 'weekdays' ? 'decimal' : 'numeric'}
     autocomplete="off"
     value={String(value)}
     data-kind={kind}

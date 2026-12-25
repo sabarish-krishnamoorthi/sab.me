@@ -18,7 +18,7 @@ test('menu opens from the keyboard, reports its state, closes on Escape and rest
   await expect(links).toHaveText(['Money', 'Careers', 'Free tools', 'About']);
   await expect(links.nth(0)).toHaveAttribute('href', '/#money');
   await expect(links.nth(1)).toHaveAttribute('href', '/#careers');
-  await expect(links.nth(2)).toHaveAttribute('href', '/tools/move-in-costs');
+  await expect(links.nth(2)).toHaveAttribute('href', '/tools');
   await expect(links.nth(3)).toHaveAttribute('href', '/about');
   await expect(menu.getByRole('link', { name: '@WithSabarish' })).toHaveAttribute(
     'href',
@@ -49,7 +49,9 @@ test('menu and footer have only real destinations, and nothing from the retired 
   await page.goto('/');
   await page.locator('details.menu summary').click();
   const footer = page.locator('footer a');
-  await expect(footer).toHaveText(['About', 'Free tools', '@WithSabarish']);
+  await expect(footer).toHaveText(['About', 'Free tools', 'Suggest a problem', '@WithSabarish']);
+  await expect(footer.nth(1)).toHaveAttribute('href', '/tools');
+  await expect(footer.nth(2)).toHaveAttribute('href', '/ask');
   const hrefs = await page
     .locator('a[href]')
     .evaluateAll((as) => as.map((a) => a.getAttribute('href')!));

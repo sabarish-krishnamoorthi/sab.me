@@ -22,6 +22,10 @@ const t = s.about;
       <h2>{t.howTitle}</h2>
       <p>{t.how}</p>
       <p>
+        {t.askLead}
+        <a href={href(lang, ROUTES.ask)}>{s.site.suggest}</a>
+      </p>
+      <p>
         {s.site.questions}
         <a href={X_PROFILE} rel="me noopener" lang="en">
           {X_HANDLE}

@@ -6,13 +6,16 @@ picture is [design/sab-mobile.png](design/sab-mobile.png) (a reference only, nev
 
 ## Pages
 
-| English                          | Tamil                               | What it is                         |
-| -------------------------------- | ----------------------------------- | ---------------------------------- |
-| `/`                              | `/ta`                               | Homepage                           |
-| `/tools/move-in-costs`           | `/ta/tools/move-in-costs`           | Compare move-in costs (calculator) |
-| `/guides/raise-vs-commute`       | `/ta/guides/raise-vs-commute`       | Raise against a longer commute     |
-| `/guides/family-shop-experience` | `/ta/guides/family-shop-experience` | Family-shop work on a résumé       |
-| `/about`                         | `/ta/about`                         | About Sabarish                     |
+| English                          | Tamil                               | What it is                            |
+| -------------------------------- | ----------------------------------- | ------------------------------------- |
+| `/`                              | `/ta`                               | Homepage                              |
+| `/tools`                         | `/ta/tools`                         | Every tool and guide, newest first    |
+| `/tools/move-in-costs`           | `/ta/tools/move-in-costs`           | Compare move-in costs (calculator)    |
+| `/tools/five-or-six-day-week`    | `/ta/tools/five-or-six-day-week`    | Five-day against six-day week         |
+| `/guides/raise-vs-commute`       | `/ta/guides/raise-vs-commute`       | Raise against a longer commute        |
+| `/guides/family-shop-experience` | `/ta/guides/family-shop-experience` | Family-shop work on a résumé          |
+| `/ask`                           | `/ta/ask`                           | Suggest a problem (opens a post on X) |
+| `/about`                         | `/ta/about`                         | About Sabarish                        |
 
 Everything else returns the 404 page, including the addresses of the retired recruiting site.
 

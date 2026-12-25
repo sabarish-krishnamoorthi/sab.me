@@ -2,6 +2,7 @@
 import Base from '../../../layouts/Base.astro';
 import Field from '../../../components/Field.astro';
 import Stories from '../../../components/Stories.astro';
+import Discuss from '../../../components/Discuss.astro';
 import { langOf, localePaths, nb, strings, ROUTES } from '../../../i18n';
 import { EXAMPLE } from '../../../lib/calc';
 import { commuteLines } from '../../../lib/views';
@@ -16,6 +17,10 @@ const forScript = {
   sumMore: t.sumMore,
   sumSame: t.sumSame,
   breakEven: t.breakEven,
+  changeMore: t.changeMore,
+  changeLess: t.changeLess,
+  changeSame: t.changeSame,
+  time: t.time,
   invalid: t.sumInvalid,
   example: s.site.example,
   yours: s.site.yours,
@@ -69,16 +74,17 @@ const rows = [
       <p class="verdict" role="status" data-out="verdict">
         {lines['verdict']}
       </p>
-      <p class="fine" data-out="break-even">
+      <p class="fine" data-out="break-even" data-explain>
         {lines['break-even']}
       </p>
     </section>
 
     <div class="prose">
       <h2>{t.changeTitle}</h2>
-      {t.change.map((p) => (
-        <p set:html={nb(p)} />
-      ))}
+      <p data-out="change" data-explain>
+        {lines['change']}
+      </p>
+      <p>{t.changeOther}</p>
       <h2>{t.assumeTitle}</h2>
       <ul>
         {t.assume.map((line) => (
@@ -86,12 +92,15 @@ const rows = [
         ))}
       </ul>
       <h2>{t.beyondTitle}</h2>
-      <p>{t.time}</p>
+      <p data-out="time" data-explain>
+        {lines['time']}
+      </p>
       <p>{t.prospects}</p>
       <p class="fine">{t.privacy}</p>
     </div>
 
-    <Stories lang={lang} lead={t.next} show={['shop', 'moveIn']} />
+    <Discuss lang={lang} title={t.h1} path={ROUTES.commute} />
+    <Stories lang={lang} lead={t.next} show={['shop', 'week']} />
   </article>
 </Base>
 

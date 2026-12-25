@@ -1,0 +1,62 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Arrow from '../../../components/Arrow.astro';
+import { href, langOf, localePaths, nb, strings, ROUTES, X_HANDLE, X_PROFILE } from '../../../i18n';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const s = strings[lang];
+const t = s.tools;
+// Newest first. `isNew` marks the latest addition only.
+const tools = [
+  { href: href(lang, ROUTES.week), title: s.week.h1, note: t.week, isNew: true },
+  { href: href(lang, ROUTES.commute), title: s.commute.h1, note: t.commute, isNew: false },
+  { href: href(lang, ROUTES.moveIn), title: s.moveIn.h1, note: t.moveIn, isNew: false },
+];
+const guides = [{ href: href(lang, ROUTES.shop), title: s.shop.h1, note: t.shop, isNew: false }];
+---
+
+<Base lang={lang} path={ROUTES.tools} title={t.title} description={t.description}>
+  <article class="page col">
+    <h1 class="page-title">{t.h1}</h1>
+    <p class="page-lede">{t.lede}</p>
+
+    {[
+      { id: 'tools-list', heading: null, items: tools },
+      { id: 'guides-list', heading: t.guidesTitle, items: guides },
+    ].map((group) => (
+      <>
+        {group.heading && <h2 class="list-title">{group.heading}</h2>}
+        <ul class="stories" id={group.id}>
+          {group.items.map((item) => (
+            <li>
+              <a href={item.href}>
+                <span class="story-text">
+                  <span class="story-title">
+                    <Fragment set:html={nb(item.title)} />
+                    {item.isNew && <span class="label new">{s.site.newLabel}</span>}
+                  </span>
+                  <span class="story-note">{item.note}</span>
+                </span>
+                <Arrow />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    ))}
+
+    <div class="prose">
+      <p>
+        {t.askLead}
+        <a href={href(lang, ROUTES.ask)}>{s.site.suggest}</a>
+      </p>
+      <p class="fine">
+        {t.weekly}
+        <a href={X_PROFILE} rel="me noopener" lang="en">
+          {X_HANDLE}
+        </a>
+      </p>
+    </div>
+  </article>
+</Base>

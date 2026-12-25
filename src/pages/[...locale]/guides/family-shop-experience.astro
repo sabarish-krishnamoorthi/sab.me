@@ -1,6 +1,7 @@
 ---
 import Base from '../../../layouts/Base.astro';
 import Stories from '../../../components/Stories.astro';
+import Discuss from '../../../components/Discuss.astro';
 import { langOf, localePaths, strings, ROUTES } from '../../../i18n';
 
 export const getStaticPaths = localePaths;
@@ -43,6 +44,7 @@ const t = strings[lang].shop;
       <p>{t.change}</p>
     </div>
 
-    <Stories lang={lang} lead={t.next} show={['commute', 'moveIn']} />
+    <Discuss lang={lang} title={t.h1} path={ROUTES.shop} />
+    <Stories lang={lang} lead={t.next} show={['commute', 'week']} />
   </article>
 </Base>

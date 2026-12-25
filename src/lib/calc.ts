@@ -26,6 +26,8 @@ export const RULES = {
   months: { min: 0, max: 36, decimals: 2 },
   /** Working days in a month. */
   days: { min: 1, max: 31, decimals: 0 },
+  /** Working days in a week. 5.5 is a real answer: alternate Saturdays. */
+  weekdays: { min: 1, max: 7, decimals: 1 },
 } as const satisfies Record<string, FieldRule>;
 
 export type FieldKind = keyof typeof RULES;
@@ -89,8 +91,30 @@ export function commute(near: number, far: number, extraPerDay: number, days: nu
   return { raise, travel, left: raise - travel, breakEvenPerDay: raise / days };
 }
 
+export const WEEKS_PER_MONTH = 52 / 12;
+
+export interface WorkWeek {
+  pay: number;
+  daysPerWeek: number;
+  /** Working days a week × 52 weeks ÷ 12 months. */
+  daysPerMonth: number;
+  /** Monthly take-home pay ÷ working days a month. */
+  perDay: number;
+}
+
+export function workWeek(pay: number, daysPerWeek: number): WorkWeek {
+  const daysPerMonth = daysPerWeek * WEEKS_PER_MONTH;
+  return { pay, daysPerWeek, daysPerMonth, perDay: pay / daysPerMonth };
+}
+
+/** A count of days to one decimal place, without a trailing ".0": 21.666 -> "21.7", 26 -> "26". */
+export function formatDays(value: number): string {
+  return String(Number(value.toFixed(1)));
+}
+
 /** The examples the pages open with. Named so the tests and the copy cannot drift apart. */
 export const EXAMPLE = {
   moveIn: { a: { rent: 22_000, months: 2 }, b: { rent: 22_000, months: 6 } },
   commute: { near: 18_000, far: 20_000, extraPerDay: 100, days: 26 },
+  week: { a: { pay: 25_000, days: 5 }, b: { pay: 28_000, days: 6 } },
 } as const;

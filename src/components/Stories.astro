@@ -9,7 +9,7 @@ import { href, nb, strings, ROUTES, type Lang } from '../i18n';
 interface Props {
   lang: Lang;
   lead: string;
-  show: Array<'moveIn' | 'commute' | 'shop'>;
+  show: Array<'moveIn' | 'commute' | 'shop' | 'week'>;
 }
 const { lang, lead, show } = Astro.props;
 const t = strings[lang];
@@ -17,6 +17,8 @@ const all = {
   moveIn: { href: href(lang, ROUTES.moveIn), title: t.home.feature, art: key },
   commute: { href: href(lang, ROUTES.commute), title: t.home.bus, art: bus },
   shop: { href: href(lang, ROUTES.shop), title: t.home.shop, art: shop },
+  // No illustration yet for this one: it shows as a plain row.
+  week: { href: href(lang, ROUTES.week), title: t.week.h1, art: null },
 };
 ---
 
@@ -26,14 +28,21 @@ const all = {
     {show.map((id) => (
       <li>
         <a href={all[id].href}>
-          <img
-            class={id === 'moveIn' ? 'art-key' : undefined}
-            src={all[id].art.src}
-            width={all[id].art.width}
-            height={all[id].art.height}
-            alt=""
-            loading="lazy"
-          />
+          {(() => {
+            const art = all[id].art;
+            return (
+              art && (
+                <img
+                  class={id === 'moveIn' ? 'art-key' : undefined}
+                  src={art.src}
+                  width={art.width}
+                  height={art.height}
+                  alt=""
+                  loading="lazy"
+                />
+              )
+            );
+          })()}
           <span class="story-title" set:html={nb(all[id].title)} />
           <Arrow />
         </a>

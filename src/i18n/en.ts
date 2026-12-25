@@ -14,6 +14,8 @@ export const en = {
     by: 'By Sabarish',
     example: 'Example',
     yours: 'Your figures',
+    suggest: 'Suggest a problem',
+    newLabel: 'New',
   },
   nav: {
     money: 'Money',
@@ -70,8 +72,15 @@ export const en = {
       'If your deposit is refundable, it is not money spent. It is cash tied up until you move out, and you still need to have it on moving day.',
     ],
     changeTitle: 'What could change the answer',
-    change:
-      'If Flat B’s landlord agrees to three months instead of six, the gap falls from ₹88,000 to ₹22,000. A lower rent on one flat lowers both its deposit and its first month’s rent.',
+    changeFalls:
+      'If {flat}’s deposit months were {alt} instead of {months}, the gap would fall from {gap} to {newGap}.',
+    changeFlips:
+      'If {flat}’s deposit months were {alt} instead of {months}, {flat} would need {newGap} less upfront than {other}.',
+    changeEqual:
+      'If {flat}’s deposit months were {alt} instead of {months}, both flats would need the same amount upfront.',
+    changeGeneral:
+      'Each month added to or taken off a deposit changes that flat’s upfront cash by one month of its rent.',
+    changeRent: 'A lower rent on one flat lowers both its deposit and its first month’s rent.',
     privacy:
       'The sums run in your browser. The figures you type are not sent to this site or saved by it.',
     next: 'Next:',
@@ -105,10 +114,14 @@ export const en = {
     errTravel: 'Enter an amount from ₹0 to ₹1,00,000, in digits only.',
     errDays: 'Enter a number of days from 1 to 31.',
     changeTitle: 'What could change the answer',
-    change: [
-      'If the extra travel is ₹50 a working day instead of ₹100, it comes to ₹1,300 over 26 days, and the ₹2,000 raise leaves ₹700 more each month.',
+    changeMore:
+      'If the extra travel is {alt} a working day instead of {extra}, it comes to {travel} over {days} days, and the {raise} raise leaves {amount} more each month.',
+    changeLess:
+      'If the extra travel is {alt} a working day instead of {extra}, it comes to {travel} over {days} days, and the farther job still leaves {amount} less each month.',
+    changeSame:
+      'If the extra travel is {alt} a working day instead of {extra}, it comes to {travel} over {days} days, and both jobs leave the same amount each month.',
+    changeOther:
       'Fewer working days, a monthly pass or a shared ride would lower the travel cost too.',
-    ],
     assumeTitle: 'What this assumes',
     assume: [
       'Both salaries are take-home pay, after deductions.',
@@ -116,7 +129,7 @@ export const en = {
       'The travel figure is only the extra cost of the trip there and back.',
     ],
     beyondTitle: 'Money is not the whole answer',
-    time: 'Time. A longer commute also takes hours. For example, an extra 45 minutes each way is about 39 hours a month over 26 days. Only you can say what those hours are worth to your family.',
+    time: 'Time. A longer commute also takes hours. For example, an extra 45 minutes each way is about {hours} hours a month over {days} days. Only you can say what those hours are worth to your family.',
     prospects:
       'Career. The farther job may teach you more, or lead to a better job later. You may decide that is worth having less left over for a while. Decide it separately from the monthly sum, so you know what you are giving up for it.',
     privacy:
@@ -154,6 +167,82 @@ export const en = {
       'If you helped only now and then and cannot describe one regular task, leave it out or keep it to one line. A short true line is better than a long one you cannot explain in an interview.',
     next: 'Next:',
   },
+  week: {
+    title: 'Is a six-day week worth ₹3,000 more a month? | Sabarish',
+    description:
+      'A six-day job can pay more each month and still pay less for each day you work. Compare two jobs by their pay and working days a week.',
+    category: 'Careers',
+    h1: 'Is a six-day week worth ₹3,000 more a month?',
+    byline: 'By Sabarish · Example figures',
+    story: [
+      'One job pays ₹25,000 a month in hand for a five-day week. Another pays ₹28,000 for a six-day week. That is ₹3,000 more each month.',
+      'But the six-day job has about 26 working days a month, against about 21.7. For each day worked, the five-day job pays ₹1,154 and the six-day job pays ₹1,077. The extra 4.3 days bring in ₹692 each.',
+    ],
+    formTitle: 'Try your own numbers',
+    jobA: 'Job A',
+    jobB: 'Job B',
+    pay: 'Take-home pay (₹ a month)',
+    days: 'Working days a week',
+    results: 'What each working day pays',
+    daysMonth: 'Working days a month',
+    perDay: 'Pay for each working day',
+    sumMore: 'For each working day, {more} pays {amount} more than {less}.',
+    sumSame: 'Both jobs pay the same for each working day.',
+    sumInvalid: 'Correct the figures marked above to see the answer.',
+    extra: '{more}’s extra {days} days a month bring in {pay} more: {each} for each extra day.',
+    errAmount: 'Enter an amount from ₹1 to ₹1,00,00,000, in digits only.',
+    errDays: 'Enter working days a week from 1 to 7. Use 5.5 for alternate Saturdays.',
+    howTitle: 'How this is worked out',
+    how: [
+      'Working days a month = working days a week × 52 weeks ÷ 12 months.',
+      'Pay for each working day = monthly take-home pay ÷ working days a month.',
+    ],
+    changeTitle: 'What could change the answer',
+    change: 'At {amount} a month, {job} would pay the same for each working day as {other}.',
+    outTitle: 'What this leaves out',
+    out: [
+      'Travel and food on the extra working days.',
+      'Hours in a working day. Fewer days with longer hours can come to the same time at work.',
+      'Paid leave and holidays, which change the days you actually work.',
+    ],
+    beyondTitle: 'Money is not the whole answer',
+    rest: 'A sixth working day takes a day of rest or family time every week. Only you can say what that day is worth.',
+    privacy:
+      'The sums run in your browser. The figures you type are not sent to this site or saved by it.',
+    next: 'Next:',
+  },
+  tools: {
+    title: 'Free tools | Sabarish',
+    description:
+      'Free calculators for everyday money and job decisions in India: move-in costs, a raise against a longer commute, and a five-day against a six-day week.',
+    h1: 'Free tools',
+    lede: 'Work through a decision with your own numbers. Free, no account, and nothing you type is sent anywhere.',
+    moveIn: 'Compare the cash two flats need on moving day.',
+    commute: 'See what a raise leaves after extra travel.',
+    week: 'Compare what two jobs pay for each day you work.',
+    guidesTitle: 'Guides',
+    shop: 'Put real family-shop work on a résumé, honestly.',
+    weekly: 'A new guide or tool is planned every week. To hear when it is out, follow',
+    askLead: 'Stuck on a decision that is not here?',
+  },
+  ask: {
+    title: 'Suggest a problem | Sabarish',
+    description:
+      'Describe a money or job decision you are stuck on. It may become the next free guide or tool.',
+    h1: 'Suggest a problem to work out',
+    lede: 'Is there a money or job decision you are stuck on? Describe it, and it may become the next guide or tool.',
+    label: 'Your problem, in a sentence or two',
+    hint: 'For example: “Two jobs pay the same, but one gives a free bus. How do I compare them?” Leave out names, phone numbers and anything private. Up to 250 characters.',
+    action: 'Post it on X',
+    how: 'This opens X with your words ready as a post. You can edit it before sending. You need an X account. Nothing you type here is sent to this site.',
+  },
+  discuss: {
+    title: 'Talk about this on X',
+    text: 'Is your case different? Say what this guide missed. Leave out anything private.',
+    action: 'Discuss this on X',
+    prefill: 'About “{title}” {url} — ',
+    suggest: 'Or suggest another problem to work out',
+  },
   about: {
     title: 'About Sabarish | Money & Careers',
     description:
@@ -164,6 +253,7 @@ export const en = {
     howTitle: 'How the guides work',
     how: 'Every guide shows its figures, its sums and what it assumes, so you can check the answer with your own numbers. Examples are labelled as examples.',
     tryLead: 'Start with one:',
+    askLead: 'Have a problem you want worked out?',
   },
   notFound: {
     title: 'Page not found | Sabarish',

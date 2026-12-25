@@ -2,8 +2,9 @@
 import Base from '../../../layouts/Base.astro';
 import Field from '../../../components/Field.astro';
 import Stories from '../../../components/Stories.astro';
+import Discuss from '../../../components/Discuss.astro';
 import key from '../../../assets/art/key.webp';
-import { langOf, localePaths, nb, strings, ROUTES } from '../../../i18n';
+import { langOf, localePaths, strings, ROUTES } from '../../../i18n';
 import { EXAMPLE } from '../../../lib/calc';
 import { moveInLines } from '../../../lib/views';
 
@@ -17,6 +18,10 @@ const forScript = {
   flatB: t.flatB,
   sumMore: t.sumMore,
   sumSame: t.sumSame,
+  changeFalls: t.changeFalls,
+  changeFlips: t.changeFlips,
+  changeEqual: t.changeEqual,
+  changeGeneral: t.changeGeneral,
   invalid: t.sumInvalid,
   example: s.site.example,
   yours: s.site.yours,
@@ -116,11 +121,15 @@ const flats = [
         ))}
       </ul>
       <h2>{t.changeTitle}</h2>
-      <p set:html={nb(t.change)} />
+      <p data-out="change" data-explain>
+        {lines['change']}
+      </p>
+      <p>{t.changeRent}</p>
       <p class="fine">{t.privacy}</p>
     </div>
 
-    <Stories lang={lang} lead={t.next} show={['commute', 'shop']} />
+    <Discuss lang={lang} title={t.h1} path={ROUTES.moveIn} />
+    <Stories lang={lang} lead={t.next} show={['commute', 'week']} />
   </article>
 </Base>
 

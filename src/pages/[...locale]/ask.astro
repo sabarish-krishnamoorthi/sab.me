@@ -1,0 +1,47 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { langOf, localePaths, strings, xPost, ROUTES, X_HANDLE } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const t = strings[lang].ask;
+---
+
+<Base lang={lang} path={ROUTES.ask} title={t.title} description={t.description}>
+  <article class="page col ask">
+    <h1 class="page-title">{t.h1}</h1>
+    <p class="page-lede">{t.lede}</p>
+
+    <label for="ask-text">{t.label}</label>
+    <textarea
+      class="ask-box"
+      id="ask-text"
+      rows="4"
+      maxlength="250"
+      autocomplete="off"
+      aria-describedby="ask-hint"
+      data-ask-text
+    ></textarea>
+    <p class="fine" id="ask-hint">
+      {t.hint}
+    </p>
+
+    <!-- Without JavaScript this still opens X with the post addressed to the profile. -->
+    <a
+      class="action inline-action"
+      href={xPost('')}
+      rel="noopener"
+      data-ask-link
+      data-handle={X_HANDLE}
+    >
+      {t.action}
+      <Arrow />
+    </a>
+    <p class="fine">{t.how}</p>
+  </article>
+</Base>
+
+<script>
+  import '../../scripts/ask';
+</script>

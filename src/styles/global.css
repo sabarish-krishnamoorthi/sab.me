@@ -623,6 +623,103 @@ html:lang(ta) .feature-text {
   max-width: 28rem;
 }
 
+/* A quieter action for pages that already have their main content: outlined, same shape. */
+.action.quiet {
+  border: 1.5px solid var(--action);
+  background: transparent;
+  color: var(--action);
+}
+.action.quiet:hover {
+  background: rgb(19 62 26 / 0.07);
+}
+.discuss {
+  margin-top: 2.5rem;
+  padding-top: 0.25rem;
+  border-top: 2px solid var(--hair);
+}
+.discuss h2 {
+  margin-top: 1rem;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 5.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+}
+html:lang(ta) .discuss h2 {
+  line-height: 1.35;
+  letter-spacing: normal;
+}
+.discuss p {
+  margin-top: 0.75rem;
+}
+.discuss .action {
+  margin-top: 1rem;
+}
+
+/* Text-only rows: the tools index, and any story without an illustration yet. */
+.stories .story-text {
+  flex: 1;
+  min-width: 0;
+  padding-block: 0.6rem;
+}
+.stories .story-text .story-title {
+  display: block;
+  max-width: none;
+}
+.stories .story-note {
+  display: block;
+  margin-top: 0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+  line-height: 1.4;
+}
+.stories .new {
+  margin-left: 0.5rem;
+  color: var(--rust);
+  font-size: 0.75rem;
+  vertical-align: 0.1em;
+}
+.list-title {
+  margin-top: 2.25rem;
+  font-family: var(--serif);
+  font-size: clamp(1.375rem, 5.2vw, 1.75rem);
+  font-weight: 800;
+  line-height: 1.15;
+}
+.page .stories {
+  margin-top: 0.75rem;
+  border-top: 1px solid var(--hair);
+}
+.next .stories {
+  border-top: 0;
+}
+
+/* Suggest a problem */
+.ask-box {
+  display: block;
+  width: 100%;
+  min-height: 8rem;
+  margin-top: 0.4rem;
+  padding: 0.75rem;
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius);
+  background: var(--field);
+  color: var(--ink);
+  font: 400 1.0625rem/1.5 var(--sans);
+  resize: vertical;
+}
+.ask .fine {
+  margin-top: 0.5rem;
+}
+.ask .action {
+  margin-top: 1.25rem;
+}
+.ask label {
+  display: block;
+  margin-top: 1.5rem;
+  font-weight: 600;
+}
+
 /* The calculator: plain fields and a ledger, no cards. */
 .calc {
   margin-top: 1.75rem;

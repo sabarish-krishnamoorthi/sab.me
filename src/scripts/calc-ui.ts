@@ -15,7 +15,10 @@ export function setupCalc<S>(name: string, lines: (values: Values, strings: S) =
   const inputs = [...root.querySelectorAll<HTMLInputElement>('input[data-kind]')];
   const defaults = new Map(inputs.map((input) => [input.id, input.defaultValue]));
   const kindOf = (input: HTMLInputElement) => input.dataset['kind'] as FieldKind;
-  const out = (key: string) => root.querySelector<HTMLElement>(`[data-out="${key}"]`);
+  // Results sit in the calculator; explanations that quote the figures sit in the text around
+  // it. Both are filled from the same sums, so they can never disagree.
+  const scope = root.closest('article') ?? root;
+  const out = (key: string) => scope.querySelector<HTMLElement>(`[data-out="${key}"]`);
 
   // Figures carried in the address: #rent-a=22000&months-a=2&…  Anything unreadable is ignored.
   if (window.location.hash.includes('=')) {
@@ -48,12 +51,18 @@ export function setupCalc<S>(name: string, lines: (values: Values, strings: S) =
     if (tag) tag.textContent = isExample ? strings.example : strings.yours;
 
     const shown = valid ? lines(values, strings) : null;
-    for (const el of root!.querySelectorAll<HTMLElement>('[data-out]')) {
+    for (const el of scope.querySelectorAll<HTMLElement>('[data-out]')) {
       const key = el.dataset['out']!;
       if (key === 'tag') continue;
+      if ('explain' in el.dataset) {
+        // A sentence about the figures: shown only when there are figures to be about.
+        const text = shown?.[key] ?? '';
+        if (text && el.textContent !== text) el.textContent = text;
+        el.hidden = text === '';
+        continue;
+      }
       const text = shown ? (shown[key] ?? '') : key === 'verdict' ? strings.invalid : '—';
       if (el.textContent !== text) el.textContent = text;
-      if (key === 'break-even') el.hidden = !shown || text === '';
     }
 
     if (report && valid) {

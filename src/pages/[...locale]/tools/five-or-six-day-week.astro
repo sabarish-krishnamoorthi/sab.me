@@ -1,0 +1,132 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Field from '../../../components/Field.astro';
+import Stories from '../../../components/Stories.astro';
+import Discuss from '../../../components/Discuss.astro';
+import { langOf, localePaths, nb, strings, ROUTES } from '../../../i18n';
+import { EXAMPLE } from '../../../lib/calc';
+import { weekLines } from '../../../lib/views';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const s = strings[lang];
+const t = s.week;
+const { a, b } = EXAMPLE.week;
+const forScript = {
+  jobA: t.jobA,
+  jobB: t.jobB,
+  sumMore: t.sumMore,
+  sumSame: t.sumSame,
+  extra: t.extra,
+  change: t.change,
+  invalid: t.sumInvalid,
+  example: s.site.example,
+  yours: s.site.yours,
+};
+const lines = weekLines(
+  { 'pay-a': a.pay, 'days-a': a.days, 'pay-b': b.pay, 'days-b': b.days },
+  forScript,
+);
+const jobs = [
+  { id: 'a', name: t.jobA, ...a },
+  { id: 'b', name: t.jobB, ...b },
+];
+---
+
+<Base lang={lang} path={ROUTES.week} title={t.title} description={t.description}>
+  <article class="page col">
+    <p class="label">{t.category}</p>
+    <h1 class="page-title" set:html={nb(t.h1)} />
+    <p class="byline">{t.byline}</p>
+
+    <div class="prose page-lede">
+      {t.story.map((p) => (
+        <p set:html={nb(p)} />
+      ))}
+    </div>
+
+    <section class="calc" data-calc="week" data-strings={JSON.stringify(forScript)}>
+      <h2 id="try">{t.formTitle}</h2>
+      <div class="fields pair">
+        {jobs.map((j) => (
+          <fieldset>
+            <legend>{j.name}</legend>
+            <Field
+              id={`pay-${j.id}`}
+              label={t.pay}
+              value={j.pay}
+              kind="amount"
+              error={t.errAmount}
+            />
+            <Field
+              id={`days-${j.id}`}
+              label={t.days}
+              value={j.days}
+              kind="weekdays"
+              error={t.errDays}
+            />
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="results-head">
+        <h2>{t.results}</h2>
+        <p class="label" data-out="tag">
+          {s.site.example}
+        </p>
+      </div>
+      <div class="ledgers">
+        {jobs.map((j) => (
+          <section class="ledger" aria-labelledby={`ledger-${j.id}`}>
+            <h3 id={`ledger-${j.id}`}>{j.name}</h3>
+            <dl>
+              <div>
+                <dt>{t.daysMonth}</dt>
+                <dd data-out={`${j.id}-days`}>{lines[`${j.id}-days`]}</dd>
+              </div>
+              <div class="total">
+                <dt>{t.perDay}</dt>
+                <dd data-out={`${j.id}-perday`}>{lines[`${j.id}-perday`]}</dd>
+              </div>
+            </dl>
+          </section>
+        ))}
+      </div>
+      <p class="verdict" role="status" data-out="verdict">
+        {lines['verdict']}
+      </p>
+      <p class="fine" data-out="extra" data-explain>
+        {lines['extra']}
+      </p>
+    </section>
+
+    <div class="prose">
+      <h2>{t.howTitle}</h2>
+      <ul>
+        {t.how.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h2>{t.changeTitle}</h2>
+      <p data-out="change" data-explain>
+        {lines['change']}
+      </p>
+      <h2>{t.outTitle}</h2>
+      <ul>
+        {t.out.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h2>{t.beyondTitle}</h2>
+      <p>{t.rest}</p>
+      <p class="fine">{t.privacy}</p>
+    </div>
+
+    <Discuss lang={lang} title={t.h1} path={ROUTES.week} />
+    <Stories lang={lang} lead={t.next} show={['commute', 'moveIn']} />
+  </article>
+</Base>
+
+<script>
+  import '../../../scripts/week';
+</script>

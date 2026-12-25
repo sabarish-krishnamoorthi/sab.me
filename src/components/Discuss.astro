@@ -1,0 +1,36 @@
+---
+// The end of every guide and tool: an invitation to talk about that particular problem on X.
+// The link opens X's composer with the guide's title and address filled in. It never carries
+// figures the reader typed, and nothing is posted until they send it themselves.
+import Arrow from './Arrow.astro';
+import { href, strings, xPost, ROUTES, type Lang } from '../i18n';
+import { fill } from '../lib/views';
+
+interface Props {
+  lang: Lang;
+  /** The guide's own title, as the reader saw it. */
+  title: string;
+  /** English path of the guide. */
+  path: string;
+}
+const { lang, title, path } = Astro.props;
+const s = strings[lang];
+const t = s.discuss;
+const url = new URL(href(lang, path), Astro.site).href;
+---
+
+<section class="discuss" aria-labelledby="discuss-title">
+  <h2 id="discuss-title">{t.title}</h2>
+  <p>{t.text}</p>
+  <a
+    class="action quiet inline-action"
+    href={xPost(fill(t.prefill, { title, url }))}
+    rel="noopener"
+  >
+    {t.action}
+    <Arrow />
+  </a>
+  <p class="fine">
+    <a href={href(lang, ROUTES.ask)}>{t.suggest}</a>
+  </p>
+</section>
