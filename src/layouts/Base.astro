@@ -1,65 +1,66 @@
 ---
+import '../styles/fonts.css';
 import '../styles/global.css';
-import '../styles/print.css';
-import Header from '../components/Header.astro';
+import Masthead from '../components/Masthead.astro';
 import Footer from '../components/Footer.astro';
-import { site } from '../lib/site';
-import { canonical, pageTitle } from '../lib/seo';
+import { href, strings, type Lang } from '../i18n';
 
 interface Props {
-  title: string;
-  description: string;
+  lang: Lang;
+  /** The English path of this page, for example "/about". */
   path: string;
-  /** JSON-LD object to embed, if any. */
-  jsonLd?: Record<string, unknown>;
-  ogImage?: string;
-  /** Draft review builds must never be indexed. */
-  noindex?: boolean;
+  title: string;
+  description?: string;
+  /** False for the 404 page: no canonical, no alternates, not indexed. */
+  indexable?: boolean;
 }
-
-const {
-  title,
-  description,
-  path,
-  jsonLd,
-  ogImage = '/og/portrait.jpg',
-  noindex = false,
-} = Astro.props;
-const fullTitle = pageTitle(title);
-const url = canonical(path);
+const { lang, path, title, description, indexable = true } = Astro.props;
+const t = strings[lang];
+const site = Astro.site!;
+const abs = (p: string) => new URL(p, site).href.replace(/\/$/, '') || site.href;
+const canonical = path === '/' && lang === 'en' ? site.href : abs(href(lang, path));
+const english = path === '/' ? site.href : abs(href('en', path));
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={url} />
-    {noindex && <meta name="robots" content="noindex, nofollow" />}
+    <title>{title}</title>
+    {description && <meta name="description" content={description} />}
+    <meta name="theme-color" content="#FDF5E6" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#faf8f5" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#14171e" media="(prefers-color-scheme: dark)" />
-    <meta property="og:type" content="profile" />
-    <meta property="og:site_name" content={site.shortName} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={url} />
-    <meta property="og:image" content={`${site.url}${ogImage}`} />
-    <meta name="twitter:card" content="summary" />
-    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {indexable ? (
+      <>
+        <link rel="canonical" href={canonical} />
+        <link rel="alternate" hreflang="en" href={english} />
+        <link rel="alternate" hreflang="ta" href={abs(href('ta', path))} />
+        <link rel="alternate" hreflang="x-default" href={english} />
+        <meta property="og:type" content="website" />
+        <meta property="og:site_name" content="Sabarish" />
+        <meta property="og:title" content={title} />
+        {description && <meta property="og:description" content={description} />}
+        <meta property="og:url" content={canonical} />
+        <meta property="og:locale" content={lang === 'ta' ? 'ta_IN' : 'en_IN'} />
+        <meta property="og:image" content={abs('/og.jpg')} />
+        <meta property="og:image:width" content="941" />
+        <meta property="og:image:height" content="494" />
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:site" content="@WithSabarish" />
+      </>
+    ) : (
+      <meta name="robots" content="noindex" />
+    )}
   </head>
   <body>
-    <a class="skip-link" href="#main">
-      Skip to content
+    <a class="skip" href="#main">
+      {t.site.skip}
     </a>
-    <Header currentPath={path} />
-    <main id="main" tabindex="-1">
+    <Masthead lang={lang} path={path} />
+    <main id="main">
       <slot />
     </main>
-    <Footer />
+    <Footer lang={lang} />
   </body>
 </html>

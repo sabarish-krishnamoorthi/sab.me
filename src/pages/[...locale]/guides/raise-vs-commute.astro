@@ -1,0 +1,100 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Field from '../../../components/Field.astro';
+import Stories from '../../../components/Stories.astro';
+import { langOf, localePaths, nb, strings, ROUTES } from '../../../i18n';
+import { EXAMPLE } from '../../../lib/calc';
+import { commuteLines } from '../../../lib/views';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const s = strings[lang];
+const t = s.commute;
+const e = EXAMPLE.commute;
+const forScript = {
+  sumLess: t.sumLess,
+  sumMore: t.sumMore,
+  sumSame: t.sumSame,
+  breakEven: t.breakEven,
+  invalid: t.sumInvalid,
+  example: s.site.example,
+  yours: s.site.yours,
+};
+const lines = commuteLines(
+  { near: e.near, far: e.far, extra: e.extraPerDay, days: e.days },
+  forScript,
+);
+const rows = [
+  { key: 'raise', label: t.raise, total: false },
+  { key: 'travel', label: t.travel, total: false },
+  { key: 'left', label: t.left, total: true },
+];
+---
+
+<Base lang={lang} path={ROUTES.commute} title={t.title} description={t.description}>
+  <article class="page col">
+    <p class="label">{t.category}</p>
+    <h1 class="page-title" set:html={nb(t.h1)} />
+    <p class="byline">{t.byline}</p>
+
+    <div class="prose page-lede">
+      {t.story.map((p) => (
+        <p set:html={nb(p)} />
+      ))}
+    </div>
+
+    <section class="calc" data-calc="commute" data-strings={JSON.stringify(forScript)}>
+      <h2 id="try">{t.formTitle}</h2>
+      <div class="fields" role="group" aria-labelledby="try">
+        <Field id="near" label={t.near} value={e.near} kind="amount" error={t.errAmount} />
+        <Field id="far" label={t.far} value={e.far} kind="amount" error={t.errAmount} />
+        <Field id="extra" label={t.extra} value={e.extraPerDay} kind="travel" error={t.errTravel} />
+        <Field id="days" label={t.days} value={e.days} kind="days" error={t.errDays} />
+      </div>
+
+      <div class="results-head">
+        <h2>{t.results}</h2>
+        <p class="label" data-out="tag">
+          {s.site.example}
+        </p>
+      </div>
+      <dl class="ledger">
+        {rows.map((r) => (
+          <div class={r.total ? 'total' : undefined}>
+            <dt>{r.label}</dt>
+            <dd data-out={r.key}>{lines[r.key]}</dd>
+          </div>
+        ))}
+      </dl>
+      <p class="verdict" role="status" data-out="verdict">
+        {lines['verdict']}
+      </p>
+      <p class="fine" data-out="break-even">
+        {lines['break-even']}
+      </p>
+    </section>
+
+    <div class="prose">
+      <h2>{t.changeTitle}</h2>
+      {t.change.map((p) => (
+        <p set:html={nb(p)} />
+      ))}
+      <h2>{t.assumeTitle}</h2>
+      <ul>
+        {t.assume.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h2>{t.beyondTitle}</h2>
+      <p>{t.time}</p>
+      <p>{t.prospects}</p>
+      <p class="fine">{t.privacy}</p>
+    </div>
+
+    <Stories lang={lang} lead={t.next} show={['shop', 'moveIn']} />
+  </article>
+</Base>
+
+<script>
+  import '../../../scripts/commute';
+</script>

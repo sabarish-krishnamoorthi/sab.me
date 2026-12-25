@@ -1,0 +1,129 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Field from '../../../components/Field.astro';
+import Stories from '../../../components/Stories.astro';
+import key from '../../../assets/art/key.webp';
+import { langOf, localePaths, nb, strings, ROUTES } from '../../../i18n';
+import { EXAMPLE } from '../../../lib/calc';
+import { moveInLines } from '../../../lib/views';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const s = strings[lang];
+const t = s.moveIn;
+const { a, b } = EXAMPLE.moveIn;
+const forScript = {
+  flatA: t.flatA,
+  flatB: t.flatB,
+  sumMore: t.sumMore,
+  sumSame: t.sumSame,
+  invalid: t.sumInvalid,
+  example: s.site.example,
+  yours: s.site.yours,
+};
+// The worked example is printed into the page, so it is there before any script runs.
+const lines = moveInLines(
+  { 'rent-a': a.rent, 'months-a': a.months, 'rent-b': b.rent, 'months-b': b.months },
+  forScript,
+);
+const flats = [
+  { id: 'a', name: t.flatA, ...a },
+  { id: 'b', name: t.flatB, ...b },
+];
+---
+
+<Base lang={lang} path={ROUTES.moveIn} title={t.title} description={t.description}>
+  <article class="page col">
+    <p class="category label">
+      <img src={key.src} width={key.width} height={key.height} alt="" />
+      {t.category}
+    </p>
+    <h1 class="page-title">{t.h1}</h1>
+    <p class="byline">{t.byline}</p>
+    <p class="page-lede">{t.lede}</p>
+
+    <section
+      class="calc"
+      data-calc="move-in"
+      data-strings={JSON.stringify(forScript)}
+      aria-label={t.formLabel}
+    >
+      <div class="fields pair">
+        {flats.map((f) => (
+          <fieldset>
+            <legend>{f.name}</legend>
+            <Field
+              id={`rent-${f.id}`}
+              label={t.rent}
+              value={f.rent}
+              kind="amount"
+              error={t.errAmount}
+            />
+            <Field
+              id={`months-${f.id}`}
+              label={t.months}
+              value={f.months}
+              kind="months"
+              error={t.errMonths}
+            />
+          </fieldset>
+        ))}
+      </div>
+
+      <div class="results-head">
+        <h2>{t.results}</h2>
+        <p class="label" data-out="tag">
+          {s.site.example}
+        </p>
+      </div>
+      <div class="ledgers">
+        {flats.map((f) => (
+          <section class="ledger" aria-labelledby={`ledger-${f.id}`}>
+            <h3 id={`ledger-${f.id}`}>{f.name}</h3>
+            <dl>
+              <div>
+                <dt>{t.deposit}</dt>
+                <dd data-out={`${f.id}-deposit`}>{lines[`${f.id}-deposit`]}</dd>
+              </div>
+              <div>
+                <dt>{t.first}</dt>
+                <dd data-out={`${f.id}-first`}>{lines[`${f.id}-first`]}</dd>
+              </div>
+              <div class="total">
+                <dt>{t.cash}</dt>
+                <dd data-out={`${f.id}-cash`}>{lines[`${f.id}-cash`]}</dd>
+              </div>
+            </dl>
+          </section>
+        ))}
+      </div>
+      <p class="verdict" role="status" data-out="verdict">
+        {lines['verdict']}
+      </p>
+    </section>
+
+    <div class="prose">
+      <h2>{t.howTitle}</h2>
+      <ul>
+        {t.how.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h2>{t.outTitle}</h2>
+      <ul>
+        {t.out.map((line) => (
+          <li>{line}</li>
+        ))}
+      </ul>
+      <h2>{t.changeTitle}</h2>
+      <p set:html={nb(t.change)} />
+      <p class="fine">{t.privacy}</p>
+    </div>
+
+    <Stories lang={lang} lead={t.next} show={['commute', 'shop']} />
+  </article>
+</Base>
+
+<script>
+  import '../../../scripts/move-in';
+</script>

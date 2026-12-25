@@ -1,0 +1,48 @@
+---
+import Base from '../../../layouts/Base.astro';
+import Stories from '../../../components/Stories.astro';
+import { langOf, localePaths, strings, ROUTES } from '../../../i18n';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const t = strings[lang].shop;
+---
+
+<Base lang={lang} path={ROUTES.shop} title={t.title} description={t.description}>
+  <article class="page col">
+    <p class="label">{t.category}</p>
+    <h1 class="page-title">{t.h1}</h1>
+    <p class="byline">{t.byline}</p>
+
+    <div class="prose page-lede">
+      <p>{t.intro}</p>
+
+      <h2>{t.startTitle}</h2>
+      {t.start.map((p) => (
+        <p>{p}</p>
+      ))}
+
+      <h2>{t.lineTitle}</h2>
+      <p>{t.lineLead}</p>
+      <blockquote class="quote">
+        <p>{t.sample}</p>
+        {t.sampleNote && <small lang="en">{t.sampleNote}</small>}
+      </blockquote>
+      <p>{t.lineAfter}</p>
+
+      <h2>{t.listTitle}</h2>
+      <p>{t.list}</p>
+
+      <h2>{t.askTitle}</h2>
+      <blockquote class="quote">
+        <p>{t.ask}</p>
+      </blockquote>
+      <p>{t.askAfter}</p>
+
+      <h2>{t.changeTitle}</h2>
+      <p>{t.change}</p>
+    </div>
+
+    <Stories lang={lang} lead={t.next} show={['commute', 'moveIn']} />
+  </article>
+</Base>

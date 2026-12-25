@@ -1,0 +1,69 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import street from '../../assets/art/street.webp';
+import key from '../../assets/art/key.webp';
+import bus from '../../assets/art/bus.webp';
+import shop from '../../assets/art/shop.webp';
+import { href, langOf, localePaths, nb, strings, ROUTES } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const t = strings[lang].home;
+---
+
+<Base lang={lang} path={ROUTES.home} title={t.title} description={t.description}>
+  <section class="hero">
+    <div class="intro col">
+      <p class="label">{t.label}</p>
+      <h1 class="display">
+        <span>{t.h1[0]}</span>
+        <span>{t.h1[1]}</span>
+        <span class="turn">{t.h1[2]}</span>
+      </h1>
+      <p class="lede">{t.intro}</p>
+    </div>
+    <img
+      class="street"
+      src={street.src}
+      width={street.width}
+      height={street.height}
+      alt=""
+      fetchpriority="high"
+      decoding="async"
+    />
+  </section>
+
+  <section class="feature col" id="money">
+    <p class="category label">
+      <img src={key.src} width={key.width} height={key.height} alt="" />
+      {t.category}
+    </p>
+    <h2 class="feature-title" set:html={nb(t.feature)} />
+    <p class="feature-text" set:html={nb(t.featureText)} />
+    <a class="action" href={href(lang, ROUTES.moveIn)}>
+      {t.action}
+      <Arrow />
+    </a>
+  </section>
+
+  <section class="more col" id="careers">
+    <h2 class="more-title">{t.more}</h2>
+    <ul class="stories">
+      <li>
+        <a href={href(lang, ROUTES.commute)}>
+          <img src={bus.src} width={bus.width} height={bus.height} alt="" loading="lazy" />
+          <span class="story-title" set:html={nb(t.bus)} />
+          <Arrow />
+        </a>
+      </li>
+      <li>
+        <a href={href(lang, ROUTES.shop)}>
+          <img src={shop.src} width={shop.width} height={shop.height} alt="" loading="lazy" />
+          <span class="story-title">{t.shop}</span>
+          <Arrow />
+        </a>
+      </li>
+    </ul>
+  </section>
+</Base>

@@ -1,0 +1,29 @@
+---
+// One labelled number field with its own error line. Text input with a numeric keypad:
+// type="number" would accept "1e5" and silently drop what it cannot read.
+interface Props {
+  id: string;
+  label: string;
+  value: number;
+  kind: 'amount' | 'travel' | 'months' | 'days';
+  error: string;
+}
+const { id, label, value, kind, error } = Astro.props;
+---
+
+<div class="field">
+  <label for={id}>{label}</label>
+  <input
+    id={id}
+    name={id}
+    type="text"
+    inputmode={kind === 'months' ? 'decimal' : 'numeric'}
+    autocomplete="off"
+    value={String(value)}
+    data-kind={kind}
+    aria-describedby={`${id}-error`}
+  />
+  <p class="error" id={`${id}-error`} hidden>
+    {error}
+  </p>
+</div>

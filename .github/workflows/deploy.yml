@@ -19,11 +19,8 @@ jobs:
           node-version-file: .nvmrc
           cache: npm
       - run: npm ci
-      - run: npx playwright install --with-deps chromium
-      - name: Build (renders the résumé PDF and scans the output)
+      - name: Build and scan the output
         run: npm run build
-        env:
-          BANNED_TERMS: ${{ secrets.BANNED_TERMS }}
       - name: Deploy to Cloudflare
         run: npx wrangler deploy
         env:

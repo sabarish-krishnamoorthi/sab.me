@@ -1,0 +1,43 @@
+---
+// The "next" links under a guide or tool: the same illustrated rows as the homepage.
+import Arrow from './Arrow.astro';
+import key from '../assets/art/key.webp';
+import bus from '../assets/art/bus.webp';
+import shop from '../assets/art/shop.webp';
+import { href, nb, strings, ROUTES, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  lead: string;
+  show: Array<'moveIn' | 'commute' | 'shop'>;
+}
+const { lang, lead, show } = Astro.props;
+const t = strings[lang];
+const all = {
+  moveIn: { href: href(lang, ROUTES.moveIn), title: t.home.feature, art: key },
+  commute: { href: href(lang, ROUTES.commute), title: t.home.bus, art: bus },
+  shop: { href: href(lang, ROUTES.shop), title: t.home.shop, art: shop },
+};
+---
+
+<nav class="next" aria-label={lead.replace(/:$/, '')}>
+  <p class="label">{lead.replace(/:$/, '')}</p>
+  <ul class="stories">
+    {show.map((id) => (
+      <li>
+        <a href={all[id].href}>
+          <img
+            class={id === 'moveIn' ? 'art-key' : undefined}
+            src={all[id].art.src}
+            width={all[id].art.width}
+            height={all[id].art.height}
+            alt=""
+            loading="lazy"
+          />
+          <span class="story-title" set:html={nb(all[id].title)} />
+          <Arrow />
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

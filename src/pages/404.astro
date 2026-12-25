@@ -1,34 +1,16 @@
 ---
 import Base from '../layouts/Base.astro';
+import Stories from '../components/Stories.astro';
+import { strings } from '../i18n';
+
+// One 404 for the whole site, in English. Retired addresses from the old site land here.
+const t = strings.en.notFound;
 ---
 
-<Base
-  title="Page not found"
-  description="The page you asked for does not exist on sab.me."
-  path="/404"
->
-  <section class="section">
-    <div class="container">
-      <p class="eyebrow">404</p>
-      <h1>That page is not here.</h1>
-      <p class="lede">
-        If you followed an old link to a Life Lessons post, that blog was retired in December 2026
-        when sab.me became a professional site. Nothing from it is hosted here.
-      </p>
-      <ul>
-        <li>
-          <a href="/">Home</a>
-        </li>
-        <li>
-          <a href="/experience">Experience</a>
-        </li>
-        <li>
-          <a href="/resume">Résumé</a>
-        </li>
-        <li>
-          <a href="/contact">Contact</a>
-        </li>
-      </ul>
-    </div>
-  </section>
+<Base lang="en" path="/" title={t.title} indexable={false}>
+  <article class="page col">
+    <h1 class="page-title">{t.h1}</h1>
+    <p class="page-lede">{t.text}</p>
+    <Stories lang="en" lead="Guides" show={['moveIn', 'commute', 'shop']} />
+  </article>
 </Base>

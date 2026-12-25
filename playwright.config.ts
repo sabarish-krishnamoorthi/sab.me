@@ -1,10 +1,7 @@
 import { defineConfig, devices } from '@playwright/test';
 
 /** E2E runs against the production build in dist/, served by scripts/serve-dist.mjs, never against dev. */
-/** SHOW_DRAFTS=true points the suite at the local review build that includes draft content. */
-const drafts = process.env['SHOW_DRAFTS'] === 'true';
-const port = drafts ? 4322 : 4321;
-const dir = drafts ? '.draft-dist' : 'dist';
+const port = 4321;
 
 export default defineConfig({
   testDir: 'tests/e2e',
@@ -17,7 +14,7 @@ export default defineConfig({
     trace: 'retain-on-failure',
   },
   webServer: {
-    command: `node scripts/serve-dist.mjs ${port} ${dir}`,
+    command: `node scripts/serve-dist.mjs ${port}`,
     url: `http://127.0.0.1:${port}`,
     reuseExistingServer: !process.env.CI,
     timeout: 60_000,

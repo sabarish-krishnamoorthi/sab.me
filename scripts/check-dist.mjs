@@ -1,82 +1,74 @@
 #!/usr/bin/env node
-// Post-build guard. Fails the build if the output contains anything that must never be public,
-// and verifies the résumé PDF exists. Runs after `astro build` and the PDF step.
+// Guards the built site (dist/). Fails the build when the output breaks a rule from CLAUDE.md:
+//  1. No inline scripts: the Content-Security-Policy allows only same-origin script files.
+//  2. The approved mockup is a reference, never a page asset.
+//  3. The retired recruiting site stays retired: no résumé, portfolio or contact address,
+//     in pages, files, metadata or the sitemap.
+//  4. Every internal link leads to a page or file that exists.
 import { readdir, readFile, stat } from 'node:fs/promises';
-import { join, extname } from 'node:path';
-import { loadBannedTerms, PHONE_PATTERN } from './banned-terms.mjs';
+import { join, relative } from 'node:path';
 
 const DIST = 'dist';
-const PDF = join(DIST, 'resume', 'sabarish-krishnamoorthi-resume.pdf');
+const problems = [];
 
-const { terms: BANNED } = loadBannedTerms();
-const PHONE = PHONE_PATTERN;
-
-async function* walk(dir) {
+async function walk(dir) {
+  const out = [];
   for (const entry of await readdir(dir, { withFileTypes: true })) {
-    const p = join(dir, entry.name);
-    if (entry.isDirectory()) yield* walk(p);
-    else yield p;
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) out.push(...(await walk(path)));
+    else out.push(path);
+  }
+  return out;
+}
+
+const files = await walk(DIST);
+const rel = (f) => '/' + relative(DIST, f);
+
+const RETIRED_PATHS = /^\/(ta\/)?(resume|experience|case-studies|engineering|contact|cv)(\/|\.|$)/;
+for (const f of files) {
+  if (RETIRED_PATHS.test(rel(f))) problems.push(`${rel(f)}: retired address must not be built`);
+  if (/\.pdf$/i.test(f)) problems.push(`${rel(f)}: no PDF belongs on this site`);
+  if (/sab-mobile/i.test(f)) problems.push(`${rel(f)}: the mockup must not ship`);
+}
+
+const exists = async (p) =>
+  stat(p).then(
+    (s) => s.isFile(),
+    () => false,
+  );
+
+const RETIRED_HREF =
+  /href="\/(ta\/)?(resume|experience|case-studies|engineering|contact|cv)(["/#?.])/;
+for (const f of files.filter((f) => /\.(html|xml|txt)$/.test(f))) {
+  const text = await readFile(f, 'utf8');
+  const name = rel(f);
+
+  for (const m of text.matchAll(/<script\b([^>]*)>/g)) {
+    const attrs = m[1];
+    if (!/\bsrc=/.test(attrs) && !/type="application\/ld\+json"/.test(attrs))
+      problems.push(`${name}: inline <script> would be blocked by the Content-Security-Policy`);
+  }
+  if (/mailto:|tel:/i.test(text)) problems.push(`${name}: no contact address belongs on this site`);
+  if (/linkedin\.com/i.test(text)) problems.push(`${name}: no link to the retired profile`);
+  if (RETIRED_HREF.test(text)) problems.push(`${name}: links to a retired address`);
+  if (/\/(resume|experience|case-studies|engineering|contact)</.test(text) && name.endsWith('.xml'))
+    problems.push(`${name}: sitemap lists a retired address`);
+
+  if (!name.endsWith('.html')) continue;
+  for (const m of text.matchAll(/(?:href|src)="(\/[^"#?]*)/g)) {
+    const target = m[1];
+    if (target.startsWith('//')) continue;
+    const base = join(DIST, decodeURIComponent(target));
+    const ok =
+      (await exists(base)) ||
+      (await exists(join(base, 'index.html'))) ||
+      (await exists(base + '.html'));
+    if (!ok) problems.push(`${name}: dead link ${target}`);
   }
 }
 
-let failures = 0;
-const textExt = new Set(['.html', '.xml', '.txt', '.json', '.js', '.css']);
-for await (const file of walk(DIST)) {
-  if (!textExt.has(extname(file))) continue;
-  const text = await readFile(file, 'utf8');
-  for (const term of BANNED) {
-    if (text.includes(term)) {
-      console.error(`BANNED TERM "${term}" in ${file}`);
-      failures++;
-    }
-  }
-  if (extname(file) === '.html' && PHONE.test(text)) {
-    console.error(`PHONE NUMBER PATTERN in ${file}`);
-    failures++;
-  }
-  // The CSP allows only same-origin script files. Inline executable scripts would be blocked
-  // in production, so fail here instead. JSON-LD data blocks are not executed and are allowed.
-  if (extname(file) === '.html') {
-    for (const tag of text.match(/<script\b[^>]*>/g) ?? []) {
-      if (/\bsrc=/.test(tag) || /type="application\/ld\+json"/.test(tag)) continue;
-      console.error(`INLINE SCRIPT ${tag} in ${file} (blocked by script-src 'self')`);
-      failures++;
-    }
-  }
-}
-
-try {
-  const s = await stat(PDF);
-  if (s.size < 10_000) {
-    console.error(`PDF too small (${s.size} bytes): ${PDF}`);
-    failures++;
-  }
-} catch {
-  console.error(`PDF missing: ${PDF}`);
-  failures++;
-}
-
-for (const required of [
-  'index.html',
-  '404.html',
-  'resume/index.html',
-  'experience/index.html',
-  'contact/index.html',
-  'sitemap-index.xml',
-  'robots.txt',
-  '_headers',
-  '_redirects',
-]) {
-  try {
-    await stat(join(DIST, required));
-  } catch {
-    console.error(`MISSING ${required}`);
-    failures++;
-  }
-}
-
-if (failures) {
-  console.error(`check-dist: ${failures} problem(s)`);
+if (problems.length) {
+  console.error('check-dist: ' + problems.length + ' problem(s)\n  ' + problems.join('\n  '));
   process.exit(1);
 }
-console.log('check-dist: output is clean');
+console.log(`check-dist: ${files.length} files, output is clean`);

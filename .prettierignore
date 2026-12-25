@@ -4,4 +4,6 @@ node_modules
 .private
 package-lock.json
 src/assets
-.draft-dist
+
+design
+CLAUDE.md

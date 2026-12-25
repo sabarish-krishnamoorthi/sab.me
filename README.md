@@ -1,28 +1,51 @@
-# sab.me
+# sab.me — Sabarish | Money & Careers
 
-Professional portfolio of Sabarish Krishnamoorthi, Staff Quality Engineer. Static site built with Astro, tested with Vitest and Playwright, deployed to Cloudflare.
+Free, practical guides for working families in India, in English and Tamil. The brief, the
+approved copy and the rules for this site are in [CLAUDE.md](CLAUDE.md); the approved mobile
+picture is [design/sab-mobile.png](design/sab-mobile.png) (a reference only, never shipped).
 
-The repository is itself part of the portfolio: every public claim on the site is a recorded, owner-approved fact, cited by id, and the build refuses output that breaks that rule.
+## Pages
 
-## Run
+| English                          | Tamil                               | What it is                         |
+| -------------------------------- | ----------------------------------- | ---------------------------------- |
+| `/`                              | `/ta`                               | Homepage                           |
+| `/tools/move-in-costs`           | `/ta/tools/move-in-costs`           | Compare move-in costs (calculator) |
+| `/guides/raise-vs-commute`       | `/ta/guides/raise-vs-commute`       | Raise against a longer commute     |
+| `/guides/family-shop-experience` | `/ta/guides/family-shop-experience` | Family-shop work on a résumé       |
+| `/about`                         | `/ta/about`                         | About Sabarish                     |
+
+Everything else returns the 404 page, including the addresses of the retired recruiting site.
+
+## Run it
 
 ```bash
-npm ci
-npm run dev        # local dev server
-npm run build      # astro build → résumé PDF (≤ 2 pages, enforced) → output scan
-npm run test:unit  # content integrity, token contrast, helpers
-npm run test:e2e   # Playwright against dist/ (install browsers first: npx playwright install)
-npm run lint       # eslint + prettier
-npm run check      # astro check (TypeScript)
+npm install
+npm run build      # builds dist/ and scans it (scripts/check-dist.mjs)
+npm run preview    # serves dist/ at http://127.0.0.1:4321
 ```
 
-## Layout
+`npm run dev` starts the Astro dev server instead.
 
-- `src/content/` approved public content (YAML), validated by `src/lib/schemas.ts`
-- `src/pages/` four routes plus 404 and robots
-- `scripts/` build-time PDF renderer, output guard, static server, one-time WordPress export
-- `tests/` unit and end-to-end suites
-- `docs/` architecture, content model, design system, testing, deploy, decision log, plan
-- `.private/` git-ignored; never built, never published
+## Check it
 
-See `docs/` for the reasoning behind each choice.
+```bash
+npm run lint       # ESLint and Prettier
+npm run check      # TypeScript, strictest
+npm test           # unit tests: the sums, the copy, English/Tamil parity
+npm run test:e2e   # browser tests against dist/ (run npm run build first)
+```
+
+## Where things are
+
+- `src/i18n/en.ts`, `src/i18n/ta.ts`: all wording. The two files must have the same keys.
+- `src/lib/calc.ts`, `src/lib/views.ts`: the sums and the lines shown for them. They run at
+  build time (so the worked example is in the HTML) and in the browser.
+- `src/scripts/`: the menu, the language switch and the calculators. Figures typed into a tool
+  are never sent anywhere; they are mirrored only into the part of the address after `#`.
+- `src/assets/art/`: the four illustrations, cut from the reference by `npm run art`.
+- `src/styles/`: fonts and the one stylesheet. Colours are the sampled values in CLAUDE.md.
+- `public/_headers`: security headers for Cloudflare, including the Content-Security-Policy.
+
+## Deploying
+
+Not automatic. `npm run deploy` builds and publishes to Cloudflare; run it only when asked.

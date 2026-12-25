@@ -1,0 +1,63 @@
+---
+import { href, strings, ROUTES, X_HANDLE, X_PROFILE, type Lang } from '../i18n';
+
+interface Props {
+  lang: Lang;
+  /** English path of the current page; the switch opens the same page in the other language. */
+  path: string;
+}
+const { lang, path } = Astro.props;
+const t = strings[lang];
+const other: Lang = lang === 'en' ? 'ta' : 'en';
+const links = [
+  { href: href(lang, ROUTES.money), label: t.nav.money },
+  { href: href(lang, ROUTES.careers), label: t.nav.careers },
+  { href: href(lang, ROUTES.moveIn), label: t.nav.tools },
+  { href: href(lang, ROUTES.about), label: t.nav.about },
+];
+---
+
+<header class="col">
+  <div class="masthead">
+    <a class="wordmark" href={href(lang, ROUTES.home)} lang="en">
+      Sabarish
+    </a>
+    <a
+      class="lang-switch"
+      href={href(other, path)}
+      lang={t.site.switchLang}
+      hreflang={t.site.switchLang}
+      aria-label={t.site.switchLabel}
+      data-lang-switch
+    >
+      {t.site.switchTo}
+    </a>
+    <details class="menu" data-menu>
+      <summary aria-label={t.site.menu}>
+        <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          <path class="bar when-closed" d="M4 10.2h20M4 17h20"></path>
+          <path class="bar when-open" d="M6 5.6l16 16M22 5.6l-16 16"></path>
+        </svg>
+      </summary>
+      <nav aria-label={t.site.menuNav}>
+        <ul>
+          {links.map((l) => (
+            <li>
+              <a href={l.href}>{l.label}</a>
+            </li>
+          ))}
+        </ul>
+        <p class="menu-note">
+          {t.site.questions}
+          <a href={X_PROFILE} rel="me noopener" lang="en">
+            {X_HANDLE}
+          </a>
+        </p>
+      </nav>
+    </details>
+  </div>
+</header>
+
+<script>
+  import '../scripts/masthead';
+</script>

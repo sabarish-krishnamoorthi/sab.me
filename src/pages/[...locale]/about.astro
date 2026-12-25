@@ -1,0 +1,32 @@
+---
+import Base from '../../layouts/Base.astro';
+import Arrow from '../../components/Arrow.astro';
+import { href, langOf, localePaths, nb, strings, ROUTES, X_HANDLE, X_PROFILE } from '../../i18n';
+
+export const getStaticPaths = localePaths;
+const lang = langOf(Astro.params.locale);
+const s = strings[lang];
+const t = s.about;
+---
+
+<Base lang={lang} path={ROUTES.about} title={t.title} description={t.description}>
+  <article class="page col">
+    <h1 class="page-title">{t.h1}</h1>
+    <div class="prose page-lede">
+      <p set:html={nb(t.intro)} />
+      <p>{t.tryLead}</p>
+      <a class="action inline-action" href={href(lang, ROUTES.moveIn)}>
+        {s.home.action}
+        <Arrow />
+      </a>
+      <h2>{t.howTitle}</h2>
+      <p>{t.how}</p>
+      <p>
+        {s.site.questions}
+        <a href={X_PROFILE} rel="me noopener" lang="en">
+          {X_HANDLE}
+        </a>
+      </p>
+    </div>
+  </article>
+</Base>
